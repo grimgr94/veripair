@@ -934,7 +934,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '<input type="checkbox" data-consent="' + c.key + '"' + (on ? " checked" : "") + '>' +
         '<span><b>' + c.title + '</b>' + c.text + '</span>' +
       '</label>';
-    }).join("") + '</div>';
+    }).join("") + '</div><p class="fine">동의를 거부할 권리가 있으며, 필수 동의를 거부하면 매칭 주선 신청을 진행할 수 없어요.</p>';
   }
   function verifyNoteText(likedCount){
     if(likedCount === 0) return "추천 프로필에서 관심 있는 상대를 먼저 골라 주세요.";
