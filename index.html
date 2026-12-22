@@ -702,6 +702,26 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .prototype-done p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
 .prototype-done .undo-btn{margin-top:8px}
 .prototype-done .done-kakao{margin-top:12px;width:100%;word-break:keep-all}
+/* ── 3분 정밀 매칭 설문 (1:1 상담 전) ───────── */
+.deep-survey{
+  display:flex;align-items:center;gap:11px;width:100%;min-height:60px;margin-top:14px;padding:12px 13px;border-radius:14px;
+  background:linear-gradient(165deg,#26334B 0%,#131B29 100%);border:1px solid var(--gold);
+  box-shadow:0 14px 26px -18px rgba(6,10,18,.85), inset 0 0 0 1px rgba(200,169,106,.22);
+  color:#F4EFE4;text-decoration:none;transition:transform .12s ease;
+}
+.deep-survey:active{transform:scale(.985)}
+.deep-survey:focus-visible{outline:2px solid var(--focus-paper);outline-offset:2px}
+.deep-survey-ico{
+  flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  border:1px solid rgba(200,169,106,.55);background:rgba(200,169,106,.13);color:#E3C891;
+}
+.deep-survey-ico svg{width:19px;height:19px}
+.deep-survey-txt{flex:1;min-width:0;display:block}
+.deep-survey-kicker{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#D2B47C;line-height:1.35}
+.deep-survey-title{display:block;margin-top:2px;font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:#FBF5E8;word-break:keep-all}
+.deep-survey-sub{display:block;margin-top:3px;font-size:11.5px;font-weight:500;line-height:1.5;color:#C3C9D4;word-break:keep-all}
+.deep-survey-go{flex:none;width:22px;height:22px;display:grid;place-items:center;color:#E3C891}
+.deep-survey-go svg{width:15px;height:15px}
 .kv-link{color:var(--heading-accent);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:keep-all}
 .kv-link:active{opacity:.65}
 .site-foot .kv-link{color:var(--velvet-gold)}
@@ -1347,6 +1367,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
      이름·전화번호·증빙 서류는 보내지 않으며, 시트 ID는 이 페이지에 넣지 않는다. */
   const FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSd_FdyTjniE8KjNyrGBwy8AUydweorDuaAX7szGydaLLhopiQ/formResponse";
   const KAKAO_CHAT = "https://open.kakao.com/o/s2nsVw2i";
+  const DEEP_SURVEY = "https://docs.google.com/forms/d/e/1FAIpQLSdI-E20UU4S2uAQdPGRLyQ8pd3121LCfPuqchhmgskuUUcY7A/viewform";
   const SHARE_URL = "https://grimgr94.github.io/veripair/";
   const SHARE_TITLE = "베리페어(VeriPair) 선호도 테스트";
   const SHARE_TEXT = "30초 취향 사다리로 내 이상형 루트 찾기";
@@ -1461,6 +1482,17 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       '<p class="flow-note">테스트·프로필 세팅은 인증 없이 가볍게 이용하고, 휴대폰 본인인증·개별 약관 동의·전자계약 서명은 유료 매칭 착수 전에 진행해요.</p>' +
     '</div>';
   }
+  function deepSurveyHTML(){
+    return '<a class="deep-survey" id="deepSurveyLink" href="' + DEEP_SURVEY + '" target="_blank" rel="noopener noreferrer" aria-label="3분 정밀 매칭 설문 (1:1 상담 전 · 1~5점 척도) — 새 창에서 열기">' +
+      '<span class="deep-survey-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.4"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg></span>' +
+      '<span class="deep-survey-txt">' +
+        '<span class="deep-survey-kicker">14문항 · 1~5점 비중 점수제 · 약 3분</span>' +
+        '<span class="deep-survey-title">3분 정밀 매칭 설문 (1:1 상담 전 · 1~5점 척도)</span>' +
+        '<span class="deep-survey-sub">상담 전 3분 정밀 설문을 미리 작성해 두시면 더 정확하게 매칭해 드려요.</span>' +
+      '</span>' +
+      '<span class="deep-survey-go" aria-hidden="true">' + ICON.arrow + '</span>' +
+    '</a>';
+  }
   function consentListHTML(){
     return '<div class="consent-list">' + CONSENTS.map(function(c){
       const on = consentChecked(c.key);
@@ -1545,6 +1577,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<p class="fine fine-left">이미 접수된 신청이라 이 탭에서는 다시 전송되지 않아요.</p>' +
           '<a class="btn btn-primary done-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 증빙·상담 이어가기 →</a>' +
           '<p class="fine fine-left">주민등록번호 뒷자리를 가린 <b>마스킹 사본만</b> 보내 주세요. 이 웹페이지에는 증빙 파일을 업로드하지 않아요.</p>' +
+          deepSurveyHTML() +
         '</div>';
     } else {
       const likedChips = liked.map(function(c){
@@ -1597,6 +1630,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<h3>신청 전 동의 (필수)</h3>' +
           consentListHTML() +
         '</div>' +
+        deepSurveyHTML() +
         '<div class="verify-submit">' +
           '<button type="button" class="btn btn-primary' + (canSubmit(liked.length) ? " is-ready" : "") + '" id="verifyCta" data-act="verify-submit"' + (submitState === "sending" ? " disabled" : "") + '>' + (submitState === "sending" ? "접수 중…" : (submitState === "fail" ? "다시 보내기" : "주선 신청 접수하기")) + ' ' + ICON.arrow + '</button>' +
           '<p class="verify-note" id="verifyNote">' + (submitState === "fail" ? "전송에 실패했어요. 잠시 후 다시 눌러 주세요." : verifyNoteText(liked.length)) + '</p>' +
