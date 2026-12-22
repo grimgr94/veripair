@@ -594,6 +594,9 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 }
 .foot-share svg{width:14px;height:14px;flex:none}
 .foot-share:active{transform:scale(.97);background:rgba(255,240,225,.13)}
+.share-fallback{margin:8px auto 0;max-width:360px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(217,180,108,.55);background:rgba(255,240,225,.06);text-align:left}
+.share-fallback p{margin:0 0 6px;font-size:11.5px;color:var(--velvet-sub)}
+.share-fallback textarea{display:block;width:100%;min-height:52px;padding:8px 10px;border-radius:8px;border:1px solid var(--velvet-line);background:rgba(20,4,10,.35);color:var(--velvet-ink);font:inherit;font-size:12px;line-height:1.5;resize:none;user-select:text;-webkit-user-select:text}
 .site-foot{
   margin:26px auto 0;max-width:600px;padding:16px 4px 4px;border-top:1px solid var(--velvet-line);
   color:var(--velvet-sub);font-size:11.5px;line-height:1.6;text-align:center;word-break:keep-all;opacity:.95;
@@ -693,6 +696,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     <div class="foot-share-row">
       <a class="foot-kakao" href="https://open.kakao.com/o/s2nsVw2i" target="_blank" rel="noopener noreferrer">1:1 문의 (카톡 오픈채팅) →</a>
       <button type="button" class="foot-share" id="shareBtnFooter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>테스트 링크 공유하기</button>
+    </div>
+    <div class="share-fallback" id="shareFallback" hidden>
+      <p>복사가 막혀 있어요. 아래 주소를 길게 눌러 복사해 주세요.</p>
+      <textarea id="shareFallbackText" readonly rows="2" aria-label="공유할 링크"></textarea>
     </div>
     <p>사업자 정보 · 이용약관 · 개인정보처리방침은 정식 오픈 전 게시됩니다.</p>
   </footer>
@@ -933,10 +940,15 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       return false;
     }
   }
+  function isAppleTouchDevice(){
+    const ua = navigator.userAgent || "";
+    return /iP(hone|od|ad)/i.test(ua) || (ua.indexOf("Mac") !== -1 && navigator.maxTouchPoints > 1);
+  }
   function copyShareText(text){
     return new Promise(function(resolve){
       let done = false;
       function finish(ok){ if(!done){ done = true; resolve(ok); } }
+      if(isAppleTouchDevice() && legacyCopy(text)){ finish(true); return; }
       try{
         if(navigator.clipboard && navigator.clipboard.writeText){
           navigator.clipboard.writeText(text).then(function(){ finish(true); }, function(){ finish(legacyCopy(text)); });
@@ -945,6 +957,18 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       }catch(e){}
       finish(legacyCopy(text));
     });
+  }
+  function showShareFallback(text){
+    const box = $("#shareFallback"), ta = $("#shareFallbackText");
+    if(box && ta){
+      ta.value = text;
+      box.hidden = false;
+      try{ box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }catch(e){}
+      try{ ta.focus(); ta.select(); }catch(e){}
+      toast("복사가 막혀 있어요. 아래 주소를 길게 눌러 복사해 주세요.", 2800);
+    } else {
+      toast("링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요: " + text, 3200);
+    }
   }
   function shareUrlOrCopy(opts){
     const o = opts || {};
@@ -958,7 +982,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         if(ok){
           toast(copyMsg, 1600);
         } else {
-          toast("링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요: " + url, 3200);
+          showShareFallback(clipboardText);
         }
       });
     }
