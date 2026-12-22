@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>베리페어 (VeriPair) — 선호도 테스트</title>
-<meta name="description" content="베리페어(VeriPair) 선호도 테스트 · 5단계 분기형 취향 사다리로 내 이상형 루트를 확인하고 30초 프로필을 세팅해 보세요. 테스트·1차 제안 무료 · 베이직 1회 79,000원 / 3회권 210,000원 · 클래식 1회 159,000원 / 3회권 420,000원 · 블랙 1회 350,000원~ / 3회권 950,000원~ (부가세 포함).">
+<meta name="description" content="베리페어(VeriPair) 선호도 테스트 · 5단계 분기형 취향 사다리로 내 이상형 루트를 확인하고 30초 프로필을 세팅해 보세요. 창립 1기 전용 · 첫 매칭 1회 무료(공식 서류 + 실물 사진 인증 완료 회원) · 베이직 1회 79,000원 / 3회권 210,000원 · 클래식 1회 159,000원 / 3회권 420,000원 · 블랙 1회 350,000원~ / 3회권 950,000원~ (부가세 포함).">
 <meta property="og:title" content="베리페어 (VeriPair) — 선호도 테스트">
 <meta property="og:description" content="5단계 분기형 취향 사다리로 내 이상형 루트를 확인하고 30초 프로필로 매칭 신청까지. 파일럿 1기 신청 접수 중.">
 <meta name="theme-color" content="#1B2332">
@@ -565,6 +565,52 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   font-size:12.5px;line-height:1.55;word-break:keep-all;
 }
 .notice-box b{color:var(--velvet-gold);font-size:13px}
+/* ── 창립 1기 첫 1회 혜택 배너 · 요금표 콜아웃 ── */
+.pilot-banner{max-width:600px;margin:0 auto 16px}
+.pilot-banner-in{
+  position:relative;padding:14px 16px 13px;border-radius:16px;
+  background:linear-gradient(160deg, rgba(38,49,72,.94) 0%, rgba(15,22,34,.96) 100%);
+  border:1px solid rgba(200,169,106,.62);
+  box-shadow:0 18px 32px -22px rgba(4,8,14,.9), inset 0 0 0 1px rgba(200,169,106,.16);
+  color:var(--velvet-ink);
+}
+.pilot-badge{
+  display:inline-flex;align-items:center;min-height:22px;padding:2px 9px;border-radius:99px;
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#1F2A3D;
+  background:linear-gradient(180deg,#EAD3A2,#C8A96A);border:1px solid rgba(255,248,236,.35);white-space:nowrap;
+}
+.pilot-title{
+  margin:8px 0 0;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.35;
+  letter-spacing:-.01em;color:var(--velvet-gold);word-break:keep-all;
+}
+.pilot-sub{margin:6px 0 0;font-size:12.5px;font-weight:600;line-height:1.55;color:var(--velvet-ink);word-break:keep-all}
+.pilot-dep{display:block;margin-top:2px;font-size:11.5px;font-weight:500;line-height:1.5;color:var(--velvet-sub);word-break:keep-all}
+.pilot-next{
+  margin:8px 0 0;padding-top:8px;border-top:1px dashed rgba(200,169,106,.42);
+  font-size:11.5px;line-height:1.5;color:var(--velvet-sub);word-break:keep-all;
+}
+.pilot-offer{
+  margin-top:12px;padding:13px 13px 12px;border-radius:14px;
+  background:linear-gradient(165deg,#26334B 0%,#131B29 100%);
+  border:1px solid var(--gold);
+  box-shadow:inset 0 0 0 1px rgba(200,169,106,.22);
+  color:#F4EFE4;
+}
+.pilot-offer-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.pilot-offer-badge{
+  display:inline-flex;align-items:center;min-height:22px;padding:2px 9px;border-radius:99px;
+  font-size:10.5px;font-weight:700;letter-spacing:.03em;color:#1F2A3D;
+  background:linear-gradient(180deg,#EAD3A2,#C8A96A);white-space:nowrap;
+}
+.pilot-offer-title{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:#E3C891;word-break:keep-all}
+.pilot-offer-cond{margin:7px 0 0;font-size:12.5px;font-weight:600;line-height:1.55;color:#F4EFE4;word-break:keep-all}
+.pilot-offer-dep{display:block;margin-top:2px;font-size:11.5px;font-weight:500;line-height:1.5;color:#C3C9D4;word-break:keep-all}
+.pilot-offer-next{
+  margin:8px 0 0;padding-top:8px;border-top:1px dashed rgba(200,169,106,.42);
+  font-size:11.5px;line-height:1.5;color:#C3C9D4;word-break:keep-all;
+}
+.pricing-basis{margin:8px 0 2px;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--ink-2);text-align:left;word-break:keep-all}
+.pricing-basis b{color:var(--ink);font-weight:700}
 .ex-chip{
   font-family:var(--sans);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;
   background:var(--card-2);color:var(--ink-2);border:1px solid var(--line-strong);white-space:nowrap;
@@ -718,6 +764,16 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 </header>
 
 <main class="shell">
+  <!-- 창립 1기 첫 1회 혜택 배너 -->
+  <div class="pilot-banner" role="note" aria-label="창립 1기 첫 1회 혜택">
+    <div class="pilot-banner-in">
+      <span class="pilot-badge">파일럿 1기 · 창립 멤버 혜택</span>
+      <p class="pilot-title">창립 1기 전용 · 첫 매칭 1회 무료</p>
+      <p class="pilot-sub">공식 서류 + 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회 무료 <span class="pilot-dep">(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)</span></p>
+      <p class="pilot-next">첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용돼요.</p>
+    </div>
+  </div>
+
   <!-- STEP 1 -->
   <section class="screen active" id="screen-1" aria-label="선호도 테스트">
     <div class="narrow">
@@ -1220,18 +1276,18 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   const FLOW_STEPS = [
     { num: "①", title: "공식 서류 확인(카톡)", desc: "카카오톡 1:1 오픈채팅으로 주민등록번호 뒷자리를 가린 공식 서류 사본을 보내고 매니저가 확인해요. 실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)도 같은 채팅으로 제출해요." },
     { num: "②", title: "휴대폰 본인인증 · 개별 약관 동의 · 전자계약 서명(모두싸인 등, 유료 착수 전)", desc: "결제 전 본인 명의 휴대폰으로 인증하고, 아래 개별 동의 4항목을 모두 체크한 뒤 전자계약에 서명해요." },
-    { num: "③", title: "1:1 매칭 주선", desc: "만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 매칭 1회 차감 후, 매니저가 1:1 매칭을 주선해요." }
+    { num: "③", title: "1:1 매칭 주선", desc: "창립 1기 첫 매칭 1회는 보증금 20,000원(실제 만남 출석 확인 시 100% 환급/크레딧 전환)으로 무료 진행되고, 2회차부터 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 선택 등급 요금제 1회가 차감돼요." }
   ];
   const CONSENTS = [
     { key: "terms", title: "[필수] 이용약관 및 매칭 서비스 범위 동의",
       summary: "베리페어는 파일럿 1기 매칭 주선 서비스이며, 테스트·프로필 세팅은 무료로 가볍게 이용해요.",
-      text: "베리페어(VeriPair)는 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 매칭을 주선하는 서비스입니다. 서비스 범위는 무료 선호도 테스트(5문항), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 매칭 제안·주선, 양쪽 동의 시 연락처 교환입니다. 현재는 파일럿 1기로 운영하며 정식 유료 전환을 예정하고 있고, 회사는 결혼의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
+      text: "베리페어(VeriPair)는 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 매칭을 주선하는 서비스입니다. 서비스 범위는 무료 선호도 테스트(5문항), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 매칭 제안·주선, 양쪽 동의 시 연락처 교환입니다. 현재는 파일럿 1기로 운영하며, 창립 1기 혜택으로 공식 서류와 실물 사진 인증을 모두 완료한 회원에게 첫 매칭 1회를 무료(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)로 제공하고, 첫 만남 이후 2회차부터 등급 요금제가 적용됩니다. 정식 유료 전환을 예정하고 있고, 회사는 결혼의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
     { key: "privacy", title: "[필수] 개인정보·마스킹 증빙 보관·파기 동의",
       summary: "마스킹 증빙 사본은 탈퇴 시 또는 최대 1년까지 암호화 보관 후 즉시 파기해요.",
       text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·MBTI·직군·학력·연봉·자산 구간·주거)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. 공식 발급 서류만 인정하며(명함 불가), 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)은 카카오톡 1:1 오픈채팅으로만 제출하며, 웹 앞단에는 블러 처리해 노출하고 원본은 양쪽 동의 후 카톡 1:1로만 전달합니다(캡처 방지 워터마크 권장)." },
     { key: "fee", title: "[필수] 횟수 차감·이월·단계별 취소·환불 기준 동의",
       summary: "만남 1회 = 양쪽 수락 및 실제 약속 확정 시 1회 차감 · 상대 거절은 미차감 · 착수 전 7일 이내 100% 환불.",
-      text: "테스트·1차 제안은 무료입니다. 이용 요금(부가세 포함, 3단계 횟수제): 베이직 1회 79,000원 / 3회권 210,000원(회당 70,000원) · 클래식 1회 159,000원 / 3회권 420,000원(회당 140,000원) · 블랙·노블레스 1회 350,000원~ / 3회권 950,000원~(회당 약 316,000원~ · 비공개 1:1 상담). 차감·이월: 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감 · 프로필 단순 제안·열람, 상대 거절, 서류 불일치는 차감 없음 · 제안은 드렸으나 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 이월 없음 · 매니저 측 제안 부족으로 성사되지 못한 횟수만 익월 자동 이월 또는 비례 환불. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." },
+      text: "테스트·1차 제안은 무료입니다. 이용 요금(부가세 포함, 3단계 횟수제): 베이직 1회 79,000원 / 3회권 210,000원(회당 70,000원) · 클래식 1회 159,000원 / 3회권 420,000원(회당 140,000원) · 블랙·노블레스 1회 350,000원~ / 3회권 950,000원~(회당 약 316,000원~ · 비공개 1:1 상담). 창립 1기 혜택: 파일럿 1기(창립 1기)는 공식 서류와 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회가 무료이며, 노쇼 방지 보증금 20,000원이 발생합니다(실제 만남 출석 확인 시 100% 환급 또는 크레딧 전환). 첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용됩니다. 차감·이월: 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감 · 프로필 단순 제안·열람, 상대 거절, 서류 불일치는 차감 없음 · 제안은 드렸으나 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 이월 없음 · 매니저 측 제안 부족으로 성사되지 못한 횟수만 익월 자동 이월 또는 비례 환불. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." },
     { key: "safety", title: "[필수] 서류 확인 한계·허위 서류 책임·공개장소 만남 안전 고지 확인",
       summary: "서류는 제출 시점 기준 확인 · 허위 서류는 즉시 영구 제명·환불 불가 · 만남은 공개된 장소에서.",
       text: "회사는 공식 발급 서류를 제출 시점 기준으로 확인하며, 제3자 발급 기관의 위·변조 여부까지 100% 확인할 수 없습니다. 서류를 위·변조·도용하거나 기혼 사실을 은폐한 것이 확인되면 즉시 영구 제명되고 환불되지 않으며, 민사상·형사상 책임은 회원 본인에게 있습니다. 만남은 공개된 장소에서 진행하고 개인 간 직거래·금전 요구는 금지합니다. 당사자 간 분쟁·불법행위에 대해 회사는 고의·중대한 과실이 없는 한 법적 책임을 지지 않으며, 매니저는 신고 접수·사실 확인 등 주의의무를 다합니다." }
@@ -1429,12 +1485,22 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     return "준비 완료! 아래 주선 신청 버튼을 누르면 비공개 접수처로 전송돼요.";
   }
 
+  function pilotOfferHTML(){
+    return '<div class="pilot-offer" role="note" aria-label="창립 1기 첫 1회 혜택">' +
+      '<div class="pilot-offer-top"><span class="pilot-offer-badge">창립 1기 첫 1회 혜택</span><b class="pilot-offer-title">창립 1기 전용 · 첫 매칭 1회 무료</b></div>' +
+      '<p class="pilot-offer-cond">공식 서류 + 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회 무료 <span class="pilot-offer-dep">(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)</span></p>' +
+      '<p class="pilot-offer-next">첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용돼요.</p>' +
+    '</div>';
+  }
+
   function pricingSectionHTML(){
     return '<div class="verify-wrap pricing-wrap" id="pricingSec">' +
       '<section class="paper verify-card pricing-card" aria-labelledby="pricingTitle">' +
         '<div class="verify-head">' +
           '<h2 class="verify-title" id="pricingTitle">이용 요금 · 3단계 횟수제 (부가세 포함)</h2>' +
         '</div>' +
+        pilotOfferHTML() +
+        '<p class="pricing-basis">아래 정식 요금표는 <b>2회차 이후 또는 일반 가입 기준 정가</b>예요.</p>' +
         '<ul class="price-list">' +
           '<li><span>테스트 · 1차 제안</span><b>무료</b></li>' +
         '</ul>' +
@@ -1443,6 +1509,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '<div class="info-block">' +
           '<h3>차감 · 이월 규칙</h3>' +
           '<ul class="rule-list">' +
+            '<li><b>창립 1기 첫 매칭 1회</b>는 무료로 진행되어 등급 요금제 횟수가 <b>차감되지 않음</b> · 2회차부터 선택 등급 요금제 차감</li>' +
             '<li><b>만남 1회 = 양쪽 수락 및 실제 약속 확정 기준</b>으로 <b>1회 차감</b></li>' +
             '<li>프로필 단순 제안·열람, <b>상대방 거절</b>, <b>서류 불일치</b>는 <b>차감 없음</b></li>' +
             '<li><b>제안은 드렸으나</b> 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 <b>이월 없음</b></li>' +
@@ -1510,6 +1577,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<ul>' +
             '<li><b>100% 환불</b> — 매칭 착수 전(상대방 프로필 소개 전) <b>7일 이내</b> 취소 요청 시</li>' +
             '<li><b>100% 환불</b> — 상대방 거절 또는 상대방 서류 불일치/미제출로 매칭이 무산된 경우</li>' +
+            '<li><b>보증금 100% 환급</b> — 창립 1기 첫 매칭 보증금 20,000원은 실제 만남 출석 확인 시 전액 환급 또는 크레딧으로 전환</li>' +
             '<li>환불 처리는 확인일 기준 <b>3영업일 이내</b></li>' +
             '<li><b>환불 불가</b> — 상대방 프로필 소개 · 연락처 교환 등 매칭 용역 개시 후 본인 변심</li>' +
             '<li><b>환불 불가</b> — 당일 노쇼 (재매칭 제한)</li>' +
