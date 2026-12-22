@@ -826,6 +826,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     income: "vp.profile.income",
     asset: "vp.profile.asset",
     housing: "vp.profile.housing",
+    marital: "vp.profile.marital",
+    partnerCondition: "vp.profile.partnerCondition",
     proof: function(k){ return "vp.proof." + k; },
     interest: function(id){ return "vp.interest." + id; },
     apply: "vp.apply.status",
@@ -855,8 +857,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       },
       "2a": {
         theme: "스타일", title: "스타일, 어느 쪽이 좋아요?",
-        a: { label: "화려한 도시녀", desc: "스타일·매력 확실한 타입", crumb: "화려한 도시녀", tag: "화려한 도시녀", comment: "화려한 도시녀! 스타일과 매력이 확실한 타입이네요.", reason: "화려한 도시녀 취향과 일치" },
-        b: { label: "수수한 현실형", desc: "편안하고 생활력 있는 타입", crumb: "수수한 현실형", tag: "수수한 현실형", comment: "수수한 현실형! 편안하고 생활력 있는 타입이 좋은 거죠.", reason: "수수한 현실형 취향과 일치" }
+        a: { label: "화려한 세련형", desc: "스타일·매력 확실한 타입", crumb: "화려한 세련형", tag: "화려한 세련형", comment: "화려한 세련형! 스타일과 매력이 확실한 타입이네요.", reason: "화려한 세련형 취향과 일치" },
+        b: { label: "단아·청순형", desc: "편안하고 맑은 매력의 타입", crumb: "단아·청순형", tag: "단아·청순형", comment: "단아·청순형! 편안하고 맑은 매력의 타입이 좋은 거죠.", reason: "단아·청순형 취향과 일치" }
       },
       "2b": {
         theme: "직업", title: "직업, 어느 쪽이 더 든든해요?",
@@ -899,7 +901,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       b: { label: "계획형 저축", desc: "미래를 위해 단단히 모음", crumb: "계획형 저축", tag: "계획형 저축", comment: "차곡차곡 계획형 저축! 미래가 든든해요.", reason: "계획형 저축 성향과 일치" }
     },
     "5": {
-      theme: "데이트 무드", title: "주말 데이트, 어떤 무드가 좋아요?",
+      theme: "데이트 무드", title: "굳이 하나만 고른다면, 주말엔?",
       a: { label: "활발한 주말", desc: "맛집·여행·액티비티", crumb: "활발한 주말", tag: "활발한 주말", comment: "주말엔 밖으로! 맛집·여행·액티비티가 최고죠.", reason: "활발한 주말 취향과 일치" },
       b: { label: "잔잔한 휴식", desc: "카페·집·조용한 데이트", crumb: "잔잔한 휴식", tag: "잔잔한 휴식", comment: "잔잔한 휴식! 카페와 집에서의 조용한 데이트가 좋아요.", reason: "잔잔한 휴식 취향과 일치" }
     }
@@ -1015,6 +1017,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   const INCOME_OPTIONS = ["3천 이하", "3~4천", "4~5천", "5~6천", "6~8천", "8천~1억", "1억 이상"];
   const ASSET_OPTIONS = ["5천 이하", "5천~1억", "1~3억", "3~5억", "5~10억", "10억 이상"];
   const HOUSING_OPTIONS = ["자가(아파트)", "자가(주택·빌라)", "전세", "월세", "가족과 거주"];
+  const MARITAL_OPTIONS = ["초혼(미혼)", "돌싱(무자녀)", "돌싱(자녀 있음)"];
+  const PARTNER_CONDITION_OPTIONS = ["초혼만", "무관"];
   const HEIGHT_OPTIONS_M = ["170 미만", "170~174", "175~179", "180~184", "185+"];
   const HEIGHT_OPTIONS_F = ["155 미만", "155~159", "160~164", "165~169", "170+"];
   function heightOptions(g){ return g === "여성" ? HEIGHT_OPTIONS_F : HEIGHT_OPTIONS_M; }
@@ -1912,6 +1916,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       chipGroup("연봉 구간", K.income, INCOME_OPTIONS) +
       chipGroup("자산 구간", K.asset, ASSET_OPTIONS) +
       chipGroup("주거", K.housing, HOUSING_OPTIONS) +
+      chipGroup("내 혼인 상태", K.marital, MARITAL_OPTIONS, "(선택)") +
+      chipGroup("희망 상대 조건", K.partnerCondition, PARTNER_CONDITION_OPTIONS, "(선택)") +
       '<p class="p2-note">' + ICON.rings + '<span>증빙 서류는 웹에 올리지 않고, 관심 있는 상대를 고른 뒤 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>으로만 제출해요</span></p>' +
     '</section>';
   }
