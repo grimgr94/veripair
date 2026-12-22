@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>베리페어 (VeriPair) — 선호도 테스트</title>
-<meta name="description" content="베리페어(VeriPair) 선호도 테스트 · 8개의 밸런스 질문으로 이상형 타입을 확인하고 30초 프로필을 세팅해 보세요. 테스트·1차 제안 무료 · 베이직 1회 79,000원 / 3회권 210,000원 · 클래식 1회 159,000원 / 3회권 420,000원 · 블랙 1회 350,000원~ / 3회권 950,000원~ (부가세 포함).">
+<meta name="description" content="베리페어(VeriPair) 선호도 테스트 · 5단계 분기형 취향 사다리로 내 이상형 루트를 확인하고 30초 프로필을 세팅해 보세요. 테스트·1차 제안 무료 · 베이직 1회 79,000원 / 3회권 210,000원 · 클래식 1회 159,000원 / 3회권 420,000원 · 블랙 1회 350,000원~ / 3회권 950,000원~ (부가세 포함).">
 <meta property="og:title" content="베리페어 (VeriPair) — 선호도 테스트">
-<meta property="og:description" content="8개의 밸런스 질문으로 내 이상형 타입을 확인하고 30초 프로필로 매칭 신청까지. 파일럿 1기 신청 접수 중.">
+<meta property="og:description" content="5단계 분기형 취향 사다리로 내 이상형 루트를 확인하고 30초 프로필로 매칭 신청까지. 파일럿 1기 신청 접수 중.">
 <meta name="theme-color" content="#1B2332">
 <style>
 /*
@@ -220,6 +220,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 }
 .qg-btn:active{transform:scale(.97)}
 .qg-btn[aria-pressed="true"]{background:var(--velvet-gold);color:#1B2332;box-shadow:0 6px 14px -8px rgba(0,0,0,.65)}
+.qg-mini{flex:none;min-height:44px;padding:6px 13px;border-radius:12px;border:1px solid var(--velvet-line);background:rgba(12,18,28,.42);color:var(--velvet-sub);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+.qg-mini:active{background:rgba(200,169,106,.16);color:var(--velvet-gold)}
 .qbar{height:7px;border-radius:99px;background:rgba(235,230,220,.16);border:1px solid rgba(235,230,220,.09);overflow:hidden;margin-bottom:16px}
 .qbar i{display:block;height:100%;width:12.5%;border-radius:99px;background:linear-gradient(90deg,#C8A96A,#EAD6AC);transition:width .36s cubic-bezier(.22,.8,.24,1)}
 .quiz-card{padding:24px 18px 22px}
@@ -276,6 +278,29 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .type-line{font-size:14.5px;line-height:1.62;color:var(--ink-2);margin:0 auto;max-width:420px;word-break:keep-all}
 .type-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
 .type-tag{font-size:12px;font-weight:700;color:var(--gold-ink);border:1px solid var(--line-strong);border-radius:99px;padding:4px 10px;letter-spacing:.01em}
+/* ── 시작(성별) 카드 · 취향 루트 브레드크럼 ── */
+.gate-card{padding:26px 18px 22px;text-align:center}
+.gate-title{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.32;letter-spacing:-.02em;color:var(--heading-accent);margin:2px 0 8px;word-break:keep-all}
+.gate-sub{margin:0 0 20px;font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.55;word-break:keep-all}
+.gate-opts{display:grid;gap:10px}
+.gate-btn{
+  width:100%;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;
+  padding:16px 18px;border-radius:18px;border:1.5px solid var(--gold);
+  background:var(--opt-bg);color:var(--ink);font:inherit;cursor:pointer;
+  box-shadow:0 12px 24px -20px rgba(0,0,0,.75);
+  transition:transform .12s ease,background .18s ease,border-color .18s ease;
+}
+.gate-btn:active{transform:scale(.985);background:var(--card-2)}
+.gate-btn-txt{display:block;min-width:0}
+.gate-btn-label{display:block;font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--heading-accent)}
+.gate-btn-desc{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:3px;line-height:1.4;word-break:keep-all}
+.gate-btn-arrow{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--gold-ink);background:var(--card-2)}
+.gate-note{margin:14px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.route-box{margin:18px 0 0;padding:14px 13px;border-radius:16px;background:var(--card-2);border:1px solid var(--line)}
+.route-title{margin:0 0 9px;text-align:center;font-size:12px;font-weight:700;color:var(--gold-ink);letter-spacing:.02em}
+.route-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 2px}
+.route-chip{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.25;color:var(--ink);background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:5px 10px;white-space:nowrap}
+.route-arrow{color:var(--gold-ink);font-size:12px;font-weight:700;line-height:1;white-space:pre}
 .axes{display:grid;gap:14px;margin:22px 0 4px;padding:18px 16px;border-radius:16px;background:var(--card-2);border:1px solid var(--line)}
 .axis-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:7px}
 .axis-head b{font-family:var(--num);font-size:19px;font-weight:600;letter-spacing:.01em;color:var(--heading-accent)}
@@ -678,22 +703,19 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     <div class="narrow">
       <p class="velvet-fine" style="margin-top:0;margin-bottom:12px">테스트는 무료 · 답변은 이 브라우저 탭에만 남고, 주선 신청할 때만 비공개 접수처로 전송돼요</p>
       <div id="quizView">
-        <div class="quiz-gender">
-          <span class="quiz-gender-label" id="qGenderHint">성별을 고르면 2·3번 질문이 맞춰져요</span>
-          <div class="qg-toggle" id="quizGenderToggle" role="group" aria-label="성별 선택">
-            <button type="button" class="qg-btn" data-qgender="남성" aria-pressed="false">남성</button>
-            <button type="button" class="qg-btn" data-qgender="여성" aria-pressed="false">여성</button>
-          </div>
+        <div class="quiz-gender" id="quizGenderBar" hidden>
+          <span class="quiz-gender-label" id="qGenderHint">맞춤 질문으로 진행 중이에요</span>
+          <button type="button" class="qg-mini" id="qGenderBack">성별 다시 고르기</button>
         </div>
         <div class="quiz-head">
-          <span id="qCount">1 / 8</span>
-          <span id="qTheme">에너지</span>
+          <span id="qCount">0 / 5</span>
+          <span id="qTheme">시작</span>
         </div>
-        <div class="qbar" id="qbar" role="progressbar" aria-label="선호도 테스트 진행률" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><i id="qbarFill"></i></div>
+        <div class="qbar" id="qbar" role="progressbar" aria-label="취향 사다리 테스트 진행률" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="qbarFill"></i></div>
         <div id="quizStage"></div>
         <div class="quiz-foot">
           <button type="button" class="textbtn-light" id="qBack">← 이전 질문</button>
-          <span class="quiz-hint" id="qHint">답을 고르면 바로 다음 질문으로 넘어가요</span>
+          <span class="quiz-hint" id="qHint">성별을 고르면 맞춤 질문이 시작돼요</span>
         </div>
       </div>
       <div id="reportView" hidden></div>
@@ -793,6 +815,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   const K = {
     bal: function(i){ return "vp.bal." + i; },
+    ladder: function(g, id){ return "vp.ladder." + g + "." + id; },
     gender: "vp.profile.gender",
     age: "vp.profile.age",
     height: "vp.profile.height",
@@ -822,85 +845,111 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     share: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>'
   };
 
-  /* ── 선호도 테스트 8문항 ──────────────── */
-  const QUESTIONS = [
-    {
-      id: 1, theme: "에너지", title: "이상형의 에너지, 어느 쪽이 좋아요?",
-      a: { label: "외향인 E", desc: "함께 있으면 텐션 UP, 밖으로 나가는 걸 좋아해요", tag: "외향인(E)", comment: "외향인 매칭 완료! 주말 일정은 이미 꽉 차 있을 예정이에요.", reason: "외향인(E) 선호와 일치" },
-      b: { label: "내향인 I", desc: "조용히 깊어지는 집중형, 둘만의 세계가 편해요", tag: "내향인(I)", comment: "내향인 매칭 완료! 둘만 아는 조용한 아지트가 생길 거예요.", reason: "내향인(I) 선호와 일치" }
+  /* ── 취향 사다리 테스트: 5단계 분기형 문항 ───── */
+  const LADDER_OWN = {
+    "남성": {
+      "1": {
+        theme: "첫 기준", title: "이상형, 어디에서 눈이 가요?",
+        a: { label: "외모 · 연하", desc: "설레는 비주얼·산뜻한 케미", crumb: "외모·연하", tag: "외모·연하", comment: "외모·연하! 설레는 비주얼과 산뜻한 케미를 선택하셨네요.", reason: "외모·연하 취향과 일치" },
+        b: { label: "능력 · 연상", desc: "안정적인 직업·말 통하는 성숙함", crumb: "능력·연상", tag: "능력·연상", comment: "능력·연상! 안정적인 직업과 말 통하는 성숙함이 좋은 거죠.", reason: "능력·연상 취향과 일치" }
+      },
+      "2a": {
+        theme: "스타일", title: "스타일, 어느 쪽이 좋아요?",
+        a: { label: "화려한 도시녀", desc: "스타일·매력 확실한 타입", crumb: "화려한 도시녀", tag: "화려한 도시녀", comment: "화려한 도시녀! 스타일과 매력이 확실한 타입이네요.", reason: "화려한 도시녀 취향과 일치" },
+        b: { label: "수수한 현실형", desc: "편안하고 생활력 있는 타입", crumb: "수수한 현실형", tag: "수수한 현실형", comment: "수수한 현실형! 편안하고 생활력 있는 타입이 좋은 거죠.", reason: "수수한 현실형 취향과 일치" }
+      },
+      "2b": {
+        theme: "직업", title: "직업, 어느 쪽이 더 든든해요?",
+        a: { label: "안정적 직장인", desc: "예측 가능한 일상·워라밸", crumb: "안정적 직장인", tag: "안정적 직장인", comment: "안정적 직장인! 예측 가능한 일상과 워라밸이 든든하죠.", reason: "안정적 직장인 취향과 일치" },
+        b: { label: "사업 · 전문직", desc: "성장성과 큰 그림", crumb: "사업·전문직", tag: "사업·전문직", comment: "사업·전문직! 성장성과 큰 그림을 함께 그릴 수 있겠네요.", reason: "사업·전문직 취향과 일치" }
+      }
     },
-    {
-      id: 2, theme: "첫인상", title: "외모와 나이, 어느 쪽에 마음이 가요?",
-      a: { label: "훈남 30대", desc: "보기만 해도 설레는 동안의 외모, 같은 세대의 리듬", tag: "훈남 30대", comment: "설렘 우선! 눈이 호강하는 연애를 선택하셨네요.", reason: "훈남 30대 취향과 일치" },
-      b: { label: "능력 40대", desc: "말 한마디에 믿음이 가는 여유, 경제력과 안정감", tag: "능력 40대", comment: "여유와 실력에 끌리는 타입. 대화가 통하는 어른의 매력이죠.", reason: "능력 있는 40대와 일치" }
-    },
-    {
-      id: 3, theme: "조건", title: "키와 직업, 하나만 고른다면?",
-      a: { label: "키 큰 회사원", desc: "181cm 훤칠한 실루엣, 안정적인 회사원", tag: "키 큰 회사원", comment: "훤칠한 실루엣 + 안정적인 직장, 교과서적인 선택이에요.", reason: "키 큰 회사원 취향과 일치" },
-      b: { label: "키 작은 전문직", desc: "작아도 프로의 아우라, 전문직의 단단한 커리어", tag: "키 작은 전문직", comment: "작아도 강한 아우라! 전문직의 단단한 매력을 보셨네요.", reason: "키 작은 전문직과 일치" }
-    },
-    {
-      id: 4, theme: "사랑", title: "사랑의 모양, 어느 쪽이 끌려요?",
-      a: { label: "불꽃 스파크 연애", desc: "첫눈에 심장이 쿵, 설레는 연애가 좋아요", tag: "불꽃 스파크", comment: "불꽃 스파크 선택! 첫 통화부터 심장이 쿵쾅거려야 하죠.", reason: "불꽃 스파크 연애와 일치" },
-      b: { label: "편안한 소울메이트", desc: "말 안 해도 통하는 익숙함, 오래가는 편안함", tag: "편안한 소울메이트", comment: "소울메이트 선택! 말 안 해도 통하는 사이, 오래가는 사랑이네요.", reason: "편안한 소울메이트와 일치" }
-    },
-    {
-      id: 5, theme: "결혼관", title: "결혼과 아이, 어떻게 생각해요?",
-      a: { label: "결혼·출산 필수", desc: "가정을 꾸리고 함께 성장하는 삶이 꿈이에요", tag: "결혼·출산 필수", comment: "가정을 함께 그리는 방향이네요. 미래 계획이 또렷해요.", reason: "결혼·출산 계획이 같아요" },
-      b: { label: "딩크·자유로운 둘", desc: "우리 둘만의 라이프, 자유롭게 떠나고 누려요", tag: "딩크·자유로운 둘", comment: "딩크 라이프 선택! 둘만의 세계를 자유롭게 즐기는 타입.", reason: "딩크 라이프가 같아요" }
-    },
-    {
-      id: 6, theme: "소비", title: "돈 쓰는 스타일, 어느 쪽이 통할까요?",
-      a: { label: "같이 쓰는 소비", desc: "맛있는 거·좋은 곳에 함께 아끼지 않아요", tag: "같이 쓰는 소비", comment: "함께 아끼지 않고 누리는 편! 추억에 쓰는 돈엔 인색하지 않죠.", reason: "함께 쓰는 소비 성향" },
-      b: { label: "알뜰하게 모으는", desc: "둘이 계획 세워 차곡차곡, 미래가 든든해요", tag: "알뜰하게 모으기", comment: "차곡차곡 모으는 타입! 통장 잔고가 안정감을 줄 거예요.", reason: "알뜰하게 모으는 성향" }
-    },
-    {
-      id: 7, theme: "표현", title: "연락과 표현, 어떤 스타일이 좋아요?",
-      a: { label: "자주 연락·애정표현", desc: "하루에도 몇 번, 애정은 말로 확인!", tag: "자주 연락·표현", comment: "하루에도 몇 번 연락! 애정 표현이 확실해야 안심이죠.", reason: "자주 연락·애정표현 성향" },
-      b: { label: "개인시간 존중", desc: "각자의 시간을 지켜야 만남이 더 편해요", tag: "개인시간 존중", comment: "개인시간 존중! 각자의 리듬을 지켜야 오래 편해요.", reason: "개인시간 존중 성향" }
-    },
-    {
-      id: 8, theme: "주말", title: "주말, 어떻게 보내고 싶어요?",
-      a: { label: "주말 액티비티", desc: "맛집·등산·전시, 같이 안 나가면 아쉬워요", tag: "주말 액티비티", comment: "주말엔 밖으로! 같이 안 나가면 아쉬운 액티비티형.", reason: "주말 액티비티 취향" },
-      b: { label: "집콕 휴식", desc: "집에서 영화와 배달, 푹 쉬어야 충전돼요", tag: "집콕 휴식", comment: "집콕 휴식 선택! 소파와 영화가 최고의 주말이죠.", reason: "집콕 휴식 취향" }
-    }
-  ];
-
-  /* ── 성별 맞춤 문항: 남성 선택 시 Q2·Q3만 교체 (여성·미선택은 공통 문항) ── */
-  const MALE_QUESTIONS = {
-    2: {
-      id: 2, theme: "첫인상", title: "첫인상, 어느 쪽에 마음이 가요?",
-      a: { label: "외모", desc: "내 눈의 호감·매력 우선", tag: "외모 우선", comment: "외모 우선! 보기만 해도 설레는 첫인상을 선택하셨네요.", reason: "외모 우선 취향과 일치" },
-      b: { label: "능력", desc: "직업·경제력·안정감 우선", tag: "능력 우선", comment: "능력 우선! 든든한 직업과 안정감에 마음이 가네요.", reason: "능력·안정감 우선과 일치" }
-    },
-    3: {
-      id: 3, theme: "나이", title: "연상과 연하, 어느 쪽에 끌려요?",
-      a: { label: "연상", desc: "편안하고 말 통하는 성숙함", tag: "연상", comment: "연상 선호! 편안하고 대화가 통하는 성숙함이 좋은 거죠.", reason: "연상 취향과 일치" },
-      b: { label: "연하", desc: "산뜻하고 설레는 케미", tag: "연하", comment: "연하 선호! 산뜻하고 설레는 케미를 선택하셨네요.", reason: "연하 취향과 일치" }
+    "여성": {
+      "1": {
+        theme: "첫 기준", title: "이상형, 어디에서 설레나요?",
+        a: { label: "훈남 · 연하", desc: "설레는 비주얼·산뜻한 케미", crumb: "훈남·연하", tag: "훈남·연하", comment: "훈남·연하! 설레는 비주얼과 산뜻한 케미를 선택하셨네요.", reason: "훈남·연하 취향과 일치" },
+        b: { label: "능력 · 연상", desc: "안정적인 직업·든든한 성숙함", crumb: "능력·연상", tag: "능력·연상", comment: "능력·연상! 안정적인 직업과 든든한 성숙함에 마음이 가네요.", reason: "능력·연상 취향과 일치" }
+      },
+      "2a": {
+        theme: "스타일", title: "스타일, 어느 쪽에 끌려요?",
+        a: { label: "키 큰 회사원", desc: "설레는 피지컬·균형감", crumb: "키 큰 회사원", tag: "키 큰 회사원", comment: "키 큰 회사원! 훤칠한 실루엣과 안정적인 직장, 교과서적인 선택이에요.", reason: "키 큰 회사원 취향과 일치" },
+        b: { label: "키 작은 전문직", desc: "탄탄한 커리어·매력", crumb: "키 작은 전문직", tag: "키 작은 전문직", comment: "키 작은 전문직! 작아도 프로의 아우라, 탄탄한 커리어를 보셨네요.", reason: "키 작은 전문직 취향과 일치" }
+      },
+      "2b": {
+        theme: "조건", title: "조건, 어느 쪽이 더 든든해요?",
+        a: { label: "전문직·고소득", desc: "확실한 커리어·커버력", crumb: "전문직·고소득", tag: "전문직·고소득", comment: "전문직·고소득! 확실한 커리어와 넉넉한 커버력이 든든하죠.", reason: "전문직·고소득 취향과 일치" },
+        b: { label: "자산·안정형", desc: "흔들리지 않는 생활 기반", crumb: "자산·안정형", tag: "자산·안정형", comment: "자산·안정형! 흔들리지 않는 생활 기반이 주는 안정감이 최고죠.", reason: "자산·안정형 취향과 일치" }
+      }
     }
   };
-  function quizQuestions(){
-    if(store.get(K.gender) !== "남성") return QUESTIONS;
-    return QUESTIONS.map(function(q){ return MALE_QUESTIONS[q.id] || q; });
-  }
-  function syncQuizGenderToggle(){
-    const g = store.get(K.gender) || "";
-    $$("#quizGenderToggle .qg-btn").forEach(function(b){
-      const on = (b.dataset.qgender === g);
-      b.setAttribute("aria-pressed", String(on));
-    });
-    const hint = $("#qGenderHint");
-    if(hint){
-      hint.textContent = g === "남성" ? "남성 맞춤으로 2·3번 질문이 바뀌어요"
-        : (g === "여성" ? "여성 맞춤으로 2·3번 질문을 보여드려요" : "성별을 고르면 2·3번 질문이 맞춰져요");
+  const LADDER_COMMON = {
+    "3a": {
+      theme: "표현", title: "연애 스타일, 어느 쪽이 좋아요?",
+      a: { label: "자주 연락·표현", desc: "다정하고 확실한 애정", crumb: "자주 연락", tag: "자주 연락·표현", comment: "하루에도 몇 번 연락! 애정 표현이 확실해야 안심이죠.", reason: "자주 연락·표현 성향과 일치" },
+      b: { label: "편안한 개인 시간", desc: "각자 존중하는 독립형", crumb: "개인 시간", tag: "개인 시간 존중", comment: "개인 시간 존중! 각자의 리듬을 지켜야 오래 편해요.", reason: "편안한 개인 시간 성향과 일치" }
+    },
+    "3b": {
+      theme: "가치관", title: "만남의 속도, 어느 쪽이 좋아요?",
+      a: { label: "결혼·출산 적극", desc: "같은 목표의 진지한 만남", crumb: "결혼·출산", tag: "결혼·출산 적극", comment: "결혼·출산 적극! 같은 목표를 향해 진지하게 나아가는 만남이네요.", reason: "결혼·출산 적극 성향과 일치" },
+      b: { label: "천천히 연애 먼저", desc: "좋은 사람부터 자연스럽게", crumb: "천천히 연애", tag: "천천히 연애", comment: "천천히 연애 먼저! 좋은 사람부터 자연스럽게 알아가요.", reason: "천천히 연애 먼저 성향과 일치" }
+    },
+    "4": {
+      theme: "소비", title: "돈 쓰는 스타일, 어느 쪽이 통할까요?",
+      a: { label: "같이 쓰는 소비", desc: "경험·여행에 아끼지 않음", crumb: "같이 쓰는 소비", tag: "같이 쓰는 소비", comment: "함께 아끼지 않고 누리는 편! 추억에 쓰는 돈엔 인색하지 않죠.", reason: "함께 쓰는 소비 성향과 일치" },
+      b: { label: "계획형 저축", desc: "미래를 위해 단단히 모음", crumb: "계획형 저축", tag: "계획형 저축", comment: "차곡차곡 계획형 저축! 미래가 든든해요.", reason: "계획형 저축 성향과 일치" }
+    },
+    "5": {
+      theme: "데이트 무드", title: "주말 데이트, 어떤 무드가 좋아요?",
+      a: { label: "활발한 주말", desc: "맛집·여행·액티비티", crumb: "활발한 주말", tag: "활발한 주말", comment: "주말엔 밖으로! 맛집·여행·액티비티가 최고죠.", reason: "활발한 주말 취향과 일치" },
+      b: { label: "잔잔한 휴식", desc: "카페·집·조용한 데이트", crumb: "잔잔한 휴식", tag: "잔잔한 휴식", comment: "잔잔한 휴식! 카페와 집에서의 조용한 데이트가 좋아요.", reason: "잔잔한 휴식 취향과 일치" }
     }
+  };
+  const LADDER_STEPS = 5;
+  const LADDER_NODE_IDS = ["1", "2a", "2b", "3a", "3b", "4", "5"];
+  function ladderGender(){ const g = store.get(K.gender); return (g === "남성" || g === "여성") ? g : null; }
+  function ladderQuestion(g, nodeId){ return (LADDER_OWN[g] && LADDER_OWN[g][nodeId]) || LADDER_COMMON[nodeId] || null; }
+  function ladderNodeAt(stepIdx, answers){
+    if(stepIdx === 0) return "1";
+    if(stepIdx === 1) return answers[0] === "b" ? "2b" : "2a";
+    if(stepIdx === 2) return answers[0] === "b" ? "3b" : "3a";
+    if(stepIdx === 3) return "4";
+    return "5";
+  }
+  function ladderGet(){
+    const g = ladderGender();
+    if(!g) return { gender: null, nodes: [], answers: [], done: 0 };
+    const nodes = [], answers = [];
+    for(let step = 0; step < LADDER_STEPS; step++){
+      const node = ladderNodeAt(step, answers);
+      const v = store.get(K.ladder(g, node));
+      if(v !== "a" && v !== "b") break;
+      nodes.push(node);
+      answers.push(v);
+    }
+    return { gender: g, nodes: nodes, answers: answers, done: answers.length };
+  }
+  function resetLadder(){
+    ["남성", "여성"].forEach(function(g){
+      LADDER_NODE_IDS.forEach(function(id){ store.del(K.ladder(g, id)); });
+    });
+  }
+  function syncQuizGenderBar(){
+    const bar = $("#quizGenderBar");
+    if(bar) bar.hidden = false;
+    const g = ladderGender() || "";
+    const hint = $("#qGenderHint");
+    if(hint) hint.textContent = g ? (g + " 맞춤 질문") : "맞춤 질문으로 진행 중";
   }
 
   const TYPES = {
-    HH: { name: "직진 불꽃 로맨티스트", line: "첫눈의 설렘도, 표현도 확실해야 심장이 뛰는 타입이에요.", keywords: ["#설렘 폭발", "#표현 확실", "#적극 연애"] },
-    HL: { name: "낭만 자유영혼", line: "설렘은 원하지만, 내 리듬과 공간은 꼭 지켜 줘야 하는 타입이에요.", keywords: ["#설렘 추구", "#쿨한 표현", "#마이페이스"] },
-    LH: { name: "따뜻한 소울메이트형", line: "큰 스파크보다 매일의 다정함이 오래가는 사람이 좋은 타입이에요.", keywords: ["#다정 표현", "#오래가는 편안함", "#함께"] },
-    LL: { name: "잔잔한 시크 동반자", line: "조용히 깊어지고 서로의 시간을 존중하는 어른의 연애가 어울려요.", keywords: ["#조용한 깊이", "#개인시간 존중", "#어른 연애"] }
+    AAA: { name: "직진 불꽃 로맨티스트", line: "첫눈의 설렘도, 표현도, 함께하는 주말도 확실해야 심장이 뛰는 타입이에요.", keywords: ["#설렘 폭발", "#표현 확실", "#적극 연애"] },
+    AAB: { name: "설레는 다정 집콕러", line: "설레는 비주얼에 확실한 표현, 주말은 둘만 아늑하게 충전하는 타입이에요.", keywords: ["#설렘 추구", "#다정 표현", "#집콕 충전"] },
+    ABA: { name: "낭만 액티비티 영혼", line: "설렘은 원하지만 내 리듬도 소중, 주말엔 함께 밖으로 나서는 타입이에요.", keywords: ["#설렘 추구", "#쿨한 표현", "#주말 액티비티"] },
+    ABB: { name: "낭만 자유영혼", line: "설렘은 원하지만, 내 리듬과 공간은 꼭 지켜 줘야 하는 타입이에요.", keywords: ["#설렘 추구", "#쿨한 표현", "#마이페이스"] },
+    BAA: { name: "든든한 직진 리더형", line: "능력과 안정감에 마음이 가고, 표현도 함께하는 시간도 확실한 타입이에요.", keywords: ["#안정감 우선", "#표현 확실", "#함께하는 리듬"] },
+    BAB: { name: "따뜻한 소울메이트형", line: "큰 스파크보다 매일의 다정함이 오래가는 사람이 좋은 타입이에요.", keywords: ["#다정 표현", "#오래가는 편안함", "#함께"] },
+    BBA: { name: "여유로운 동반자형", line: "서로의 시간을 존중하면서 주말엔 가볍게 함께 움직이는 어른의 연애가 어울려요.", keywords: ["#안정감 우선", "#개인시간 존중", "#가벼운 액티비티"] },
+    BBB: { name: "잔잔한 시크 동반자", line: "조용히 깊어지고 서로의 시간을 존중하는 어른의 연애가 어울려요.", keywords: ["#조용한 깊이", "#개인시간 존중", "#어른 연애"] }
   };
 
   /* ── 신뢰 증빙 서류: 공식 발급 서류 전용 (명함 불가) ── */
@@ -946,6 +995,17 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       badges: ["본인 인증", "미혼 인증", "직장 인증", "소득 인증", "학력 인증"],
       traits: {1:"b", 2:"a", 3:"b", 4:"b", 5:"a", 6:"b", 7:"b", 8:"b"} }
   ];
+
+  /* ── 사다리 루트별 예시 프로필 궁합 (노드 id: 1 · 2a/2b · 3a/3b · 4 · 5) ── */
+  const CANDIDATE_LADDER = {
+    f1: {"1":"a","2a":"a","2b":"a","3a":"a","3b":"b","4":"a","5":"a"},
+    f2: {"1":"b","2a":"a","2b":"b","3a":"a","3b":"a","4":"a","5":"a"},
+    f3: {"1":"b","2a":"b","2b":"a","3a":"b","3b":"a","4":"b","5":"b"},
+    m1: {"1":"a","2a":"a","2b":"a","3a":"a","3b":"a","4":"a","5":"a"},
+    m2: {"1":"b","2a":"b","2b":"a","3a":"a","3b":"a","4":"a","5":"a"},
+    m3: {"1":"b","2a":"a","2b":"a","3a":"b","3b":"b","4":"b","5":"b"}
+  };
+  CANDIDATES.forEach(function(c){ c.ladder = CANDIDATE_LADDER[c.id] || {}; });
 
   /* ── 회원 선택지 ───────────────────────── */
   const GENDER_OPTIONS = ["여성", "남성"];
@@ -1104,9 +1164,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   }
 
   /* ── 저장 값 조회 ───────────────────────── */
-  function getAnswer(i){ const v = store.get(K.bal(QUESTIONS[i].id)); return (v === "a" || v === "b") ? v : null; }
-  function getAnswered(){ return QUESTIONS.map(function(q, i){ return getAnswer(i); }); }
-  function allAnswered(){ return getAnswered().every(function(v){ return v !== null; }); }
+  function allAnswered(){ return ladderGet().done === LADDER_STEPS; }
 
   function countProfile(){
     let basic = 0;
@@ -1134,7 +1192,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   const CONSENTS = [
     { key: "terms", title: "[필수] 이용약관 및 매칭 서비스 범위 동의",
       summary: "베리페어는 파일럿 1기 매칭 주선 서비스이며, 테스트·프로필 세팅은 무료로 가볍게 이용해요.",
-      text: "베리페어(VeriPair)는 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 매칭을 주선하는 서비스입니다. 서비스 범위는 무료 선호도 테스트(8문항), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 매칭 제안·주선, 양쪽 동의 시 연락처 교환입니다. 현재는 파일럿 1기로 운영하며 정식 유료 전환을 예정하고 있고, 회사는 결혼의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
+      text: "베리페어(VeriPair)는 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 매칭을 주선하는 서비스입니다. 서비스 범위는 무료 선호도 테스트(5문항), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 매칭 제안·주선, 양쪽 동의 시 연락처 교환입니다. 현재는 파일럿 1기로 운영하며 정식 유료 전환을 예정하고 있고, 회사는 결혼의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
     { key: "privacy", title: "[필수] 개인정보·마스킹 증빙 보관·파기 동의",
       summary: "마스킹 증빙 사본은 탈퇴 시 또는 최대 1년까지 암호화 보관 후 즉시 파기해요.",
       text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·MBTI·직군·학력·연봉·자산 구간·주거)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. 공식 발급 서류만 인정하며(명함 불가), 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다." },
@@ -1202,7 +1260,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   const KAKAO_CHAT = "https://open.kakao.com/o/s2nsVw2i";
   const SHARE_URL = "https://grimgr94.github.io/veripair/";
   const SHARE_TITLE = "베리페어(VeriPair) 선호도 테스트";
-  const SHARE_TEXT = "30초 밸런스 게임으로 내 연애 선호도 알아보기";
+  const SHARE_TEXT = "30초 취향 사다리로 내 이상형 루트 찾기";
   const ENTRY = {
     type: "672876853", tags: "959976856", axes: "1588436413",
     gender: "1203476459", age: "1998608218", height: "1098199751", mbti: "2003300740",
@@ -1241,7 +1299,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       const r = computeReport();
       add(ENTRY.type, r.type.name);
       add(ENTRY.tags, r.tags.join(", "));
-      add(ENTRY.axes, "설렘 " + r.axes[0].pct + " · 표현 " + r.axes[1].pct + " · 함께 " + r.axes[2].pct);
+      add(ENTRY.axes, "첫눈 " + r.axes[0].pct + " · 속도 " + r.axes[1].pct + " · 함께 " + r.axes[2].pct);
     }
     add(ENTRY.gender, store.get(K.gender));
     add(ENTRY.age, store.get(K.age));
@@ -1491,7 +1549,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     }
   }
 
-  /* ── STEP 1: 선호도 테스트 렌더 ─────────── */
+  /* ── STEP 1: 취향 사다리 테스트 렌더 ─────── */
   function optHTML(q, k, cur){
     const o = q[k], sel = (cur === k);
     return '<button type="button" class="opt' + (sel ? " is-sel" : "") + '" data-opt="' + k + '" aria-pressed="' + sel + '">' +
@@ -1501,22 +1559,61 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     '</button>';
   }
 
+  function renderGate(dir){
+    quizView.hidden = false;
+    reportView.hidden = true;
+    const gbar = $("#quizGenderBar");
+    if(gbar) gbar.hidden = true;
+    const anim = dir === "forward" ? " enter-f" : (dir === "back" ? " enter-b" : "");
+    $("#qCount").textContent = "0 / 5";
+    $("#qTheme").textContent = "시작";
+    const fill = $("#qbarFill");
+    if(fill) fill.style.width = "0%";
+    const qbar = $("#qbar");
+    if(qbar) qbar.setAttribute("aria-valuenow", "0");
+
+    quizStage.innerHTML =
+      '<article class="paper quiz-card gate-card' + anim + '" id="gateCard">' +
+        '<h2 class="gate-title">내 취향 사다리 테스트</h2>' +
+        '<p class="gate-sub">30초 · 딱 5번만 누르면 내 취향 루트가 나와요</p>' +
+        '<div class="gate-opts">' +
+          '<button type="button" class="gate-btn" data-gender="남성">' +
+            '<span class="gate-btn-txt"><span class="gate-btn-label">남성</span><span class="gate-btn-desc">남성 맞춤 질문으로 시작</span></span>' +
+            '<span class="gate-btn-arrow" aria-hidden="true">' + ICON.arrow + '</span>' +
+          '</button>' +
+          '<button type="button" class="gate-btn" data-gender="여성">' +
+            '<span class="gate-btn-txt"><span class="gate-btn-label">여성</span><span class="gate-btn-desc">여성 맞춤 질문으로 시작</span></span>' +
+            '<span class="gate-btn-arrow" aria-hidden="true">' + ICON.arrow + '</span>' +
+          '</button>' +
+        '</div>' +
+        '<p class="gate-note">성별을 고르면 2단계 프로필의 성별·키 구간 칩도 자동으로 맞춰져요</p>' +
+      '</article>';
+
+    const back = $("#qBack");
+    if(back) back.disabled = true;
+    const hint = $("#qHint");
+    if(hint) hint.textContent = "성별을 고르면 맞춤 질문이 시작돼요";
+  }
+
   function renderQuiz(dir){
     quizView.hidden = false;
     reportView.hidden = true;
-    const qs = quizQuestions();
-    const idx = Math.max(0, Math.min(qs.length - 1, state.quizIdx));
-    const q = qs[idx];
-    const cur = getAnswer(idx);
+    const p = ladderGet();
+    const g = p.gender;
+    const idx = Math.max(0, Math.min(LADDER_STEPS - 1, state.quizIdx));
+    const node = ladderNodeAt(idx, p.answers.slice(0, idx));
+    const q = ladderQuestion(g, node);
+    if(!q){ state.view1 = "gate"; state.quizIdx = 0; renderGate(dir); return; }
+    const cur = (p.answers.length > idx) ? p.answers[idx] : null;
     const anim = dir === "forward" ? " enter-f" : (dir === "back" ? " enter-b" : "");
-    syncQuizGenderToggle();
+    syncQuizGenderBar();
 
-    $("#qCount").textContent = (idx + 1) + " / " + qs.length;
+    $("#qCount").textContent = (idx + 1) + " / " + LADDER_STEPS;
     $("#qTheme").textContent = q.theme;
     const fill = $("#qbarFill");
-    if(fill) fill.style.width = Math.round((idx + 1) / qs.length * 100) + "%";
-    const bar = $("#qbar");
-    if(bar) bar.setAttribute("aria-valuenow", String(idx + 1));
+    if(fill) fill.style.width = Math.round((idx + 1) / LADDER_STEPS * 100) + "%";
+    const qbar = $("#qbar");
+    if(qbar) qbar.setAttribute("aria-valuenow", String(idx + 1));
 
     quizStage.innerHTML =
       '<article class="paper quiz-card' + anim + '" id="quizCard">' +
@@ -1529,18 +1626,24 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       '</article>';
 
     const back = $("#qBack");
-    if(back) back.disabled = (idx === 0);
+    if(back) back.disabled = false;
     const hint = $("#qHint");
-    if(hint) hint.textContent = (idx === 0 && !cur) ? "답을 고르면 바로 다음 질문으로 넘어가요" : "";
+    if(hint) hint.textContent = idx === 0 ? "답에 따라 다음 질문이 달라져요" : "답을 고르면 바로 다음 질문으로 넘어가요";
   }
 
   function onOptClick(btn){
     if(state.locked) return;
-    const q = quizQuestions()[state.quizIdx];
+    const p = ladderGet();
+    const g = p.gender;
+    if(!g) return;
+    const idx = Math.max(0, Math.min(LADDER_STEPS - 1, state.quizIdx));
+    const node = ladderNodeAt(idx, p.answers.slice(0, idx));
+    const q = ladderQuestion(g, node);
+    if(!q) return;
     const key = btn.dataset.opt;
     if(key !== "a" && key !== "b") return;
     state.locked = true;
-    store.set(K.bal(q.id), key);
+    store.set(K.ladder(g, node), key);
     toast(q[key].comment, 1500);
 
     $$(".opt", quizStage).forEach(function(b){
@@ -1552,7 +1655,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
     const wait = reduceMotion ? 140 : 640;
     setTimeout(function(){
-      if(state.quizIdx < QUESTIONS.length - 1){
+      if(state.quizIdx < LADDER_STEPS - 1){
         state.quizIdx++;
         renderQuiz("forward");
       } else {
@@ -1565,49 +1668,47 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   /* ── STEP 1: 타입 리포트 계산/렌더 ───────── */
   function computeReport(){
-    const ans = getAnswered().map(function(v){ return v === "a"; }); // true = A 선택
-    const aE = ans[0], aYoung = ans[1], aTall = ans[2], aSpark = ans[3];
-    const aFamily = ans[4], aSpend = ans[5], aExpress = ans[6], aActive = ans[7];
+    const p = ladderGet();
+    const g = p.gender;
+    const ans = p.answers;
+    const opts = p.nodes.map(function(node, i){ return ladderQuestion(g, node)[ans[i]]; });
+    const a1 = ans[0] === "a", a3 = ans[2] === "a", a4 = ans[3] === "a", a5 = ans[4] === "a";
 
-    const sparkScore = (aYoung ? 1 : 0) + (aSpark ? 2 : 0);      // 0..3
-    const expScore = (aE ? 1 : 0) + (aExpress ? 2 : 0);          // 0..3
-    const togScore = (aFamily ? 1 : 0) + (aSpend ? 1 : 0) + (aActive ? 1 : 0); // 0..3
-    const pctMap = [25, 49, 73, 97];
-    const sparkHigh = sparkScore >= 2, expHigh = expScore >= 2, togHigh = togScore >= 2;
-    const typeKey = (sparkHigh ? "H" : "L") + (expHigh ? "H" : "L");
-    const type = TYPES[typeKey];
+    const typeKey = (a1 ? "A" : "B") + (a3 ? "A" : "B") + (a5 ? "A" : "B");
+    const type = TYPES[typeKey] || TYPES.ABA;
+    const tags = opts.map(function(o){ return o.tag; });
+    const crumbs = opts.map(function(o){ return o.crumb; });
 
-    const tags = quizQuestions().map(function(q, i){ return q[ans[i] ? "a" : "b"].tag; });
+    const togetherScore = (a4 ? 1 : 0) + (a5 ? 1 : 0);
     const axes = [
-      { name: "설렘 온도", pct: pctMap[sparkScore], cap: sparkHigh ? "설레는 첫인상과 불꽃을 중시해요" : "잔잔하고 편안한 온기를 중시해요" },
-      { name: "표현 온도", pct: pctMap[expScore], cap: expHigh ? "연락과 표현이 잦은 편이 좋아요" : "각자의 시간을 존중하는 편이 좋아요" },
-      { name: "함께 온도", pct: pctMap[togScore], cap: togHigh ? "주말과 소비까지 함께하는 걸 좋아해요" : "혼자만의 리듬과 알뜰함이 편해요" }
+      { name: "첫눈 온도", pct: a1 ? 88 : 42, cap: a1 ? "보는 순간 설레는 비주얼·케미를 우선해요" : "직업·경제력·안정감이 먼저 보여요" },
+      { name: "관계 속도", pct: a3 ? 88 : 42, cap: a1
+          ? (a3 ? "연락과 표현이 잦은 다정한 연애가 좋아요" : "각자의 시간을 존중하는 편이 좋아요")
+          : (a3 ? "결혼·출산까지 같은 목표로 진지하게 가요" : "좋은 사람부터 천천히 알아가는 게 편해요") },
+      { name: "함께 온도", pct: [34, 62, 90][togetherScore], cap: togetherScore === 2 ? "같이 쓰고 주말도 함께 밖으로, 붙어 다니는 리듬"
+          : (togetherScore === 1 ? "평일엔 알뜰히, 주말엔 함께 여유롭게" : "각자 알뜰히 모으고 주말엔 집에서 충전") }
     ];
     const dir = [
-      sparkHigh ? "첫눈의 설렘이 확실한 분에게 심장이 먼저 반응해요." : "큰 불꽃보다 오래 통하는 편안함에 마음이 가요.",
-      expHigh ? "연락과 애정표현을 아끼지 않는 다정한 분이 잘 맞아요." : "서로의 시간을 존중하면서 필요할 때 곁에 있어 주는 분이 좋아요.",
-      (store.get(K.gender) === "남성"
-        ? "눈에 들어오는 스타일은 \u201C" + (aYoung ? "외모" : "능력") + "\u201D · \u201C" + (aTall ? "연상" : "연하") + "\u201D 쪽이에요."
-        : "눈에 들어오는 스타일은 \u201C" + (aYoung ? "훈남 30대" : "능력 있는 40대") + "\u201D · \u201C" + (aTall ? "키 큰 회사원" : "키 작은 전문직") + "\u201D 쪽이에요."),
-      (aFamily ? "결혼과 출산을 함께 그리는" : "딩크처럼 둘만의 자유를 지키는") + " 미래, " +
-        (aSpend ? "같이 쓰는 소비" : "알뜰하게 모으는 생활") + ", " +
-        (aActive ? "주말엔 같이 밖으로 나서는" : "주말엔 집에서 충전하는") + " 리듬이면 더 잘 맞아요."
+      a1 ? "첫눈의 설렘이 확실한 분에게 심장이 먼저 반응해요." : "듬직한 직업과 안정감이 느껴지는 분에게 마음이 가요.",
+      a1
+        ? (a3 ? "연락과 애정표현을 아끼지 않는 다정한 분이 잘 맞아요." : "서로의 시간을 존중하면서 필요할 때 곁에 있어 주는 분이 좋아요.")
+        : (a3 ? "결혼과 출산이라는 같은 목표를 향해 진지하게 나아가는 분이 좋아요." : "좋은 사람부터 천천히 알아가는 여유 있는 만남이 편해요."),
+      "가장 먼저 보는 건 \u201C" + crumbs[0] + "\u201D, 스타일은 \u201C" + crumbs[1] + "\u201D 쪽이에요.",
+      (a4 ? "같이 쓰는 소비" : "계획형 저축") + ", " + (a5 ? "주말엔 같이 밖으로 나서는" : "주말엔 집에서 충전하는") + " 리듬이면 더 잘 맞아요."
     ];
-    return { type: type, tags: tags, axes: axes, dir: dir };
+    return { type: type, tags: tags, crumbs: crumbs, routeLine: crumbs.join(" → "), axes: axes, dir: dir };
   }
 
   function renderReport(){
-    if(!allAnswered()){ state.view1 = "quiz"; renderQuiz(null); return; }
+    if(!allAnswered()){ state.view1 = "gate"; state.quizIdx = 0; renderGate(null); return; }
     const r = computeReport();
     const prof = countProfile();
-    // 1단계 성별 토글로 자동 연동된 성별 1칸만으로는 프로필 세팅 완료로 보지 않아, 리포트의 기본 CTA가 2단계로 이어지게 한다.
+    // 1단계 성별 선택으로 자동 연동된 성별 1칸만으로는 프로필 세팅 완료로 보지 않는다.
     const hasProfile = (prof.basic - (store.get(K.gender) ? 1 : 0)) > 0;
-    const primaryTxt = hasProfile ? "추천 프로필 확인하기" : "내 프로필 30초 세팅하기";
-    const primaryGoto = hasProfile ? 3 : 2;
-    const shareText = "[베리페어 선호도 테스트] 나의 이상형 타입: " + r.type.name + "\n" +
-      "설렘 온도 " + r.axes[0].pct + "% · 표현 온도 " + r.axes[1].pct + "% · 함께 온도 " + r.axes[2].pct + "%\n" +
+    const shareText = "[베리페어 취향 사다리 테스트] 나의 이상형 타입: " + r.type.name + "\n" +
+      "내가 걸어온 취향 루트: " + r.routeLine + "\n" +
       "키워드: " + r.tags.join(", ");
-    const reportShareLine = "[베리페어 선호도 테스트] 나의 이상형 타입은 「" + r.type.name + "」 — 설렘 " + r.axes[0].pct + "% · 표현 " + r.axes[1].pct + "% · 함께 " + r.axes[2].pct + "%";
+    const reportShareLine = "[베리페어 취향 사다리 테스트] 나의 이상형 타입은 「" + r.type.name + "」 — " + r.routeLine;
 
     const toastEl = $("#toast");
     if(toastEl) toastEl.classList.remove("show");
@@ -1621,6 +1722,12 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<h1 class="type-name">' + r.type.name + '</h1>' +
           '<p class="type-line">' + r.type.line + '</p>' +
           '<div class="type-tags">' + r.type.keywords.map(function(k){ return '<span class="type-tag">' + k + '</span>'; }).join("") + '</div>' +
+        '</div>' +
+        '<div class="route-box" aria-label="내가 걸어온 취향 루트">' +
+          '<p class="route-title">내가 걸어온 취향 루트</p>' +
+          '<div class="route-list">' +
+            r.crumbs.map(function(c){ return '<span class="route-chip">' + c + '</span>'; }).join('<span class="route-arrow" aria-hidden="true"> → </span>') +
+          '</div>' +
         '</div>' +
         '<div class="axes" aria-label="성향 지수">' +
           r.axes.map(function(a){
@@ -1645,11 +1752,11 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '</div>' +
         '<p class="fine">재미로 보는 성향 리포트예요. 테스트·1차 제안은 무료이며, 실제 매칭은 매니저가 공식 서류를 확인한 뒤 진행해요.</p>' +
         '<div class="report-actions">' +
-          '<button type="button" class="btn btn-primary" data-goto="' + primaryGoto + '">' + primaryTxt + ' ' + ICON.arrow + '</button>' +
+          '<button type="button" class="btn btn-primary" data-goto="2">내 프로필 30초 세팅하기 ' + ICON.arrow + '</button>' +
           '<button type="button" class="btn btn-share" id="reportShareBtn">' + ICON.share + ' 내 결과·테스트 공유하기</button>' +
           '<div class="report-sub-actions">' +
-            (hasProfile ? '<button type="button" class="btn btn-ghost" data-goto="2">스펙 수정</button>' : '') +
-            '<button type="button" class="btn btn-ghost" id="reportRetry">답변 다시 고르기</button>' +
+            (hasProfile ? '<button type="button" class="btn btn-ghost" data-goto="3">추천 프로필 확인하기</button>' : '') +
+            '<button type="button" class="btn btn-ghost" id="reportRetry">처음부터 다시 타기</button>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -1694,9 +1801,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const retry = $("#reportRetry");
     if(retry){
       retry.addEventListener("click", function(){
-        state.view1 = "quiz";
+        resetLadder();
+        state.view1 = "gate";
         state.quizIdx = 0;
-        renderQuiz("back");
+        renderGate("back");
         window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
       });
     }
@@ -1873,14 +1981,15 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   /* ── STEP 3: 추천 프로필 ─────────────────── */
   function matchFor(c){
-    const ans = getAnswered();
+    const p = ladderGet();
     let n = 0, agree = 0, reasons = [];
-    quizQuestions().forEach(function(q, i){
-      const a = ans[i];
-      if(!a) return;
+    for(let i = 0; i < p.answers.length; i++){
+      const q = ladderQuestion(p.gender, p.nodes[i]);
+      if(!q) continue;
+      const a = p.answers[i];
       n++;
-      if(c.traits[q.id] === a){ agree++; reasons.push(q[a].reason); }
-    });
+      if(c.ladder && c.ladder[p.nodes[i]] === a){ agree++; reasons.push(q[a].reason); }
+    }
     const pct = n ? Math.round(58 + (agree / n) * 40) : null;
     return { pct: pct, agree: agree, n: n, reasons: reasons };
   }
@@ -1949,12 +2058,15 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   function renderMember(){
     const list = getCandidates();
-    const answered = getAnswered().filter(function(v){ return v; }).length;
+    const lp = ladderGet();
+    const answered = lp.answers.length;
     const prof = countProfile();
-    const ans = getAnswered();
-    const tags = quizQuestions().map(function(q, i){ return ans[i] ? q[ans[i]].tag : null; }).filter(Boolean);
+    const tags = lp.answers.map(function(a, i){
+      const q = ladderQuestion(lp.gender, lp.nodes[i]);
+      return q ? q[a].tag : null;
+    }).filter(Boolean);
     const tagLine = answered > 0
-      ? "선호도 테스트 " + answered + "/8 완료 · 내 취향: " + tags.slice(0, 3).join(" · ") + (tags.length > 3 ? " 외 " + (tags.length - 3) + "개" : "")
+      ? "선호도 테스트 " + answered + "/5 완료 · 내 취향: " + tags.slice(0, 3).join(" · ") + (tags.length > 3 ? " 외 " + (tags.length - 3) + "개" : "")
       : "아직 선호도 테스트를 하지 않았어요";
 
     let html =
@@ -1963,7 +2075,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '<p>선호도 테스트 답변으로 궁합을 계산했어요. 마음에 들면 <b>관심 있음</b>, 아니면 <b>패스</b>를 눌러 주세요.</p>' +
         '<div class="member-bar">' +
           '<span class="pill-light">' + tagLine + '</span>' +
-          (answered < 8 ? '<button type="button" class="pill-light pill-btn" data-goto="1">' + (answered === 0 ? "선호도 테스트 하러 가기" : "테스트 마저 하기 →") + '</button>' : '') +
+          (answered < 5 ? '<button type="button" class="pill-light pill-btn" data-goto="1">' + (answered === 0 ? "선호도 테스트 하러 가기" : "테스트 마저 하기 →") + '</button>' : '') +
         '</div>' +
         (prof.basic < prof.max
           ? '<div class="callout-light"><span>프로필을 세팅하면 더 잘 맞는 추천을 확인할 수 있어요.</span><button type="button" class="btn btn-gold" data-goto="2">프로필 세팅하기</button></div>'
@@ -2000,13 +2112,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     if(cta) cta.hidden = (n !== 2);
 
     if(n === 1){
-      if(state.view1 === "report" && allAnswered()){
-        renderReport();
-      } else {
-        state.view1 = "quiz";
-        if(state.quizIdx < 0 || state.quizIdx > QUESTIONS.length - 1) state.quizIdx = 0;
-        renderQuiz(null);
-      }
+      // 1단계에 들어오면 항상 '남성 / 여성' 시작 카드부터 연다. (기존 저장값은 건드리지 않는다)
+      state.view1 = "gate";
+      state.quizIdx = 0;
+      renderGate(null);
     } else if(n === 2){
       renderStep2(null);
       updateCTA();
@@ -2046,24 +2155,31 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       }
     });
 
-    // STEP 1 · 성별 토글 (남성/여성 선택은 K.gender에 자동 연동 → 2단계 성별·키 칩 세트도 함께 맞춰짐)
-    const quizGenderToggle = $("#quizGenderToggle");
-    if(quizGenderToggle){
-      quizGenderToggle.addEventListener("click", function(e){
-        const btn = e.target.closest ? e.target.closest(".qg-btn") : null;
-        if(!btn) return;
-        const val = btn.dataset.qgender;
-        if(val !== "남성" && val !== "여성") return;
-        if(store.get(K.gender) === val) return;
-        store.set(K.gender, val);
-        syncQuizGenderToggle();
-        if(state.view1 === "quiz" && (state.quizIdx === 1 || state.quizIdx === 2)) renderQuiz(null);
-        toast(val + " 기준으로 2·3번 질문을 맞췄어요", 1500);
+    // STEP 1 · 상단 '성별 다시 고르기' (시작 카드로 돌아가 성별을 다시 고른다)
+    const qGenderBack = $("#qGenderBack");
+    if(qGenderBack){
+      qGenderBack.addEventListener("click", function(){
+        if(state.locked) return;
+        state.view1 = "gate";
+        state.quizIdx = 0;
+        renderGate("back");
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
       });
     }
 
-    // STEP 1
+    // STEP 1 · 시작 카드(성별 선택) + 문항 선택
     quizStage.addEventListener("click", function(e){
+      const gbtn = e.target.closest ? e.target.closest(".gate-btn[data-gender]") : null;
+      if(gbtn){
+        const val = gbtn.dataset.gender;
+        if(val !== "남성" && val !== "여성") return;
+        store.set(K.gender, val);
+        state.view1 = "quiz";
+        state.quizIdx = 0;
+        renderQuiz("forward");
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        return;
+      }
       const opt = e.target.closest ? e.target.closest(".opt") : null;
       if(opt) onOptClick(opt);
     });
@@ -2071,9 +2187,14 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     if(qBack){
       qBack.addEventListener("click", function(){
         if(state.locked) return;
+        if(state.view1 !== "quiz") return;
         if(state.quizIdx > 0){
           state.quizIdx--;
           renderQuiz("back");
+        } else {
+          state.view1 = "gate";
+          state.quizIdx = 0;
+          renderGate("back");
         }
       });
     }
@@ -2220,17 +2341,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   /* ── 시작 ───────────────────────────────── */
   function init(){
-    const firstUn = QUESTIONS.findIndex(function(q){
-      const v = store.get(K.bal(q.id));
-      return v !== "a" && v !== "b";
-    });
-    if(firstUn === -1){
-      state.view1 = "report";
-      state.quizIdx = QUESTIONS.length - 1;
-    } else {
-      state.view1 = "quiz";
-      state.quizIdx = firstUn;
-    }
+    // 1단계에 들어오면 항상 '남성 / 여성' 시작 카드부터 연다.
+    // 기존에 저장된 값(프로필·이전 답변)은 지우지 않고 그대로 둔다.
+    state.view1 = "gate";
+    state.quizIdx = 0;
     bindEvents();
     showStep(1, { noScroll: true });
   }
