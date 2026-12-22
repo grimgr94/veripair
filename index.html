@@ -343,17 +343,14 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .chip:active{transform:scale(.97)}
 .chip.is-sel{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);box-shadow:0 8px 16px -12px rgba(80,15,30,.75)}
 .chip.is-sel::before{content:"✓";font-size:12.5px;font-weight:700;line-height:1}
-.stepper{display:flex;align-items:center;gap:14px}
-.hbtn{
-  width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--opt-bg);color:var(--ink);
-  font-size:24px;font-weight:500;display:grid;place-items:center;cursor:pointer;font-family:var(--sans);line-height:1;
-  transition:transform .1s, background .15s;
+.f-assure{margin:7px 0 0;font-size:12px;font-weight:600;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.p2-skip{
+  display:flex;align-items:center;width:max-content;max-width:100%;min-height:44px;
+  margin:2px 0 -8px auto;padding:6px 2px;border:none;background:none;
+  color:var(--velvet-gold);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:right;
 }
-.hbtn:active{transform:scale(.93);background:var(--primary-soft)}
-.step-val{display:flex;align-items:baseline;justify-content:center;gap:4px;min-width:104px}
-.step-val b{font-family:var(--num);font-size:34px;font-weight:600;line-height:1;color:var(--ink);letter-spacing:.01em}
-.step-val span{font-size:14px;font-weight:600;color:var(--ink-2)}
-.step-val.unset b{color:var(--ink-2);opacity:.7}
+.p2-skip:active{opacity:.72}
 .mbti-display{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
 .mbti-slots{display:flex;gap:6px}
 .mbti-slot{
@@ -692,6 +689,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       <div class="step2-head">
         <h1 class="velvet-title">내 프로필 30초 세팅</h1>
         <p class="velvet-sub">선호도 테스트처럼 톡톡 눌러만 주세요. 정확한 숫자 대신 구간만 골라도 매칭 제안이 열려요. 입력한 내용은 이 탭에만 남고, 주선 신청할 때만 비공개 접수처로 전송돼요.</p>
+        <button type="button" class="p2-skip" id="p2Skip" data-goto="3" data-skip="1">건너뛰고 매칭·요금 먼저 보기 →</button>
       </div>
       <div class="p2-progress">
         <div class="p2-line">
@@ -910,6 +908,37 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   const INCOME_OPTIONS = ["3천 이하", "3~4천", "4~5천", "5~6천", "6~8천", "8천~1억", "1억 이상"];
   const ASSET_OPTIONS = ["5천 이하", "5천~1억", "1~3억", "3~5억", "5~10억", "10억 이상"];
   const HOUSING_OPTIONS = ["자가(아파트)", "자가(주택·빌라)", "전세", "월세", "가족과 거주"];
+  const HEIGHT_OPTIONS_M = ["170 미만", "170~174", "175~179", "180~184", "185+"];
+  const HEIGHT_OPTIONS_F = ["155 미만", "155~159", "160~164", "165~169", "170+"];
+  function heightOptions(g){ return g === "여성" ? HEIGHT_OPTIONS_F : HEIGHT_OPTIONS_M; }
+  function heightLabelMid(label){
+    const t = String(label == null ? "" : label).trim();
+    if(t === "170 미만") return 168;
+    if(t === "155 미만") return 153;
+    if(t === "185+") return 187;
+    if(t === "170+") return 172;
+    const m = t.match(/^(\d+)\s*~\s*(\d+)$/);
+    return m ? Math.round((parseInt(m[1], 10) + parseInt(m[2], 10)) / 2) : 0;
+  }
+  function heightLabelFor(raw, g){
+    const set = heightOptions(g);
+    const t = String(raw == null ? "" : raw).trim();
+    if(!t) return "";
+    const n = /^\d+$/.test(t) ? parseInt(t, 10) : heightLabelMid(t);
+    if(!n) return "";
+    if(g === "여성"){
+      if(n < 155) return set[0];
+      if(n <= 159) return set[1];
+      if(n <= 164) return set[2];
+      if(n <= 169) return set[3];
+      return set[4];
+    }
+    if(n < 170) return set[0];
+    if(n <= 174) return set[1];
+    if(n <= 179) return set[2];
+    if(n <= 184) return set[3];
+    return set[4];
+  }
   const MBTI_ROWS = [
     [["E", "외향"], ["I", "내향"]],
     [["S", "감각"], ["N", "직관"]],
@@ -1140,11 +1169,19 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   ];
   let submitState = "idle"; // idle | sending | fail
   function heightBand(h){
-    const n = parseInt(h, 10);
-    if(!n) return "";
-    if(n >= 190) return "190cm 이상";
-    const lo = Math.max(145, Math.floor(n / 5) * 5);
-    return lo + "~" + (lo + 4) + "cm";
+    const t = String(h == null ? "" : h).trim();
+    if(!t) return "";
+    if(/^\d+$/.test(t)){
+      const n = parseInt(t, 10);
+      if(!n) return "";
+      if(n >= 190) return "190cm 이상";
+      const lo = Math.max(145, Math.floor(n / 5) * 5);
+      return lo + "~" + (lo + 4) + "cm";
+    }
+    if(/\+$/.test(t)) return t.replace(/\+\s*$/, "cm 이상");
+    if(/미만$/.test(t)) return t.replace(/\s*미만\s*$/, "cm 미만");
+    if(/^\d+\s*~\s*\d+$/.test(t)) return t.replace(/\s+/g, "") + "cm";
+    return t;
   }
   function validMbti(){
     const v = store.get(K.mbti) || "";
@@ -1630,6 +1667,36 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     '</div>';
   }
 
+  function heightChipGroup(){
+    const g = store.get(K.gender) || "";
+    const set = heightOptions(g);
+    const sel = heightLabelFor(store.get(K.height), g);
+    return '<div class="field" id="heightField">' +
+      '<div class="f-label"><span>키</span><span class="f-note">구간만 톡톡 눌러 주세요</span></div>' +
+      '<div class="chips" data-key="' + K.height + '" data-height="1" role="group" aria-label="키 구간 선택">' +
+        set.map(function(o){
+          const on = (sel === o);
+          return '<button type="button" class="chip' + (on ? " is-sel" : "") + '" data-val="' + esc(o) + '" aria-pressed="' + on + '">' + esc(o) + '</button>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+  }
+
+  function refreshHeightField(){
+    const cur = $("#heightField");
+    if(!cur) return;
+    const g = store.get(K.gender) || "";
+    const raw = store.get(K.height);
+    if(raw){
+      const t = String(raw).trim();
+      if(t && !/^\d+$/.test(t)){
+        const mapped = heightLabelFor(t, g);
+        if(mapped && mapped !== t) store.set(K.height, mapped);
+      }
+    }
+    cur.outerHTML = heightChipGroup();
+  }
+
   const P2_CARDS = [
     { n: 1, label: "기본 느낌" },
     { n: 2, label: "하는 일" },
@@ -1638,9 +1705,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   function renderProfileCard(n, anim){
     if(n === 1){
-      const heightSaved = store.get(K.height);
-      const defH = store.get(K.gender) === "남성" ? 173 : 165;
-      const hVal = heightSaved ? parseInt(heightSaved, 10) : defH;
       const mbti = (store.get(K.mbti) || "----").padEnd(4, "-").slice(0, 4);
       const mbtiSlots = [0, 1, 2, 3].map(function(i){
         const on = mbti[i] !== "-";
@@ -1659,14 +1723,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '<p class="sec-sub">성별·나이·키·MBTI만 톡톡 눌러 주세요.</p>' +
         chipGroup("성별", K.gender, GENDER_OPTIONS) +
         chipGroup("나이", K.age, AGE_OPTIONS) +
-        '<div class="field">' +
-          '<div class="f-label"><span>키</span><span class="f-note">− / + 로 1cm씩 조절해요</span></div>' +
-          '<div class="stepper">' +
-            '<button type="button" class="hbtn" data-step="-1" aria-label="키 1cm 줄이기">−</button>' +
-            '<div class="step-val' + (heightSaved ? "" : " unset") + '" id="heightVal"><b id="heightNum">' + hVal + '</b><span>cm</span></div>' +
-            '<button type="button" class="hbtn" data-step="1" aria-label="키 1cm 늘리기">+</button>' +
-          '</div>' +
-        '</div>' +
+        heightChipGroup() +
         '<div class="field">' +
           '<div class="f-label"><span>MBTI</span><span class="f-note">네 칸을 각각 골라 주세요</span></div>' +
           '<div class="mbti-display"><span class="f-note">내 MBTI</span><span class="mbti-slots" id="mbtiSlots" aria-live="polite">' + mbtiSlots + '</span></div>' +
@@ -1678,11 +1735,13 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       const company = store.get(K.company) || "";
       return '<section class="paper form-card' + anim + '" aria-label="2장 하는 일">' +
         '<h2 class="sec-title">하는 일</h2>' +
-        '<p class="sec-sub">직군과 학벌을 골라 주세요. 직장명은 비워도 괜찮아요.</p>' +
-        chipGroup("직군", K.job, JOB_OPTIONS) +
+        '<p class="sec-sub">직업군과 학벌을 골라 주세요. 회사명은 안 쓰셔도 괜찮아요.</p>' +
+        chipGroup("직업군", K.job, JOB_OPTIONS) +
+        '<p class="f-assure">정확한 직장은 나중에 서류 인증 때만 매니저에게만 보여요.</p>' +
         '<div class="field">' +
-          '<div class="f-label"><span>직장명 <span class="f-note">(선택 · 접수 전송 안 함)</span></span></div>' +
+          '<div class="f-label"><span>회사명 <span class="f-note">(선택 · 안 쓰셔도 돼요)</span></span></div>' +
           '<input class="text-input" id="companyInput" type="text" maxlength="30" placeholder="예: 삼성전자" autocomplete="off" value="' + esc(company) + '">' +
+          '<p class="f-assure">추천 카드엔 절대 공개되지 않아요.</p>' +
         '</div>' +
         chipGroup("학벌", K.edu, EDU_OPTIONS) +
       '</section>';
@@ -1965,25 +2024,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           c.classList.toggle("is-sel", on);
           c.setAttribute("aria-pressed", String(on));
         });
-        if(key === K.gender && !store.get(K.height)){
-          const num = $("#heightNum");
-          if(num) num.textContent = String((!wasOn && val === "남성") ? 173 : 165);
-        }
-        updateCTA();
-        return;
-      }
-      const hb = e.target.closest ? e.target.closest(".hbtn") : null;
-      if(hb){
-        const step = parseInt(hb.dataset.step, 10);
-        const saved = store.get(K.height);
-        const def = (store.get(K.gender) === "남성") ? 173 : 165;
-        let h = saved ? parseInt(saved, 10) : def;
-        h = Math.min(200, Math.max(145, h + step));
-        store.set(K.height, String(h));
-        const box = $("#heightVal");
-        if(box) box.classList.remove("unset");
-        const num = $("#heightNum");
-        if(num) num.textContent = String(h);
+        if(key === K.gender) refreshHeightField();
         updateCTA();
         return;
       }
