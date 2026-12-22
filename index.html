@@ -1239,6 +1239,30 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     return "준비 완료! 아래 주선 신청 버튼을 누르면 비공개 접수처로 전송돼요.";
   }
 
+  function pricingSectionHTML(){
+    return '<div class="verify-wrap pricing-wrap" id="pricingSec">' +
+      '<section class="paper verify-card pricing-card" aria-labelledby="pricingTitle">' +
+        '<div class="verify-head">' +
+          '<h2 class="verify-title" id="pricingTitle">이용 요금 · 3단계 횟수제 (부가세 포함)</h2>' +
+        '</div>' +
+        '<ul class="price-list">' +
+          '<li><span>테스트 · 1차 제안</span><b>무료</b></li>' +
+        '</ul>' +
+        planTiersHTML() +
+        '<p class="fine fine-left">플랜(1회 / 3회권)은 접수 후 매니저 안내 단계에서 확정하며, 실제 결제는 아직 이뤄지지 않아요.</p>' +
+        '<div class="info-block">' +
+          '<h3>차감 · 이월 규칙</h3>' +
+          '<ul class="rule-list">' +
+            '<li><b>만남 1회 = 양쪽 수락 및 실제 약속 확정 기준</b>으로 <b>1회 차감</b></li>' +
+            '<li>프로필 단순 제안·열람, <b>상대방 거절</b>, <b>서류 불일치</b>는 <b>차감 없음</b></li>' +
+            '<li><b>제안은 드렸으나</b> 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 <b>이월 없음</b></li>' +
+            '<li><b>매니저 측 제안 부족</b>으로 성사되지 못한 횟수만 <b>익월 자동 이월</b> 또는 <b>비례 환불</b></li>' +
+          '</ul>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
   function verifySectionHTML(force){
     const liked = likedCandidates();
     if(liked.length === 0 && !force){
@@ -1285,23 +1309,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<h3>인증 배지 안내</h3>' +
           '<p>원본 서류나 정확한 소득·자산 금액은 상대에게 보여 주지 않아요. 매니저가 공식 서류를 확인한 뒤 프로필에 아래 배지만 붙여요.</p>' +
           '<div class="badge-row">' + BADGE_GUIDE.map(function(b){ return '<span class="badge">' + ICON.check + b + '</span>'; }).join("") + '</div>' +
-        '</div>' +
-        '<div class="info-block">' +
-          '<h3>이용 요금 · 3단계 횟수제 (부가세 포함)</h3>' +
-          '<ul class="price-list">' +
-            '<li><span>테스트 · 1차 제안</span><b>무료</b></li>' +
-          '</ul>' +
-          planTiersHTML() +
-          '<p class="fine fine-left">플랜(1회 / 3회권)은 접수 후 매니저 안내 단계에서 확정하며, 실제 결제는 아직 이뤄지지 않아요.</p>' +
-        '</div>' +
-        '<div class="info-block">' +
-          '<h3>차감 · 이월 규칙</h3>' +
-          '<ul class="rule-list">' +
-            '<li><b>만남 1회 = 양쪽 수락 및 실제 약속 확정 기준</b>으로 <b>1회 차감</b></li>' +
-            '<li>프로필 단순 제안·열람, <b>상대방 거절</b>, <b>서류 불일치</b>는 <b>차감 없음</b></li>' +
-            '<li><b>제안은 드렸으나</b> 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 <b>이월 없음</b></li>' +
-            '<li><b>매니저 측 제안 부족</b>으로 성사되지 못한 횟수만 <b>익월 자동 이월</b> 또는 <b>비례 환불</b></li>' +
-          '</ul>' +
         '</div>' +
         '<div class="info-block">' +
           '<h3>환불 · 취소 기준</h3>' +
@@ -1854,6 +1861,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       '<div class="notice-box" role="note"><b>가상 예시 프로필</b><span>아래 추천 프로필은 화면 이해를 돕기 위한 가상의 예시이며 실제 회원 정보가 아니에요. 주선 신청 시 선호도 테스트 결과·프로필 구간·선택한 플랜·동의 여부만 비공개 접수처로 전송돼요.</span></div>' +
       '<div class="cand-grid">' + list.map(function(x, i){ return candCardHTML(x.c, x.m, i === 0 && x.m.n > 0); }).join("") + '</div>' +
       '<p class="badge-note">✓ 배지는 매니저가 공식 발급 서류를 확인했다는 표시예요. 서류 원본과 정확한 소득·자산 금액은 공개되지 않아요.</p>' +
+      pricingSectionHTML() +
       verifySectionHTML(state.forceVerify) +
       '<p class="velvet-fine">가상 예시 프로필로 만든 화면이에요. 실제 서비스에서는 공식 서류 검증을 통과한 회원만 소개됩니다.</p>';
 
