@@ -573,6 +573,12 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .prototype-done h3{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--heading-accent);margin:0 0 6px}
 .prototype-done p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
 .prototype-done .undo-btn{margin-top:8px}
+.prototype-done .done-kakao{margin-top:12px;width:100%}
+.kv-link{color:var(--heading-accent);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:keep-all}
+.kv-link:active{opacity:.65}
+.site-foot .kv-link{color:var(--velvet-gold)}
+.foot-kakao{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--velvet-gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.foot-kakao:active{opacity:.7}
 .site-foot{
   margin:26px auto 0;max-width:600px;padding:16px 4px 4px;border-top:1px solid var(--velvet-line);
   color:var(--velvet-sub);font-size:11.5px;line-height:1.6;text-align:center;word-break:keep-all;opacity:.95;
@@ -668,7 +674,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   <footer class="site-foot">
     <p><b>베리페어 (VeriPair)</b> · 파일럿 1기 준비 중</p>
     <p>이 페이지는 파일럿 1기 신청 접수 페이지예요. 신청 내용은 비공개 접수처로 전송되고, 결제와 실제 매칭 주선은 매니저 안내 후 진행돼요.</p>
-    <p>증빙 서류는 이 웹페이지에 업로드하지 않으며, 공식 발급 서류만 별도 안내 채널로 제출받습니다.</p>
+    <p>증빙 서류는 이 웹페이지에 업로드하지 않으며, 공식 발급 서류만 <a class="kv-link" href="https://open.kakao.com/o/s2nsVw2i" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>으로 제출받습니다.</p>
+    <p><a class="foot-kakao" href="https://open.kakao.com/o/s2nsVw2i" target="_blank" rel="noopener noreferrer">1:1 문의 (카톡 오픈채팅) →</a></p>
     <p>사업자 정보 · 이용약관 · 개인정보처리방침은 정식 오픈 전 게시됩니다.</p>
   </footer>
 </main>
@@ -909,7 +916,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     { key: "privacy", title: "[필수] 개인정보 수집·이용 및 보관 동의",
       text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·MBTI·직군·학력·연봉·자산 구간·주거)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. 매칭 프로필은 회원 탈퇴 시까지 보관 후 파기됩니다." },
     { key: "docs", title: "[필수] 증빙 서류 보관·파기 안내 확인",
-      text: "공식 발급 서류만 인정하며(명함 불가), 주민등록번호 뒷자리를 가린 마스킹 사본만 별도 안내되는 카카오톡 1:1 오픈채팅으로 제출합니다. 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다." },
+      text: "공식 발급 서류만 인정하며(명함 불가), 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다." },
     { key: "fee", title: "[필수] 비용 및 환불·취소 기준 확인",
       text: "테스트·1차 제안은 무료입니다. 이용 플랜(부가세 포함): 1회 체험 50,000원(매칭 1회) · 스탠다드 89,000원/월(월 2회 매칭, 회당 44,500원) · 프리미엄 159,000원/월(월 4회 매칭 + 우선 제안, 회당 39,750원). 차감·이월: 상대 거절 시 차감 없음 · 양쪽 동의·연락처 교환 시 1회 차감 · 제안은 드렸으나 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 이월 없음(당월 소멸) · 매니저 측 제안 부족으로 성사되지 못한 횟수만 익월 자동 이월 또는 비례 환불. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." }
   ];
@@ -929,6 +936,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
      신청 버튼을 누르면 필수 동의 후 아래 항목만 비공개 접수 폼으로 전송한다.
      이름·전화번호·증빙 서류는 보내지 않으며, 시트 ID는 이 페이지에 넣지 않는다. */
   const FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSd_FdyTjniE8KjNyrGBwy8AUydweorDuaAX7szGydaLLhopiQ/formResponse";
+  const KAKAO_CHAT = "https://open.kakao.com/o/s2nsVw2i";
   const ENTRY = {
     type: "672876853", tags: "959976856", axes: "1588436413",
     gender: "1203476459", age: "1998608218", height: "1098199751", mbti: "2003300740",
@@ -1046,14 +1054,16 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       body =
         '<div class="prototype-done" role="status">' +
           '<h3>주선 신청 접수 완료</h3>' +
-          '<p>관심 표시한 <b>' + liked.length + '명</b> · 공식 서류 필수 <b>' + reqN + '종</b> 확인 · 선택 플랜 <b>' + (plan ? plan.name + ' (' + plan.price + plan.unit + ')' : '-') + '</b> · 필수 동의 3종 확인. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 매칭 주선은 매니저가 별도 안내 채널(카카오톡 1:1 오픈채팅)로 이어서 안내해요.</p>' +
+          '<p>관심 표시한 <b>' + liked.length + '명</b> · 공식 서류 필수 <b>' + reqN + '종</b> 확인 · 선택 플랜 <b>' + (plan ? plan.name + ' (' + plan.price + plan.unit + ')' : '-') + '</b> · 필수 동의 3종 확인. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 매칭 주선, 공식 서류 제출은 카카오톡 1:1 오픈채팅으로 이어서 안내해요.</p>' +
           '<p class="fine fine-left">이미 접수된 신청이라 이 탭에서는 다시 전송되지 않아요.</p>' +
+          '<a class="btn btn-primary done-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 증빙·상담 이어가기 →</a>' +
+          '<p class="fine fine-left">주민등록번호 뒷자리를 가린 <b>마스킹 사본만</b> 보내 주세요. 이 웹페이지에는 증빙 파일을 업로드하지 않아요.</p>' +
         '</div>';
     } else {
       const likedChips = liked.map(function(c){
         return '<span class="vlike">' + ICON.heart + c.name + ' · ' + c.age + '</span>';
       }).join("");
-      const lead = "관심 있는 상대를 고르셨다면 아래 공식 서류를 준비해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, 안내되는 카카오톡 1:1 오픈채팅으로 주민등록번호 뒷자리를 가린 사본만 보내요.";
+      const lead = "관심 있는 상대를 고르셨다면 아래 공식 서류를 준비해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">카카오톡 1:1 오픈채팅</a>으로 주민등록번호 뒷자리를 가린 사본만 보내요.";
       body =
         '<p class="verify-lead">' + lead + '</p>' +
         (likedChips ? '<div class="verify-liked">' + likedChips + '</div>' : '') +
@@ -1062,7 +1072,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<div class="vp-head"><span>서류 준비 체크 (필수 ' + reqN + '종 · 선택 1종)</span><b id="proofCount">' + gotN + ' / ' + reqN + '</b></div>' +
           '<div class="vp-bar"><i id="proofBarFill" style="width:' + pct + '%"></i></div>' +
           docListHTML() +
-          '<p class="fine">주민등록번호 뒷자리를 가린 마스킹 사본으로 준비해 주세요. 이 체크는 준비 여부만 확인하는 것이며, 파일은 어디에도 전송되지 않아요.</p>' +
+          '<p class="fine">주민등록번호 뒷자리를 가린 마스킹 사본으로 준비해 주세요. 이 체크는 준비 여부만 확인하는 것이며, 파일은 어디에도 전송되지 않아요. 제출은 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅 →</a>에서 해요.</p>' +
         '</div>' +
         '<div class="info-block">' +
           '<h3>인증 배지 안내</h3>' +
@@ -1110,7 +1120,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
             '<li>매칭 프로필: 회원 유지 기간(<b>탈퇴 시까지</b>) 보관, 매니저가 직접 매칭에 활용</li>' +
             '<li>마스킹된 증빙 서류 사본: 검증·재매칭·분쟁 방지 목적으로 <b>회원 탈퇴 시(또는 최대 1년)</b>까지 암호화 보관 후 즉시 파기</li>' +
             '<li>탈퇴·삭제 요청 시 즉시 파기</li>' +
-            '<li>이 웹페이지에서는 증빙 파일 업로드를 받지 않아요</li>' +
+            '<li>이 웹페이지에서는 증빙 파일 업로드를 받지 않아요 — <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 제출하기 →</a></li>' +
           '</ul>' +
         '</div>' +
         '<div class="info-block">' +
@@ -1463,7 +1473,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       chipGroup("연봉 구간", K.income, INCOME_OPTIONS) +
       chipGroup("자산 구간", K.asset, ASSET_OPTIONS) +
       chipGroup("주거", K.housing, HOUSING_OPTIONS) +
-      '<p class="p2-note">' + ICON.rings + '<span>증빙 서류는 웹에 올리지 않고, 관심 있는 상대를 고른 뒤 별도 안내 채널로만 제출해요</span></p>' +
+      '<p class="p2-note">' + ICON.rings + '<span>증빙 서류는 웹에 올리지 않고, 관심 있는 상대를 고른 뒤 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>으로만 제출해요</span></p>' +
     '</section>';
   }
 
