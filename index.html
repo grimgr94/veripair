@@ -460,6 +460,26 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 @media (min-width:760px){.cand-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 @media (min-width:960px){.cand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cand-card{padding:22px 18px 18px}
+/* ── 추천 카드 · 블러 프사(실존 인물 사진 아님 · 예시 일러스트) ── */
+.cand-photo{position:relative;z-index:1;margin:-22px -18px 12px;border-radius:19px 19px 0 0;overflow:hidden;background:#0B1018;aspect-ratio:16/9;min-height:168px}
+.cand-photo .avatar-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.photo-ex-chip{
+  position:absolute;top:10px;right:10px;z-index:2;padding:3px 8px;border-radius:99px;white-space:nowrap;
+  font-size:10.5px;font-weight:700;line-height:1.35;letter-spacing:.01em;color:var(--velvet-ink);
+  background:rgba(9,13,20,.62);border:1px solid rgba(210,180,124,.45);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.photo-lock{
+  position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;
+  max-width:calc(100% - 20px);padding:5px 9px;border-radius:99px;line-height:1.3;
+  font-size:11px;font-weight:700;letter-spacing:-.005em;color:#F4ECDD;word-break:keep-all;
+  background:rgba(10,15,24,.74);border:1px solid rgba(210,180,124,.52);
+  box-shadow:0 8px 18px -12px rgba(0,0,0,.9);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.photo-lock svg{width:12px;height:12px;flex:none;color:var(--velvet-gold)}
+.photo-note{margin:0 0 12px;padding:0 1px;font-size:11px;font-weight:600;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+@media (max-width:359px){.photo-lock{font-size:10px;padding:4px 8px}.cand-photo{min-height:150px}}
 .cand-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .cand-name{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.25;color:var(--ink);display:flex;align-items:center;flex-wrap:wrap;gap:7px}
 .rank{font-family:var(--sans);font-size:10.5px;font-weight:700;color:var(--primary-ink);background:var(--primary);padding:3px 8px;border-radius:99px;letter-spacing:.02em;white-space:nowrap}
@@ -844,7 +864,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     checkCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/></svg>',
     rings: '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="15.5" cy="23" r="8.4" stroke="currentColor" stroke-width="1.8"/><circle cx="24.5" cy="23" r="8.4" stroke="currentColor" stroke-width="1.8"/><path d="M20 6l3.3 4.1L20 15.4l-3.3-5.3L20 6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg>',
-    share: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>'
+    share: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.4" width="14" height="9.6" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></svg>'
   };
 
   /* ── 취향 사다리 테스트: 5단계 분기형 문항 ───── */
@@ -963,6 +984,14 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     { key: "education", short: "학력", name: "졸업증명서", badge: "학력 인증", req: true, desc: "학교 발급 공식 서류 · 최종 학력 확인용" },
     { key: "asset", short: "자산", name: "자산 증빙 (선택)", badge: "자산 인증", req: false, desc: "선택 제출 · 제출하면 프로필에 자산 인증 배지가 붙어요" }
   ];
+
+  /* ── 실물·본인 사진 인증 (공식 발급 서류와 별도 항목) ── */
+  const PHOTO_DOC = {
+    key: "photo", short: "실물사진", badge: "실물 사진 인증",
+    name: "실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)",
+    desc: "웹 앞단 미공개·블러, 양쪽 동의 후 카톡 1:1로만 전달(캡처 방지 워터마크 권장)",
+    req: true
+  };
 
   /* ── 예시 상대 프로필 (가상 인물 · 실제 회원 아님) ── */
   const CANDIDATES = [
@@ -1189,7 +1218,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   /* ── STEP 3: 매칭 주선 · 신뢰 인증 준비 ──── */
   /* ── 진행 절차 안내 · 항목별 개별 동의 4종 ── */
   const FLOW_STEPS = [
-    { num: "①", title: "공식 서류 확인(카톡)", desc: "카카오톡 1:1 오픈채팅으로 주민등록번호 뒷자리를 가린 공식 서류 사본을 보내고 매니저가 확인해요." },
+    { num: "①", title: "공식 서류 확인(카톡)", desc: "카카오톡 1:1 오픈채팅으로 주민등록번호 뒷자리를 가린 공식 서류 사본을 보내고 매니저가 확인해요. 실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)도 같은 채팅으로 제출해요." },
     { num: "②", title: "휴대폰 본인인증 · 개별 약관 동의 · 전자계약 서명(모두싸인 등, 유료 착수 전)", desc: "결제 전 본인 명의 휴대폰으로 인증하고, 아래 개별 동의 4항목을 모두 체크한 뒤 전자계약에 서명해요." },
     { num: "③", title: "1:1 매칭 주선", desc: "만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 매칭 1회 차감 후, 매니저가 1:1 매칭을 주선해요." }
   ];
@@ -1199,7 +1228,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       text: "베리페어(VeriPair)는 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 매칭을 주선하는 서비스입니다. 서비스 범위는 무료 선호도 테스트(5문항), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 매칭 제안·주선, 양쪽 동의 시 연락처 교환입니다. 현재는 파일럿 1기로 운영하며 정식 유료 전환을 예정하고 있고, 회사는 결혼의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
     { key: "privacy", title: "[필수] 개인정보·마스킹 증빙 보관·파기 동의",
       summary: "마스킹 증빙 사본은 탈퇴 시 또는 최대 1년까지 암호화 보관 후 즉시 파기해요.",
-      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·MBTI·직군·학력·연봉·자산 구간·주거)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. 공식 발급 서류만 인정하며(명함 불가), 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다." },
+      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·MBTI·직군·학력·연봉·자산 구간·주거)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. 공식 발급 서류만 인정하며(명함 불가), 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)은 카카오톡 1:1 오픈채팅으로만 제출하며, 웹 앞단에는 블러 처리해 노출하고 원본은 양쪽 동의 후 카톡 1:1로만 전달합니다(캡처 방지 워터마크 권장)." },
     { key: "fee", title: "[필수] 횟수 차감·이월·단계별 취소·환불 기준 동의",
       summary: "만남 1회 = 양쪽 수락 및 실제 약속 확정 시 1회 차감 · 상대 거절은 미차감 · 착수 전 7일 이내 100% 환불.",
       text: "테스트·1차 제안은 무료입니다. 이용 요금(부가세 포함, 3단계 횟수제): 베이직 1회 79,000원 / 3회권 210,000원(회당 70,000원) · 클래식 1회 159,000원 / 3회권 420,000원(회당 140,000원) · 블랙·노블레스 1회 350,000원~ / 3회권 950,000원~(회당 약 316,000원~ · 비공개 1:1 상담). 차감·이월: 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감 · 프로필 단순 제안·열람, 상대 거절, 서류 불일치는 차감 없음 · 제안은 드렸으나 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 이월 없음 · 매니저 측 제안 부족으로 성사되지 못한 횟수만 익월 자동 이월 또는 비례 환불. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." },
@@ -1334,9 +1363,11 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   function allRequiredProofs(){
     return requiredProofCount() === reqDocs().length;
   }
+  function photoProofChecked(){ return store.get(K.proof(PHOTO_DOC.key)) === "1"; }
+  function allRequiredChecks(){ return allRequiredProofs() && photoProofChecked(); }
   function consentChecked(key){ return store.get(K.consent(key)) === "1"; }
   function allConsents(){ return CONSENTS.every(function(c){ return consentChecked(c.key); }); }
-  function canSubmit(likedCount){ return likedCount > 0 && allRequiredProofs() && allConsents() && !!findPlan(store.get(K.plan)); }
+  function canSubmit(likedCount){ return likedCount > 0 && allRequiredChecks() && allConsents() && !!findPlan(store.get(K.plan)); }
 
   function docListHTML(){
     return '<div class="doc-list">' + DOCS.map(function(d){
@@ -1349,6 +1380,18 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '</span>' +
       '</button>';
     }).join("") + '</div>';
+  }
+  function photoProofHTML(){
+    const on = photoProofChecked();
+    return '<div class="doc-list">' +
+      '<button type="button" class="doc doc-photo' + (on ? " is-sel" : "") + '" data-proof="' + PHOTO_DOC.key + '" role="checkbox" aria-checked="' + on + '">' +
+        '<span class="doc-box" aria-hidden="true">' + ICON.check + '</span>' +
+        '<span class="doc-txt">' +
+          '<span class="doc-name">' + PHOTO_DOC.name + ' <em>' + PHOTO_DOC.badge + '</em> <span class="doc-req">필수</span></span>' +
+          '<span class="doc-desc">' + PHOTO_DOC.desc + '</span>' +
+        '</span>' +
+      '</button>' +
+    '</div>';
   }
   function flowBoxHTML(){
     return '<div class="flow-box" role="note" aria-label="진행 절차 안내">' +
@@ -1380,6 +1423,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       const left = reqDocs().length - requiredProofCount();
       return "공식 서류 필수 " + reqDocs().length + "종 중 " + requiredProofCount() + "종을 체크해 주세요. (" + left + "종 남음)";
     }
+    if(!photoProofChecked()) return "실물·본인 사진 인증(최근 정면·전신 2장 + 확인 셀카 1장) 준비도 체크해 주세요.";
     if(!findPlan(store.get(K.plan))) return "이용할 플랜을 하나 골라 주세요.";
     if(!allConsents()) return "아래 필수 동의 4가지를 모두 체크해 주세요.";
     return "준비 완료! 아래 주선 신청 버튼을 누르면 비공개 접수처로 전송돼요.";
@@ -1430,7 +1474,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       body =
         '<div class="prototype-done" role="status">' +
           '<h3>주선 신청 접수 완료</h3>' +
-          '<p>관심 표시한 <b>' + liked.length + '명</b> · 공식 서류 필수 <b>' + reqN + '종</b> 확인 · 선택 플랜 <b>' + (plan ? plan.name + ' (' + plan.price + plan.unit + ')' : '-') + '</b> · 필수 동의 4종 확인. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 매칭 주선, 공식 서류 제출은 카카오톡 1:1 오픈채팅으로 이어서 안내해요.</p>' +
+          '<p>관심 표시한 <b>' + liked.length + '명</b> · 공식 서류 필수 <b>' + reqN + '종</b> · 실물 사진 인증 확인 · 선택 플랜 <b>' + (plan ? plan.name + ' (' + plan.price + plan.unit + ')' : '-') + '</b> · 필수 동의 4종 확인. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 매칭 주선, 공식 서류 제출은 카카오톡 1:1 오픈채팅으로 이어서 안내해요.</p>' +
           '<p class="fine fine-left">이미 접수된 신청이라 이 탭에서는 다시 전송되지 않아요.</p>' +
           '<a class="btn btn-primary done-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 증빙·상담 이어가기 →</a>' +
           '<p class="fine fine-left">주민등록번호 뒷자리를 가린 <b>마스킹 사본만</b> 보내 주세요. 이 웹페이지에는 증빙 파일을 업로드하지 않아요.</p>' +
@@ -1439,7 +1483,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       const likedChips = liked.map(function(c){
         return '<span class="vlike">' + ICON.heart + c.name + ' · ' + c.age + '</span>';
       }).join("");
-      const lead = "관심 있는 상대를 고르셨다면 아래 공식 서류를 준비해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">카카오톡 1:1 오픈채팅</a>으로 주민등록번호 뒷자리를 가린 사본만 보내요.";
+      const lead = "관심 있는 상대를 고르셨다면 아래 공식 서류와 실물·본인 사진 인증을 준비해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">카카오톡 1:1 오픈채팅</a>으로 주민등록번호 뒷자리를 가린 사본만 보내요.";
       body =
         '<p class="verify-lead">' + lead + '</p>' +
         (likedChips ? '<div class="verify-liked">' + likedChips + '</div>' : '') +
@@ -1452,8 +1496,13 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<p class="fine">주민등록번호 뒷자리를 가린 마스킹 사본으로 준비해 주세요. 이 체크는 준비 여부만 확인하는 것이며, 파일은 어디에도 전송되지 않아요. 제출은 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅 →</a>에서 해요.</p>' +
         '</div>' +
         '<div class="info-block">' +
+          '<h3>실물·본인 사진 인증</h3>' +
+          '<p>공식 발급 서류와 별도로 본인 확인을 위해 최근 사진을 확인해요. 웹 앞단에는 공개하지 않고 블러 처리된 프사로만 보이며, 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>' +
+          photoProofHTML() +
+        '</div>' +
+        '<div class="info-block">' +
           '<h3>인증 배지 안내</h3>' +
-          '<p>원본 서류나 정확한 소득·자산 금액은 상대에게 보여 주지 않아요. 매니저가 공식 서류를 확인한 뒤 프로필에 아래 배지만 붙여요.</p>' +
+          '<p>원본 서류나 정확한 소득·자산 금액은 상대에게 보여 주지 않아요. 매니저가 공식 서류를 확인한 뒤 프로필에 아래 배지만 붙여요. 실물 사진 인증을 마치면 블러 처리된 프사에 <b>실물 사진 인증</b> 배지가 붙고, 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>' +
           '<div class="badge-row">' + BADGE_GUIDE.map(function(b){ return '<span class="badge">' + ICON.check + b + '</span>'; }).join("") + '</div>' +
         '</div>' +
         '<div class="info-block">' +
@@ -1471,6 +1520,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<ul>' +
             '<li>매칭 프로필: 회원 유지 기간(<b>탈퇴 시까지</b>) 보관, 매니저가 직접 매칭에 활용</li>' +
             '<li>마스킹된 증빙 서류 사본: 검증·재매칭·분쟁 방지 목적으로 <b>회원 탈퇴 시(또는 최대 1년)</b>까지 암호화 보관 후 즉시 파기</li>' +
+            '<li>실물·본인 사진 인증: 웹 앞단에는 블러 처리해 노출하고, 원본은 양쪽 동의 후 카톡 1:1로만 전달(캡처 방지 워터마크 권장) · 검증 완료 후 <b>회원 탈퇴 시(또는 최대 1년)</b>까지 암호화 보관 후 즉시 파기</li>' +
             '<li>탈퇴·삭제 요청 시 즉시 파기</li>' +
             '<li>이 웹페이지에서는 증빙 파일 업로드를 받지 않아요 — <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 제출하기 →</a></li>' +
           '</ul>' +
@@ -1515,6 +1565,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     if(!allRequiredProofs()){
       const miss = reqDocs().filter(function(d){ return store.get(K.proof(d.key)) !== "1"; });
       toast("필수 서류 준비를 체크해 주세요: " + miss.map(function(d){ return d.short; }).join(" · ") + " (" + requiredProofCount() + " / " + reqDocs().length + ")", 2300);
+      return;
+    }
+    if(!photoProofChecked()){
+      toast("실물·본인 사진 인증(최근 정면·전신 2장 + 확인 셀카 1장) 준비를 체크해 주세요.", 2200);
       return;
     }
     if(!findPlan(store.get(K.plan))){
@@ -2013,6 +2067,83 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     return withMatch;
   }
 
+  /* ── 블러 프사(실존 인물 사진 아님 · 예시 일러스트) ──
+     네이비·차콜 바탕에 샴페인 골드 림라이트, 인물 실루엣에 강한 가우시안 블러(stdDeviation 15).
+     후보 성별(c.gender)에 맞는 반대 성별 실루엣으로 그리고, 카드마다 좌우 반전·조명을 살짝 달리한다. */
+  function avatarPhotoHTML(c){
+    const u = "av" + c.id;
+    const isF = c.gender === "여성";
+    const flip = (c.id.charCodeAt(c.id.length - 1) % 2 === 1);
+    const personT = flip ? ' transform="translate(320 0) scale(-1 1)"' : '';
+    const glowPos = isF ? 'cx="0.24" cy="0.2"' : 'cx="0.78" cy="0.16"';
+
+    const hairBack = isF
+      ? '<path d="M160 22c38 0 54 26 54 64 0 30 8 60 2 100H104c-6-40 2-70 2-100 0-38 16-64 54-64z" fill="url(#' + u + 'hair)"/>'
+      : '';
+    const torso = isF
+      ? '<path d="M66 202c6-44 38-60 72-68 11-3 17-7 19-14h6c2 7 8 11 19 14 34 8 66 24 72 68z" fill="url(#' + u + 'suit)"/>' +
+        '<path d="M136 138c16 15 32 15 48 0l7 8c-19 22-43 22-62 0z" fill="#D9C39A" opacity=".78"/>'
+      : '<path d="M42 202c6-48 50-64 90-70 14-2 20-6 23-14h10c3 8 9 12 23 14 40 6 84 22 90 70z" fill="url(#' + u + 'suit)"/>' +
+        '<path d="M136 136l24 34 24-34 10 5-34 50-34-50z" fill="#E9E1D0" opacity=".88"/>';
+    const neck = '<path d="' + (isF ? 'M149 104v36c7 8 15 8 22 0v-36z' : 'M144 102v38c10 10 22 10 32 0v-38z') + '" fill="url(#' + u + 'skin)"/>';
+    const ears = isF ? '' : '<ellipse cx="127" cy="82" rx="7" ry="11" fill="#b98366"/><ellipse cx="193" cy="82" rx="7" ry="11" fill="#b98366"/>';
+    const face = '<ellipse cx="160" cy="' + (isF ? '80' : '78') + '" rx="' + (isF ? '28' : '31') + '" ry="' + (isF ? '36' : '39') + '" fill="url(#' + u + 'skin)"/>';
+    const features =
+      '<ellipse cx="148" cy="80" rx="4.6" ry="2.6" fill="#4a3229" opacity=".55"/>' +
+      '<ellipse cx="172" cy="80" rx="4.6" ry="2.6" fill="#4a3229" opacity=".55"/>' +
+      '<path d="M160 84c-2 4-3 8 1 10" stroke="#9c6a52" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>' +
+      '<ellipse cx="160" cy="101" rx="8" ry="2.6" fill="#b46f61" opacity=".55"/>';
+    const hairFront = isF
+      ? '<path d="M130 76c0-30 12-52 30-52s30 22 30 52c-6-14-14-22-30-22s-24 8-30 22z" fill="url(#' + u + 'hair)"/>' +
+        '<path d="M131 70c-9 24-8 56 1 84M189 70c9 24 8 56-1 84" stroke="url(#' + u + 'hair)" stroke-width="13" stroke-linecap="round" fill="none"/>'
+      : '<path d="M125 78c0-36 15-56 35-56s35 20 35 56c-9-18-19-28-35-28s-26 10-35 28z" fill="url(#' + u + 'hair)"/>';
+    const rim = isF
+      ? '<path d="M129 48c-7 14-9 34-2 56" stroke="#F7E2B8" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>' +
+        '<path d="M74 146c-14 12-24 28-29 46" stroke="#EDD0A0" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>'
+      : '<path d="M191 48c7 14 9 36 3 58" stroke="#F7E2B8" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>' +
+        '<path d="M246 146c14 12 24 28 29 46" stroke="#EDD0A0" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>';
+
+    return '<div class="cand-photo" data-avatar-gender="' + c.gender + '">' +
+      '<svg class="avatar-scene" viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+        '<defs>' +
+          '<linearGradient id="' + u + 'bg" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="#28344C"/><stop offset=".55" stop-color="#161E2C"/><stop offset="1" stop-color="#0A0E15"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="' + u + 'glow" ' + glowPos + ' r=".78">' +
+            '<stop offset="0" stop-color="#EBCF9C" stop-opacity=".52"/><stop offset=".45" stop-color="#B89B6B" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="' + u + 'skin" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="#EAC0A1"/><stop offset=".55" stop-color="#C79274"/><stop offset="1" stop-color="#8E5E49"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + 'hair" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="#3A2B24"/><stop offset="1" stop-color="#191311"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + 'suit" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="#2C3A52"/><stop offset="1" stop-color="#141B28"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="' + u + 'vig" cx=".5" cy=".44" r=".78">' +
+            '<stop offset=".55" stop-color="#05080D" stop-opacity="0"/><stop offset="1" stop-color="#05080D" stop-opacity=".62"/>' +
+          '</radialGradient>' +
+          '<filter id="' + u + 'blur" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="15"/></filter>' +
+          '<filter id="' + u + 'bokeh" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter>' +
+        '</defs>' +
+        '<rect width="320" height="190" fill="url(#' + u + 'bg)"/>' +
+        '<rect width="320" height="190" fill="url(#' + u + 'glow)"/>' +
+        '<g filter="url(#' + u + 'bokeh)" opacity=".8">' +
+          '<circle cx="' + (flip ? '62' : '258') + '" cy="44" r="26" fill="#E7C896" opacity=".28"/>' +
+          '<circle cx="' + (flip ? '272' : '48') + '" cy="146" r="22" fill="#7E92B5" opacity=".22"/>' +
+        '</g>' +
+        '<g filter="url(#' + u + 'blur)"><g' + personT + '>' +
+          hairBack + torso + neck + ears + face + features + hairFront + rim +
+        '</g></g>' +
+        '<rect width="320" height="190" fill="url(#' + u + 'vig)"/>' +
+      '</svg>' +
+      '<span class="photo-ex-chip">예시 블러 이미지</span>' +
+      '<span class="photo-lock">' + ICON.lock + '<span>실물 사진 인증 · 양쪽 동의 시 1:1 공개</span></span>' +
+    '</div>' +
+    '<p class="photo-note">실제 매칭 시에는 본인 사진이 블러 처리되어 노출되며, 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>';
+  }
+
   function candCardHTML(c, m, isFirst){
     const saved = store.get(K.interest(c.id));
     const pctHtml = (m.pct === null)
@@ -2043,6 +2174,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '</div>';
 
     return '<article class="paper cand-card">' +
+      avatarPhotoHTML(c) +
       '<div class="cand-top">' +
         '<div>' +
           '<div class="cand-name">' + c.name + '<span class="ex-chip">가상 예시</span>' + (isFirst ? '<span class="rank">1순위 추천</span>' : '') + '</div>' +
@@ -2087,9 +2219,9 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           ? '<div class="callout-light"><span>프로필을 세팅하면 더 잘 맞는 추천을 확인할 수 있어요.</span><button type="button" class="btn btn-gold" data-goto="2">프로필 세팅하기</button></div>'
           : '<div class="callout-light"><span>내 프로필 세팅 완료! 관심 있는 상대를 고르고 신뢰 인증 준비를 확인해 보세요.</span></div>') +
       '</div>' +
-      '<div class="notice-box" role="note"><b>가상 예시 프로필</b><span>아래 추천 프로필은 화면 이해를 돕기 위한 가상의 예시이며 실제 회원 정보가 아니에요. 주선 신청 시 선호도 테스트 결과·프로필 구간·선택한 플랜·동의 여부만 비공개 접수처로 전송돼요.</span></div>' +
+      '<div class="notice-box" role="note"><b>가상 예시 프로필</b><span>아래 추천 프로필은 화면 이해를 돕기 위한 가상의 예시이며 실제 회원 정보가 아니에요. 프로필 사진은 실제 인물이 아닌 <b>예시 블러 이미지</b>이고, 실제 매칭에서는 본인 사진이 블러 처리되어 노출되며 양쪽 동의 후 카톡 1:1로만 원본이 전달돼요. 주선 신청 시 선호도 테스트 결과·프로필 구간·선택한 플랜·동의 여부만 비공개 접수처로 전송돼요.</span></div>' +
       '<div class="cand-grid">' + list.map(function(x, i){ return candCardHTML(x.c, x.m, i === 0 && x.m.n > 0); }).join("") + '</div>' +
-      '<p class="badge-note">✓ 배지는 매니저가 공식 발급 서류를 확인했다는 표시예요. 서류 원본과 정확한 소득·자산 금액은 공개되지 않아요.</p>' +
+      '<p class="badge-note">✓ 배지는 매니저가 공식 발급 서류를 확인했다는 표시예요. 서류 원본과 정확한 소득·자산 금액은 공개되지 않아요. 실물 사진 인증을 마치면 블러 프사에 실물 사진 인증 배지가 붙어요.</p>' +
       pricingSectionHTML() +
       verifySectionHTML(state.forceVerify) +
       '<p class="velvet-fine">가상 예시 프로필로 만든 화면이에요. 실제 서비스에서는 공식 서류 검증을 통과한 회원만 소개됩니다.</p>';
