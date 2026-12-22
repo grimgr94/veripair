@@ -551,6 +551,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .verify-progress{margin-top:16px}
 .vp-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:7px}
 .vp-head b{font-family:var(--num);font-size:18px;font-weight:600;letter-spacing:.01em;color:var(--heading-accent);white-space:nowrap;flex:none}
+  .vp-head small{display:block;font-size:11px;font-weight:600;color:var(--ink-2);margin-top:2px;letter-spacing:0;white-space:normal;word-break:keep-all}
 .vp-bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:11px}
 .vp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--rose));transition:width .35s cubic-bezier(.2,.8,.25,1)}
 .verify-submit{margin-top:16px;display:grid;gap:9px}
@@ -1647,7 +1648,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         flowBoxHTML() +
         '<div class="info-block">' +
           '<h3>공식 발급 서류만 인정 · 명함 불가</h3>' +
-          '<div class="vp-head"><span>서류 준비 체크 (' + docBasisText() + ' · 필수 ' + reqN + '종 · 선택 ' + optN + '종)</span><b id="proofCount">' + gotN + ' / ' + reqN + '</b></div>' +
+          '<div class="vp-head"><span>서류 준비 체크<small>' + docBasisText() + ' · 필수 ' + reqN + '종 · 선택 ' + optN + '종</small></span><b id="proofCount">' + gotN + ' / ' + reqN + '</b></div>' +
           '<div class="vp-bar"><i id="proofBarFill" style="width:' + pct + '%"></i></div>' +
           docListHTML() +
           (selectedTier() ? '' : '<p class="fine">플랜을 아직 고르지 않아 클래식(추천) 기준으로 안내해요. 베이직을 고르면 소득(원천징수영수증)이 선택으로 바뀌어요.</p>') +
