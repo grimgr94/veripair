@@ -1600,7 +1600,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     if(!allAnswered()){ state.view1 = "quiz"; renderQuiz(null); return; }
     const r = computeReport();
     const prof = countProfile();
-    const hasProfile = prof.basic > 0;
+    // 1단계 성별 토글로 자동 연동된 성별 1칸만으로는 프로필 세팅 완료로 보지 않아, 리포트의 기본 CTA가 2단계로 이어지게 한다.
+    const hasProfile = (prof.basic - (store.get(K.gender) ? 1 : 0)) > 0;
     const primaryTxt = hasProfile ? "추천 프로필 확인하기" : "내 프로필 30초 세팅하기";
     const primaryGoto = hasProfile ? 3 : 2;
     const shareText = "[베리페어 선호도 테스트] 나의 이상형 타입: " + r.type.name + "\n" +
