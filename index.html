@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>베리페어 (VeriPair) — 선호도 테스트</title>
-<meta name="description" content="베리페어(VeriPair) 선호도 테스트 · 8개의 밸런스 질문으로 이상형 타입을 확인하고 30초 프로필을 세팅해 보세요. 테스트·1차 제안 무료.">
+<meta name="description" content="베리페어(VeriPair) 선호도 테스트 · 8개의 밸런스 질문으로 이상형 타입을 확인하고 30초 프로필을 세팅해 보세요. 테스트·1차 제안 무료 · 1회 체험 50,000원 · 스탠다드 89,000원/월 · 프리미엄 159,000원/월.">
 <meta property="og:title" content="베리페어 (VeriPair) — 선호도 테스트">
-<meta property="og:description" content="8개의 밸런스 질문으로 내 이상형 타입을 확인해 보세요. 파일럿 1기 준비 중 프로토타입.">
+<meta property="og:description" content="8개의 밸런스 질문으로 내 이상형 타입을 확인하고 30초 프로필로 매칭 신청까지. 파일럿 1기 신청 접수 중.">
 <meta name="theme-color" content="#4a1226">
 <style>
 /*
@@ -525,6 +525,20 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .price-list span{font-size:12.5px;font-weight:600;color:var(--ink-2)}
 .price-list b{font-size:14px;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
 .price-list b small{font-size:11px;font-weight:600;color:var(--ink-2);margin-left:3px}
+.plan-list{display:grid;gap:8px;margin-top:8px}
+.plan{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 12px;min-height:62px;border-radius:12px;border:1.5px solid var(--line);background:var(--opt-bg);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .16s,background .16s}
+.plan:active{transform:scale(.99)}
+.plan-radio{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--card);display:grid;place-items:center;color:transparent;transition:all .16s}
+.plan-radio svg{width:12px;height:12px}
+.plan-txt{flex:1;min-width:0;display:block}
+.plan-name{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:14px;font-weight:700;line-height:1.35}
+.plan-name em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--primary-ink);background:var(--primary);border-radius:99px;padding:1px 7px;white-space:nowrap}
+.plan-desc{display:block;font-size:11.5px;line-height:1.45;color:var(--ink-2);margin-top:3px;word-break:keep-all}
+.plan-price{flex:none;text-align:right;font-family:var(--num);font-weight:600;font-size:15px;line-height:1.15;white-space:nowrap;letter-spacing:.01em}
+.plan-price small{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--ink-2);margin-left:1px}
+.plan.is-sel{border-color:var(--primary);background:var(--primary-soft)}
+.plan.is-sel .plan-radio{border-color:var(--primary);background:var(--primary);color:var(--primary-ink);animation:stampPop .22s both}
+@media (max-width:359px){.plan-price{font-size:13.5px}.plan{padding:11px 10px;gap:8px}}
 .badge-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .doc-list{display:grid;gap:8px;margin-top:2px}
 .doc{
@@ -592,7 +606,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         <span class="brand-name">베리페어</span>
         <span class="brand-en">VeriPair</span>
       </div>
-      <span class="proto-chip">파일럿 1기 · 프로토타입</span>
+      <span class="proto-chip">파일럿 1기 · 신청 접수</span>
     </div>
     <nav class="steps" aria-label="진행 단계">
       <button type="button" class="navstep active" data-goto="1" aria-current="step"><i>1</i><span class="ns-full">선호도 테스트</span><span class="ns-short">테스트</span></button>
@@ -606,7 +620,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   <!-- STEP 1 -->
   <section class="screen active" id="screen-1" aria-label="선호도 테스트">
     <div class="narrow">
-      <p class="velvet-fine" style="margin-top:0;margin-bottom:12px">테스트는 무료 · 답변은 이 브라우저 탭 안에서만 쓰이고 전송되지 않아요</p>
+      <p class="velvet-fine" style="margin-top:0;margin-bottom:12px">테스트는 무료 · 답변은 이 브라우저 탭에만 남고, 주선 신청할 때만 비공개 접수처로 전송돼요</p>
       <div id="quizView">
         <div class="quiz-head">
           <span id="qCount">1 / 8</span>
@@ -628,7 +642,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     <div class="narrow">
       <div class="step2-head">
         <h1 class="velvet-title">내 프로필 30초 세팅</h1>
-        <p class="velvet-sub">선호도 테스트처럼 톡톡 눌러만 주세요. 정확한 숫자 대신 구간만 골라도 매칭 제안이 열려요. 입력한 내용은 이 탭 안에서만 쓰여요.</p>
+        <p class="velvet-sub">선호도 테스트처럼 톡톡 눌러만 주세요. 정확한 숫자 대신 구간만 골라도 매칭 제안이 열려요. 입력한 내용은 이 탭에만 남고, 주선 신청할 때만 비공개 접수처로 전송돼요.</p>
       </div>
       <div class="p2-progress">
         <div class="p2-line">
@@ -653,7 +667,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   <footer class="site-foot">
     <p><b>베리페어 (VeriPair)</b> · 파일럿 1기 준비 중</p>
-    <p>이 페이지는 무료 배포용 프로토타입입니다. 실제 매칭 주선·결제·신청 접수는 아직 이뤄지지 않아요.</p>
+    <p>이 페이지는 파일럿 1기 신청 접수 페이지예요. 신청 내용은 비공개 접수처로 전송되고, 결제와 실제 매칭 주선은 매니저 안내 후 진행돼요.</p>
     <p>증빙 서류는 이 웹페이지에 업로드하지 않으며, 공식 발급 서류만 별도 안내 채널로 제출받습니다.</p>
     <p>사업자 정보 · 이용약관 · 개인정보처리방침은 정식 오픈 전 게시됩니다.</p>
   </footer>
@@ -718,7 +732,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     housing: "vp.profile.housing",
     proof: function(k){ return "vp.proof." + k; },
     interest: function(id){ return "vp.interest." + id; },
-    apply: "vp.apply.preview",
+    apply: "vp.apply.status",
+    plan: "vp.apply.plan",
     consent: function(k){ return "vp.consent." + k; }
   };
 
@@ -892,18 +907,81 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   /* ── STEP 3: 매칭 주선 · 신뢰 인증 준비 ──── */
   const CONSENTS = [
     { key: "privacy", title: "[필수] 개인정보 수집·이용 및 보관 동의",
-      text: "선호도 테스트 응답과 프로필 정보(성별·나이대·키·MBTI·직군·학력·소득·자산 구간·주거)는 매칭 제안과 서비스 운영에 사용됩니다. 매칭 프로필은 회원 탈퇴 시까지 보관 후 파기됩니다." },
+      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·MBTI·직군·학력·연봉·자산 구간·주거)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. 매칭 프로필은 회원 탈퇴 시까지 보관 후 파기됩니다." },
     { key: "docs", title: "[필수] 증빙 서류 보관·파기 안내 확인",
       text: "공식 발급 서류만 인정하며(명함 불가), 주민등록번호 뒷자리를 가린 마스킹 사본만 별도 안내되는 카카오톡 1:1 오픈채팅으로 제출합니다. 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다." },
     { key: "fee", title: "[필수] 비용 및 환불·취소 기준 확인",
-      text: "테스트·1차 제안은 무료이며, 1회 체험 비용은 50,000원(부가세 포함)입니다. ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." }
+      text: "테스트·1차 제안은 무료입니다. 이용 플랜(부가세 포함): 1회 체험 50,000원(매칭 1회) · 스탠다드 89,000원/월(월 2회 매칭, 회당 44,500원) · 프리미엄 159,000원/월(월 4회 매칭 + 우선 제안, 회당 39,750원). 차감·이월: 상대 거절 시 차감 없음 · 양쪽 동의·연락처 교환 시 1회 차감 · 제안은 드렸으나 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 이월 없음(당월 소멸) · 매니저 측 제안 부족으로 성사되지 못한 횟수만 익월 자동 이월 또는 비례 환불. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." }
   ];
   const BADGE_GUIDE = ["본인 인증", "미혼 인증", "직장 인증", "소득 인증", "학력 인증", "자산 인증"];
+
+  /* ── 구독 플랜 (부가세 포함) ─────────────── */
+  const PLANS = [
+    { key: "trial", name: "1회 체험", tag: "매칭 1회", price: "50,000원", unit: "", per: "부가세 포함", form: "1회 체험 — 매칭 1회 (5만원)" },
+    { key: "standard", name: "스탠다드", tag: "월 2회 매칭", price: "89,000원", unit: "/월", per: "회당 44,500원", form: "스탠다드 — 월 2회 매칭 (8만 9천원/월)" },
+    { key: "premium", name: "프리미엄", tag: "월 4회 + 우선 제안", price: "159,000원", unit: "/월", per: "회당 39,750원", form: "프리미엄 — 월 4회 매칭 + 우선 제안 (15만 9천원/월)" }
+  ];
+  function findPlan(key){
+    return PLANS.filter(function(p){ return p.key === key; })[0] || null;
+  }
+
+  /* ── 구글 폼 접수 (비공개 접수 폼 · 공개 응답 엔드포인트) ──
+     신청 버튼을 누르면 필수 동의 후 아래 항목만 비공개 접수 폼으로 전송한다.
+     이름·전화번호·증빙 서류는 보내지 않으며, 시트 ID는 이 페이지에 넣지 않는다. */
+  const FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSd_FdyTjniE8KjNyrGBwy8AUydweorDuaAX7szGydaLLhopiQ/formResponse";
+  const ENTRY = {
+    type: "672876853", tags: "959976856", axes: "1588436413",
+    gender: "1203476459", age: "1998608218", height: "1098199751", mbti: "2003300740",
+    job: "1576475789", edu: "1974167324", income: "1596566336", asset: "885570898", housing: "149523399",
+    liked: "860752819", plan: "14079967", consents: "400768086"
+  };
+  const CONSENT_FORM_TEXT = [
+    "개인정보 수집·이용 동의 (Google Forms/Sheets 처리위탁·국외 이전 안내 포함)",
+    "증빙 서류 보관·파기 안내 확인",
+    "비용 및 환불·취소 기준 확인"
+  ];
+  let submitState = "idle"; // idle | sending | fail
+  function heightBand(h){
+    const n = parseInt(h, 10);
+    if(!n) return "";
+    if(n >= 190) return "190cm 이상";
+    const lo = Math.max(145, Math.floor(n / 5) * 5);
+    return lo + "~" + (lo + 4) + "cm";
+  }
+  function validMbti(){
+    const v = store.get(K.mbti) || "";
+    return (/^[EI][SN][TF][JP]$/.test(v)) ? v : "";
+  }
+  function formBody(){
+    const p = new URLSearchParams();
+    const add = function(k, v){ const s = String(v == null ? "" : v).trim(); if(s) p.append("entry." + k, s); };
+    if(allAnswered()){
+      const r = computeReport();
+      add(ENTRY.type, r.type.name);
+      add(ENTRY.tags, r.tags.join(", "));
+      add(ENTRY.axes, "설렘 " + r.axes[0].pct + " · 표현 " + r.axes[1].pct + " · 함께 " + r.axes[2].pct);
+    }
+    add(ENTRY.gender, store.get(K.gender));
+    add(ENTRY.age, store.get(K.age));
+    add(ENTRY.height, heightBand(store.get(K.height)));
+    add(ENTRY.mbti, validMbti());
+    add(ENTRY.job, store.get(K.job));
+    add(ENTRY.edu, store.get(K.edu));
+    add(ENTRY.income, store.get(K.income));
+    add(ENTRY.asset, store.get(K.asset));
+    add(ENTRY.housing, store.get(K.housing));
+    const liked = likedCandidates();
+    if(liked.length) add(ENTRY.liked, liked.length + "명 — " + liked.map(function(c){ return c.name; }).join(" · "));
+    const plan = findPlan(store.get(K.plan));
+    if(plan) add(ENTRY.plan, plan.form);
+    CONSENTS.forEach(function(c, i){ if(consentChecked(c.key)) p.append("entry." + ENTRY.consents, CONSENT_FORM_TEXT[i]); });
+    return p;
+  }
 
   function likedCandidates(){
     return CANDIDATES.filter(function(c){ return store.get(K.interest(c.id)) === "like"; });
   }
-  function previewDone(){ return store.get(K.apply) === "preview"; }
+  function appliedDone(){ return store.get(K.apply) === "submitted"; }
   function reqDocs(){ return DOCS.filter(function(d){ return d.req; }); }
   function requiredProofCount(){
     return reqDocs().filter(function(d){ return store.get(K.proof(d.key)) === "1"; }).length;
@@ -913,7 +991,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   }
   function consentChecked(key){ return store.get(K.consent(key)) === "1"; }
   function allConsents(){ return CONSENTS.every(function(c){ return consentChecked(c.key); }); }
-  function canPreview(likedCount){ return likedCount > 0 && allRequiredProofs() && allConsents(); }
+  function canSubmit(likedCount){ return likedCount > 0 && allRequiredProofs() && allConsents() && !!findPlan(store.get(K.plan)); }
 
   function docListHTML(){
     return '<div class="doc-list">' + DOCS.map(function(d){
@@ -942,8 +1020,9 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       const left = reqDocs().length - requiredProofCount();
       return "공식 서류 필수 " + reqDocs().length + "종 중 " + requiredProofCount() + "종을 체크해 주세요. (" + left + "종 남음)";
     }
+    if(!findPlan(store.get(K.plan))) return "이용할 플랜을 하나 골라 주세요.";
     if(!allConsents()) return "아래 필수 동의 3가지를 모두 체크해 주세요.";
-    return "준비 완료! 프로토타입 화면에서 주선 신청 내용을 미리 확인해요.";
+    return "준비 완료! 아래 주선 신청 버튼을 누르면 비공개 접수처로 전송돼요.";
   }
 
   function verifySectionHTML(force){
@@ -954,7 +1033,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const reqN = reqDocs().length;
     const gotN = requiredProofCount();
     const pct = Math.round(gotN / reqN * 100);
-    const done = previewDone() && liked.length > 0;
+    const done = appliedDone() && liked.length > 0;
     const fresh = state.justLiked ? " is-fresh" : "";
     const head =
       '<div class="verify-head">' +
@@ -963,11 +1042,12 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       '</div>';
     let body;
     if(done){
+      const plan = findPlan(store.get(K.plan));
       body =
         '<div class="prototype-done" role="status">' +
-          '<h3>주선 신청 미리보기 (프로토타입)</h3>' +
-          '<p>관심 표시한 <b>' + liked.length + '명</b>과 공식 서류 필수 <b>' + reqN + '종</b>, 필수 동의 3가지를 모두 확인했어요. 다만 지금은 파일럿 1기 준비용 프로토타입이라 <b>실제 접수·전송·결제는 이뤄지지 않았습니다.</b> 정식 접수 채널(카카오톡 1:1 오픈채팅)이 연결되면 이 화면에서 이어서 안내해요.</p>' +
-          '<button type="button" class="undo-btn" data-act="verify-undo">미리보기 되돌리기</button>' +
+          '<h3>주선 신청 접수 완료</h3>' +
+          '<p>관심 표시한 <b>' + liked.length + '명</b> · 공식 서류 필수 <b>' + reqN + '종</b> 확인 · 선택 플랜 <b>' + (plan ? plan.name + ' (' + plan.price + plan.unit + ')' : '-') + '</b> · 필수 동의 3종 확인. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 매칭 주선은 매니저가 별도 안내 채널(카카오톡 1:1 오픈채팅)로 이어서 안내해요.</p>' +
+          '<p class="fine fine-left">이미 접수된 신청이라 이 탭에서는 다시 전송되지 않아요.</p>' +
         '</div>';
     } else {
       const likedChips = liked.map(function(c){
@@ -990,11 +1070,28 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<div class="badge-row">' + BADGE_GUIDE.map(function(b){ return '<span class="badge">' + ICON.check + b + '</span>'; }).join("") + '</div>' +
         '</div>' +
         '<div class="info-block">' +
-          '<h3>비용 안내</h3>' +
+          '<h3>이용 플랜 (부가세 포함)</h3>' +
           '<ul class="price-list">' +
             '<li><span>테스트 · 1차 제안</span><b>무료</b></li>' +
-            '<li><span>1회 체험</span><b>50,000원<small>부가세 포함</small></b></li>' +
-            '<li><span>정식 전환</span><b>월 구독형<small>금액 별도 안내</small></b></li>' +
+          '</ul>' +
+          '<div class="plan-list" role="radiogroup" aria-label="이용 플랜 선택">' +
+            PLANS.map(function(pl){
+              const on = (store.get(K.plan) === pl.key);
+              return '<button type="button" class="plan' + (on ? " is-sel" : "") + '" data-plan="' + pl.key + '" role="radio" aria-checked="' + on + '">' +
+                '<span class="plan-radio" aria-hidden="true">' + ICON.check + '</span>' +
+                '<span class="plan-txt"><span class="plan-name">' + pl.name + ' <em>' + pl.tag + '</em></span><span class="plan-desc">' + pl.per + '</span></span>' +
+                '<span class="plan-price">' + pl.price + '<small>' + pl.unit + '</small></span>' +
+              '</button>';
+            }).join("") +
+          '</div>' +
+          '<p class="fine fine-left">플랜은 접수 후 매니저 안내 단계에서 확정하며, 실제 결제는 아직 이뤄지지 않아요.</p>' +
+        '</div>' +
+        '<div class="info-block">' +
+          '<h3>차감 · 이월 규칙</h3>' +
+          '<ul class="rule-list">' +
+            '<li>상대방 거절 시 <b>차감 없음</b> · <b>양쪽 동의·연락처 교환 시 1회 차감</b></li>' +
+            '<li><b>제안은 드렸으나</b> 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 <b>이월 없음(당월 소멸)</b></li>' +
+            '<li><b>매니저 측 제안 부족</b>으로 성사되지 못한 횟수만 <b>익월 자동 이월</b> 또는 <b>비례 환불</b></li>' +
           '</ul>' +
         '</div>' +
         '<div class="info-block">' +
@@ -1021,8 +1118,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           consentListHTML() +
         '</div>' +
         '<div class="verify-submit">' +
-          '<button type="button" class="btn btn-primary' + (canPreview(liked.length) ? " is-ready" : "") + '" id="verifyCta" data-act="verify-submit">주선 신청 미리보기 (프로토타입) ' + ICON.arrow + '</button>' +
-          '<p class="verify-note" id="verifyNote">' + verifyNoteText(liked.length) + '</p>' +
+          '<button type="button" class="btn btn-primary' + (canSubmit(liked.length) ? " is-ready" : "") + '" id="verifyCta" data-act="verify-submit"' + (submitState === "sending" ? " disabled" : "") + '>' + (submitState === "sending" ? "접수 중…" : (submitState === "fail" ? "다시 보내기" : "주선 신청 접수하기")) + ' ' + ICON.arrow + '</button>' +
+          '<p class="verify-note" id="verifyNote">' + (submitState === "fail" ? "전송에 실패했어요. 잠시 후 다시 눌러 주세요." : verifyNoteText(liked.length)) + '</p>' +
         '</div>';
     }
     return '<div class="verify-wrap" id="verifySec"><section class="paper verify-card' + fresh + '" aria-labelledby="verifyTitle">' + head + body + '</section></div>';
@@ -1037,11 +1134,16 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const fill = $("#proofBarFill");
     if(fill) fill.style.width = pct + "%";
     const cta = $("#verifyCta");
-    if(cta) cta.classList.toggle("is-ready", canPreview(liked.length));
+    if(cta) cta.classList.toggle("is-ready", canSubmit(liked.length));
     const note = $("#verifyNote");
-    if(note) note.textContent = verifyNoteText(liked.length);
+    if(note && submitState !== "fail") note.textContent = verifyNoteText(liked.length);
   }
   function onVerifySubmit(){
+    if(submitState === "sending") return;
+    if(appliedDone()){
+      toast("이미 접수된 신청이에요.", 1700);
+      return;
+    }
     const liked = likedCandidates();
     if(liked.length === 0){
       toast("추천 프로필에서 관심 있는 상대를 먼저 골라 주세요.", 1900);
@@ -1052,18 +1154,40 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       toast("필수 서류 준비를 체크해 주세요: " + miss.map(function(d){ return d.short; }).join(" · ") + " (" + requiredProofCount() + " / " + reqDocs().length + ")", 2300);
       return;
     }
+    if(!findPlan(store.get(K.plan))){
+      toast("이용할 플랜을 하나 골라 주세요.", 1900);
+      return;
+    }
     if(!allConsents()){
       toast("아래 필수 동의 3가지를 모두 체크해 주세요.", 1900);
       return;
     }
-    store.set(K.apply, "preview");
+    submitState = "sending";
     state.justLiked = false;
     renderMember();
-    toast("프로토타입이라 실제 접수·전송은 이뤄지지 않았어요.", 2200);
-    setTimeout(function(){
-      const el = document.getElementById("verifySec");
-      if(el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-    }, 60);
+    const body = formBody();
+    try{
+      fetch(FORM_POST, { method: "POST", mode: "no-cors", body: body, keepalive: true })
+        .then(function(){
+          store.set(K.apply, "submitted");
+          submitState = "idle";
+          renderMember();
+          toast("주선 신청이 접수됐어요. 매니저가 확인 후 안내드려요.", 2400);
+          setTimeout(function(){
+            const el = document.getElementById("verifySec");
+            if(el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+          }, 60);
+        })
+        .catch(function(){
+          submitState = "fail";
+          renderMember();
+          toast("전송에 실패했어요. 잠시 후 다시 눌러 주세요.", 2300);
+        });
+    }catch(e){
+      submitState = "fail";
+      renderMember();
+      toast("전송에 실패했어요. 잠시 후 다시 눌러 주세요.", 2300);
+    }
   }
 
   /* ── STEP 1: 선호도 테스트 렌더 ─────────── */
@@ -1327,7 +1451,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '<p class="sec-sub">직군과 학벌을 골라 주세요. 직장명은 비워도 괜찮아요.</p>' +
         chipGroup("직군", K.job, JOB_OPTIONS) +
         '<div class="field">' +
-          '<div class="f-label"><span>직장명 <span class="f-note">(선택)</span></span></div>' +
+          '<div class="f-label"><span>직장명 <span class="f-note">(선택 · 접수 전송 안 함)</span></span></div>' +
           '<input class="text-input" id="companyInput" type="text" maxlength="30" placeholder="예: 삼성전자" autocomplete="off" value="' + esc(company) + '">' +
         '</div>' +
         chipGroup("학벌", K.edu, EDU_OPTIONS) +
@@ -1454,8 +1578,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const actionHtml = saved
       ? '<div class="cand-result">' +
           '<span class="stamp ' + saved + '">' + (saved === "like" ? "관심 있음" : "패스") + '</span>' +
-          '<p>' + (saved === "like" ? "관심 목록에 담겼어요. 아래 신뢰 인증 준비에서 주선 신청을 이어가요." : "괜찮아요. 다음 추천에서 더 잘 맞는 분을 보여 드릴게요.") + '</p>' +
-          '<button type="button" class="undo-btn" data-act="undo" data-id="' + c.id + '">되돌리기</button>' +
+          '<p>' + (saved === "like" ? (appliedDone() ? "접수된 관심 프로필이에요." : "관심 목록에 담겼어요. 아래 신뢰 인증 준비에서 주선 신청을 이어가요.") : "괜찮아요. 다음 추천에서 더 잘 맞는 분을 보여 드릴게요.") + '</p>' +
+          (appliedDone() ? '' : '<button type="button" class="undo-btn" data-act="undo" data-id="' + c.id + '">되돌리기</button>') +
         '</div>'
       : '<div class="cand-actions">' +
           '<button type="button" class="btn btn-ghost" data-act="pass" data-id="' + c.id + '">패스</button>' +
@@ -1504,11 +1628,11 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           ? '<div class="callout-light"><span>프로필을 세팅하면 더 잘 맞는 추천을 확인할 수 있어요.</span><button type="button" class="btn btn-gold" data-goto="2">프로필 세팅하기</button></div>'
           : '<div class="callout-light"><span>내 프로필 세팅 완료! 관심 있는 상대를 고르고 신뢰 인증 준비를 확인해 보세요.</span></div>') +
       '</div>' +
-      '<div class="notice-box" role="note"><b>가상 예시 프로필 · 프로토타입</b><span>아래 추천 프로필은 화면 이해를 돕기 위한 가상의 예시이며 실제 회원 정보가 아니에요. 이 페이지는 파일럿 1기 준비용 프로토타입이라 입력·신청 내용이 실제로 전송·결제되지 않아요.</span></div>' +
+      '<div class="notice-box" role="note"><b>가상 예시 프로필</b><span>아래 추천 프로필은 화면 이해를 돕기 위한 가상의 예시이며 실제 회원 정보가 아니에요. 주선 신청 시 선호도 테스트 결과·프로필 구간·선택한 플랜·동의 여부만 비공개 접수처로 전송돼요.</span></div>' +
       '<div class="cand-grid">' + list.map(function(x, i){ return candCardHTML(x.c, x.m, i === 0 && x.m.n > 0); }).join("") + '</div>' +
       '<p class="badge-note">✓ 배지는 매니저가 공식 발급 서류를 확인했다는 표시예요. 서류 원본과 정확한 소득·자산 금액은 공개되지 않아요.</p>' +
       verifySectionHTML(state.forceVerify) +
-      '<p class="velvet-fine">가상 예시 프로필로 만든 프로토타입 화면이에요. 실제 서비스에서는 공식 서류 검증을 통과한 회원만 소개됩니다.</p>';
+      '<p class="velvet-fine">가상 예시 프로필로 만든 화면이에요. 실제 서비스에서는 공식 서류 검증을 통과한 회원만 소개됩니다.</p>';
 
     viewMember.innerHTML = html;
     state.justLiked = false;
@@ -1671,6 +1795,19 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       refreshVerifyState();
     });
     viewMember.addEventListener("click", function(e){
+      const plBtn = e.target.closest ? e.target.closest(".plan[data-plan]") : null;
+      if(plBtn){
+        if(appliedDone()){ toast("이미 접수된 신청이에요.", 1700); return; }
+        const key = plBtn.dataset.plan;
+        store.set(K.plan, key);
+        $$(".plan", viewMember).forEach(function(b){
+          const on = (b.dataset.plan === key);
+          b.classList.toggle("is-sel", on);
+          b.setAttribute("aria-checked", String(on));
+        });
+        refreshVerifyState();
+        return;
+      }
       const pf = e.target.closest ? e.target.closest(".doc[data-proof]") : null;
       if(pf){
         const key = pf.dataset.proof;
@@ -1689,37 +1826,30 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       if(actBtn){
         const act = actBtn.dataset.act;
         if(act === "verify-submit"){ onVerifySubmit(); return; }
-        if(act === "verify-undo"){
-          store.del(K.apply);
-          toast("미리보기를 되돌렸어요. 체크한 내용은 그대로 남아 있어요.", 1700);
-          renderMember();
-          return;
+        if(act === "undo" || act === "like" || act === "pass"){
+          if(appliedDone()){
+            toast("이미 접수된 신청은 바꿀 수 없어요.", 1700);
+            return;
+          }
         }
         const id = actBtn.dataset.id;
         if(act === "undo"){
-          const wasApplied = previewDone();
           store.del(K.interest(id));
           if(likedCandidates().length === 0){
-            store.del(K.apply);
             state.forceVerify = false;
-          } else if(wasApplied){
-            store.del(K.apply);
           }
           toast("선택을 되돌렸어요.", 1200);
           renderMember();
           return;
         }
         const hadLikes = likedCandidates().length;
-        const wasApplied = previewDone();
-        if(wasApplied) store.del(K.apply);
         store.set(K.interest(id), act);
         if(act === "like"){
           const firstLike = hadLikes === 0;
           state.justLiked = firstLike;
           toast(
             firstLike ? "관심을 표시했어요! 아래에서 신뢰 인증 준비를 확인해 보세요."
-              : (wasApplied ? "관심 목록이 바뀌었어요. 아래에서 주선 신청을 다시 확인해 주세요."
-                : "관심 목록에 추가했어요. 신뢰 인증 준비는 아래에서 이어가요."),
+              : "관심 목록에 추가했어요. 신뢰 인증 준비는 아래에서 이어가요.",
             firstLike ? 1900 : 1700
           );
           renderMember();
@@ -1731,7 +1861,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           }
         } else {
           state.justLiked = false;
-          toast(wasApplied ? "패스했어요. 주선 신청을 다시 확인해 주세요." : "패스했어요. 다른 추천을 살펴보세요.", 1500);
+          toast("패스했어요. 다른 추천을 살펴보세요.", 1500);
           renderMember();
         }
         return;
