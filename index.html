@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>베리페어 (VeriPair) — 선호도 테스트</title>
-<meta name="description" content="베리페어(VeriPair) 선호도 테스트 · 5단계 분기형 취향 사다리로 내 이상형 루트를 확인하고 30초 프로필을 세팅해 보세요. 창립 1기 전용 · 첫 매칭 1회 무료(공식 서류 + 실물 사진 인증 완료 회원) · 베이직 1회 79,000원 / 3회권 210,000원 · 클래식 1회 159,000원 / 3회권 420,000원 · 블랙 1회 350,000원~ / 3회권 950,000원~ (부가세 포함).">
+<meta name="description" content="베리페어(VeriPair) 선호도 테스트 · 독립 10문항 3지선다 취향 테스트로 핵심 취향 요약을 확인하고 30초 프로필을 세팅해 보세요. 창립 1기 전용 · 첫 매칭 1회 무료(공식 서류 + 실물 사진 인증 완료 회원) · 인증 완료 회원 전용, 결제 전 1:1 카톡으로 상대 사진 맛보기 확인 후 수락·결제 · 베이직 1회 79,000원 / 3회권 210,000원 · 클래식 1회 159,000원 / 3회권 420,000원 · 블랙 1회 350,000원~ / 3회권 950,000원~ (부가세 포함).">
 <meta property="og:title" content="베리페어 (VeriPair) — 선호도 테스트">
-<meta property="og:description" content="5단계 분기형 취향 사다리로 내 이상형 루트를 확인하고 30초 프로필로 매칭 신청까지. 파일럿 1기 신청 접수 중.">
+<meta property="og:description" content="독립 10문항 3지선다 취향 테스트로 내 핵심 취향을 확인하고 30초 프로필로 매칭 신청까지. 파일럿 1기 신청 접수 중.">
 <meta name="theme-color" content="#1B2332">
 <style>
 /*
@@ -262,6 +262,24 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .vs::before,.vs::after{content:"";height:1px;flex:1}
 .vs::before{background:linear-gradient(90deg,transparent,var(--line-strong))}
 .vs::after{background:linear-gradient(90deg,var(--line-strong),transparent)}
+/* ── '상관없음' 3번째 칩 ── */
+.opt-hint{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em}
+.opt-neutral{margin-top:10px}
+.opt-c{
+  width:100%;min-height:52px;display:flex;align-items:center;gap:10px;text-align:left;
+  padding:9px 13px;border-radius:14px;border:1.5px dashed var(--line-strong);background:transparent;color:var(--ink-2);
+  font:inherit;cursor:pointer;transition:border-color .18s, background .18s, color .18s, transform .12s, opacity .18s;
+}
+.opt-c:active{transform:scale(.985)}
+.opt-c-key{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);font-family:var(--sans);font-size:14px;font-weight:700;line-height:1;color:var(--ink-2);background:var(--card)}
+.opt-c-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.opt-c-label{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
+.opt-c-desc{display:block;font-size:12px;font-weight:500;color:var(--ink-2);line-height:1.4;word-break:keep-all}
+.opt-c .opt-check{width:22px;height:22px}
+.opt-c.is-sel{border-style:solid;border-color:var(--primary);background:var(--primary-soft);box-shadow:0 8px 18px -16px rgba(18,26,42,.7)}
+.opt-c.is-sel .opt-c-key{border-color:var(--primary);background:var(--primary);color:var(--primary-ink)}
+.opt-c.is-sel .opt-check{border-style:solid;border-color:var(--primary);background:var(--primary);color:var(--primary-ink);animation:stampPop .28s cubic-bezier(.2,1.4,.4,1) both}
+
 .quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px 0;min-height:48px}
 .textbtn-light{background:none;border:none;color:var(--velvet-sub);font:inherit;font-size:13.5px;font-weight:600;padding:10px 2px;min-height:44px;cursor:pointer;white-space:nowrap;flex:none}
 .textbtn-light[disabled]{opacity:.28;cursor:default}
@@ -301,6 +319,16 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .route-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 2px}
 .route-chip{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.25;color:var(--ink);background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:5px 10px;white-space:nowrap}
 .route-arrow{color:var(--gold-ink);font-size:12px;font-weight:700;line-height:1;white-space:pre}
+/* ── 리포트 · 핵심 취향 요약 배지 ── */
+.fav-box{margin:18px 0 0;padding:14px 13px;border-radius:16px;background:var(--card-2);border:1px solid var(--line)}
+.fav-title{margin:0 0 9px;text-align:center;font-size:12px;font-weight:700;color:var(--gold-ink);letter-spacing:.02em}
+.fav-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.fav-chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;line-height:1.25;color:var(--ink);background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:5px 10px 5px 6px;white-space:nowrap}
+.fav-chip em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--gold-ink);background:var(--card-2);border:1px solid var(--line);border-radius:99px;padding:2px 6px;line-height:1.2}
+.fav-chip-none{padding:5px 10px;white-space:normal;text-align:center;font-weight:600;color:var(--ink-2)}
+.fav-note{margin:10px 0 0;text-align:center;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.cand-meta-sub{margin-top:2px;font-weight:500}
+
 .axes{display:grid;gap:14px;margin:22px 0 4px;padding:18px 16px;border-radius:16px;background:var(--card-2);border:1px solid var(--line)}
 .axis-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:7px}
 .axis-head b{font-family:var(--num);font-size:19px;font-weight:600;letter-spacing:.01em;color:var(--heading-accent)}
@@ -479,6 +507,12 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 }
 .photo-lock svg{width:12px;height:12px;flex:none;color:var(--velvet-gold)}
 .photo-note{margin:0 0 12px;padding:0 1px;font-size:11px;font-weight:600;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+/* ── 인증 완료 회원 전용 · 결제 전 사진 선공개 안내 ── */
+.photo-promise{margin:12px 0 0;padding:12px 13px;border-radius:14px;border:1px dashed var(--gold);background:var(--card-2)}
+.photo-promise b{display:block;font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;color:var(--heading-accent);word-break:keep-all}
+.photo-promise span{display:block;margin-top:4px;font-size:12px;font-weight:600;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.photo-promise strong{color:var(--ink);font-weight:700}
+
 @media (max-width:359px){.photo-lock{font-size:10px;padding:4px 8px}.cand-photo{min-height:150px}}
 .cand-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .cand-name{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.25;color:var(--ink);display:flex;align-items:center;flex-wrap:wrap;gap:7px}
@@ -804,10 +838,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           <button type="button" class="qg-mini" id="qGenderBack">성별 다시 고르기</button>
         </div>
         <div class="quiz-head">
-          <span id="qCount">0 / 5</span>
+          <span id="qCount">0 / 10</span>
           <span id="qTheme">시작</span>
         </div>
-        <div class="qbar" id="qbar" role="progressbar" aria-label="취향 사다리 테스트 진행률" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="qbarFill"></i></div>
+        <div class="qbar" id="qbar" role="progressbar" aria-label="취향 테스트 진행률" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="qbarFill"></i></div>
         <div id="quizStage"></div>
         <div class="quiz-foot">
           <button type="button" class="textbtn-light" id="qBack">← 이전 질문</button>
@@ -838,7 +872,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       <div class="p2-progress">
         <div class="p2-line">
           <span class="p2-now" id="p2Now"><b>1</b> / 3 · 기본 느낌</span>
-          <span class="p2-stat"><b id="ctaPct">0%</b> <span id="ctaCount">0 / 9 항목 완료</span></span>
+          <span class="p2-stat"><b id="ctaPct">0%</b> <span id="ctaCount">0 / 12 항목 완료</span></span>
         </div>
         <div class="qbar p2-bar" id="p2Bar" role="progressbar" aria-label="프로필 카드 진행률" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><i id="p2BarFill" style="width:33.333%"></i></div>
         <div class="p2-tabs" id="p2Tabs" role="group" aria-label="프로필 카드 단계 선택">
@@ -920,7 +954,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   const K = {
     bal: function(i){ return "vp.bal." + i; },
-    ladder: function(g, id){ return "vp.ladder." + g + "." + id; },
+    quiz: function(g, id){ return "vp.quiz." + g + "." + id; },
     gender: "vp.profile.gender",
     age: "vp.profile.age",
     height: "vp.profile.height",
@@ -933,6 +967,9 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     housing: "vp.profile.housing",
     marital: "vp.profile.marital",
     partnerCondition: "vp.profile.partnerCondition",
+    body: "vp.profile.body",
+    region: "vp.profile.region",
+    mobility: "vp.profile.mobility",
     proof: function(k){ return "vp.proof." + k; },
     interest: function(id){ return "vp.interest." + id; },
     apply: "vp.apply.status",
@@ -953,111 +990,100 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     lock: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.4" width="14" height="9.6" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></svg>'
   };
 
-  /* ── 취향 사다리 테스트: 5단계 분기형 문항 ───── */
-  const LADDER_OWN = {
-    "남성": {
-      "1": {
-        theme: "첫 기준", title: "이상형, 어디에서 눈이 가요?",
-        a: { label: "외모 · 연하", desc: "설레는 비주얼·산뜻한 케미", crumb: "외모·연하", tag: "외모·연하", comment: "외모·연하! 설레는 비주얼과 산뜻한 케미를 선택하셨네요.", reason: "외모·연하 취향과 일치" },
-        b: { label: "능력 · 연상", desc: "안정적인 직업·말 통하는 성숙함", crumb: "능력·연상", tag: "능력·연상", comment: "능력·연상! 안정적인 직업과 말 통하는 성숙함이 좋은 거죠.", reason: "능력·연상 취향과 일치" }
+  /* ── 취향 테스트: 독립 10문항 · A / B / 상관없음 3지선다 ───── */
+  const QUIZ_TOTAL = 10;
+  const QUIZ_DEFS = [
+    { id: "age", theme: "나이", title: "선호하는 나이대가 있나요?",
+      a: { label: "연하", desc: "산뜻한 에너지가 끌려요", tag: "연하", comment: "연하! 산뜻한 에너지가 끌리는 타입이네요.", reason: "연하 취향과 일치" },
+      b: { label: "연상", desc: "든든한 성숙함이 끌려요", tag: "연상", comment: "연상! 든든한 성숙함이 매력이죠.", reason: "연상 취향과 일치" },
+      c: { label: "동갑·상관없음", desc: "동갑도 좋고 나이 차는 상관없어요", comment: "좋아요. 나이는 유연하게 두고 볼게요." } },
+    { id: "looks", theme: "외모 분위기", title: "외모는 어떤 분위기가 좋아요?",
+      own: {
+        "남성": {
+          a: { label: "단아·청순형", desc: "편안하고 맑은 매력", tag: "단아·청순", comment: "단아·청순형! 편안하고 맑은 매력이 좋은 거죠.", reason: "단아·청순형 취향과 일치" },
+          b: { label: "화려·세련형", desc: "스타일·존재감이 확실한 타입", tag: "화려·세련", comment: "화려·세련형! 스타일과 존재감이 확실한 타입이네요.", reason: "화려·세련형 취향과 일치" }
+        },
+        "여성": {
+          a: { label: "깔끔·훈남형", desc: "단정하고 산뜻한 인상", tag: "깔끔·훈남", comment: "깔끔·훈남형! 단정하고 산뜻한 인상이 좋은 거죠.", reason: "깔끔·훈남형 취향과 일치" },
+          b: { label: "성숙·남성적 매력", desc: "중후하고 깊은 분위기", tag: "성숙·남성적", comment: "성숙·남성적 매력! 중후하고 깊은 분위기에 끌리네요.", reason: "성숙·남성적 매력 취향과 일치" }
+        }
       },
-      "2a": {
-        theme: "스타일", title: "스타일, 어느 쪽이 좋아요?",
-        a: { label: "화려한 세련형", desc: "스타일·매력 확실한 타입", crumb: "화려한 세련형", tag: "화려한 세련형", comment: "화려한 세련형! 스타일과 매력이 확실한 타입이네요.", reason: "화려한 세련형 취향과 일치" },
-        b: { label: "단아·청순형", desc: "편안하고 맑은 매력의 타입", crumb: "단아·청순형", tag: "단아·청순형", comment: "단아·청순형! 편안하고 맑은 매력의 타입이 좋은 거죠.", reason: "단아·청순형 취향과 일치" }
-      },
-      "2b": {
-        theme: "직업", title: "직업, 어느 쪽이 더 든든해요?",
-        a: { label: "안정적 직장인", desc: "예측 가능한 일상·워라밸", crumb: "안정적 직장인", tag: "안정적 직장인", comment: "안정적 직장인! 예측 가능한 일상과 워라밸이 든든하죠.", reason: "안정적 직장인 취향과 일치" },
-        b: { label: "사업 · 전문직", desc: "성장성과 큰 그림", crumb: "사업·전문직", tag: "사업·전문직", comment: "사업·전문직! 성장성과 큰 그림을 함께 그릴 수 있겠네요.", reason: "사업·전문직 취향과 일치" }
+      c: { label: "상관없음", desc: "분위기는 만나 보며 알아가요", comment: "좋아요. 외모 분위기는 유연하게 두고 볼게요." } },
+    { id: "job", theme: "직업 스타일", title: "상대의 직업 스타일은 어느 쪽이 좋아요?",
+      a: { label: "안정적", hint: "(대기업·공기업·전문직)", desc: "예측 가능한 안정감", tag: "안정적 직업", comment: "안정적! 예측 가능한 안정감이 든든하죠.", reason: "안정적 직업 스타일과 일치" },
+      b: { label: "미래지향적", hint: "(창업·성장·도전)", desc: "성장성과 큰 그림", tag: "미래지향적", comment: "미래지향적! 성장성과 큰 그림을 함께 그릴 수 있겠네요.", reason: "미래지향적 직업 스타일과 일치" },
+      c: { label: "상관없음", desc: "직업은 무엇이든 좋아요", comment: "좋아요. 직업 스타일은 유연하게 두고 볼게요." } },
+    { id: "value", theme: "중요 조건", title: "상대에게 가장 중요한 조건은요?",
+      a: { label: "안정적인 소득·기반", desc: "생활 기반이 든든한 분", tag: "소득·기반 안정", comment: "안정적인 소득·기반! 든든한 생활 기반이 좋은 거죠.", reason: "안정적인 소득·기반 취향과 일치" },
+      b: { label: "성격·가치관 궁합", desc: "말이 통하고 결이 맞는 분", tag: "성격·가치관 궁합", comment: "성격·가치관 궁합! 말이 통하고 결이 맞는 분이 좋죠.", reason: "성격·가치관 궁합 취향과 일치" },
+      c: { label: "상관없음", desc: "둘 다 챙겨 보고 싶어요", comment: "좋아요. 조건은 유연하게 두고 볼게요." } },
+    { id: "date", theme: "데이트 스타일", title: "데이트는 어떤 스타일이 좋아요?",
+      a: { label: "액티비티·야외 나들이", desc: "여행·운동·새로운 곳", tag: "액티비티·야외", comment: "액티비티·야외 나들이! 함께 움직이는 데이트가 좋죠.", reason: "액티비티·야외 데이트 취향과 일치" },
+      b: { label: "편안한 카페·맛집·실내", desc: "조용히 오래 나누는 시간", tag: "카페·맛집·실내", comment: "편안한 카페·맛집·실내! 조용히 오래 나누는 시간이 좋죠.", reason: "편안한 카페·맛집·실내 데이트 취향과 일치" },
+      c: { label: "상관없음", desc: "그날 기분에 따라요", comment: "좋아요. 데이트 스타일은 유연하게 두고 볼게요." } },
+    { id: "tempo", theme: "연락 템포", title: "연락은 얼마나 자주 하는 게 좋아요?",
+      a: { label: "자주 톡·전화 소통", desc: "하루에도 몇 번 다정하게", tag: "자주 연락·표현", comment: "자주 톡·전화 소통! 다정하고 확실한 표현이 좋죠.", reason: "자주 소통하는 템포와 일치" },
+      b: { label: "여유 있게 하루 몇 번", desc: "서로의 리듬을 지켜요", tag: "여유 있는 연락", comment: "여유 있게 하루 몇 번! 각자의 리듬을 지키는 게 편하죠.", reason: "여유 있는 연락 템포와 일치" },
+      c: { label: "상관없음", desc: "상대 리듬에 맞춰요", comment: "좋아요. 연락 템포는 유연하게 두고 볼게요." } },
+    { id: "weekend", theme: "주말", title: "주말은 주로 어떻게 보내고 싶어요?",
+      a: { label: "밖에서 사람·취미 활동", desc: "모임·운동·새로운 곳", tag: "밖에서 활동", comment: "밖에서 사람·취미 활동! 주말엔 밖으로 나서는 게 좋죠.", reason: "밖에서 보내는 주말과 일치" },
+      b: { label: "집·휴식 충전", desc: "집에서 영화·휴식", tag: "집콕 충전", comment: "집·휴식 충전! 집에서 푹 쉬며 충전하는 게 좋죠.", reason: "집에서 충전하는 주말과 일치" },
+      c: { label: "상관없음", desc: "번갈아 해도 좋아요", comment: "좋아요. 주말은 유연하게 두고 볼게요." } },
+    { id: "energy", theme: "성격", title: "상대의 성격 에너지는 어느 쪽이 좋아요?",
+      a: { label: "밝고 사교적인 편", desc: "에너지 넘치고 리액션 좋은", tag: "밝고 사교적", comment: "밝고 사교적인 편! 에너지 넘치는 사람이 좋죠.", reason: "밝고 사교적인 성격과 일치" },
+      b: { label: "차분하고 깊은 편", desc: "조용하지만 깊은 대화", tag: "차분하고 깊은", comment: "차분하고 깊은 편! 조용하고 깊은 대화가 좋죠.", reason: "차분하고 깊은 성격과 일치" },
+      c: { label: "상관없음", desc: "둘 다 매력 있어요", comment: "좋아요. 성격 에너지는 유연하게 두고 볼게요." } },
+    { id: "pace", theme: "속도", title: "연애·결혼 속도는 어느 쪽이 좋아요?",
+      a: { label: "천천히 알아가기", desc: "좋은 사람부터 자연스럽게", tag: "천천히 알아가기", comment: "천천히 알아가기! 좋은 사람부터 자연스럽게요.", reason: "천천히 알아가는 속도와 일치" },
+      b: { label: "결혼 전제로 진지하게", desc: "같은 목표를 향해 진지하게", tag: "결혼 전제", comment: "결혼 전제로 진지하게! 같은 목표를 향해 나아가는 만남이네요.", reason: "결혼 전제의 진지한 속도와 일치" },
+      c: { label: "상관없음", desc: "만나 보며 정해요", comment: "좋아요. 관계의 속도는 유연하게 두고 볼게요." } },
+    { id: "body", theme: "체형 느낌", title: "상대의 체형·체격 느낌은 어느 쪽이 좋아요?",
+      a: { label: "슬림·아담한 느낌", desc: "슬림하고 아담한 실루엣", tag: "슬림·아담", comment: "슬림·아담한 느낌! 가볍고 아담한 실루엣이 좋죠.", reason: "슬림·아담한 체형 취향과 일치" },
+      b: { label: "탄탄·건강미 있는 느낌", desc: "관리된 탄탄한 몸과 건강미", tag: "탄탄·건강미", comment: "탄탄·건강미 있는 느낌! 건강하게 관리된 몸이 좋죠.", reason: "탄탄·건강미 있는 체형 취향과 일치" },
+      c: { label: "상관없음", desc: "체형은 크게 상관없어요", comment: "좋아요. 체형 느낌은 유연하게 두고 볼게요." } }
+  ];
+
+  function quizQuestions(g){
+    return QUIZ_DEFS.map(function(q){
+      if(q.own){
+        const o = q.own[g] || q.own["남성"];
+        return { id: q.id, theme: q.theme, title: q.title, a: o.a, b: o.b, c: q.c };
       }
-    },
-    "여성": {
-      "1": {
-        theme: "첫 기준", title: "이상형, 어디에서 설레나요?",
-        a: { label: "훈남 · 연하", desc: "설레는 비주얼·산뜻한 케미", crumb: "훈남·연하", tag: "훈남·연하", comment: "훈남·연하! 설레는 비주얼과 산뜻한 케미를 선택하셨네요.", reason: "훈남·연하 취향과 일치" },
-        b: { label: "능력 · 연상", desc: "안정적인 직업·든든한 성숙함", crumb: "능력·연상", tag: "능력·연상", comment: "능력·연상! 안정적인 직업과 든든한 성숙함에 마음이 가네요.", reason: "능력·연상 취향과 일치" }
-      },
-      "2a": {
-        theme: "스타일", title: "스타일, 어느 쪽에 끌려요?",
-        a: { label: "키 큰 회사원", desc: "설레는 피지컬·균형감", crumb: "키 큰 회사원", tag: "키 큰 회사원", comment: "키 큰 회사원! 훤칠한 실루엣과 안정적인 직장, 교과서적인 선택이에요.", reason: "키 큰 회사원 취향과 일치" },
-        b: { label: "키 작은 전문직", desc: "탄탄한 커리어·매력", crumb: "키 작은 전문직", tag: "키 작은 전문직", comment: "키 작은 전문직! 작아도 프로의 아우라, 탄탄한 커리어를 보셨네요.", reason: "키 작은 전문직 취향과 일치" }
-      },
-      "2b": {
-        theme: "조건", title: "조건, 어느 쪽이 더 든든해요?",
-        a: { label: "전문직·고소득", desc: "확실한 커리어·커버력", crumb: "전문직·고소득", tag: "전문직·고소득", comment: "전문직·고소득! 확실한 커리어와 넉넉한 커버력이 든든하죠.", reason: "전문직·고소득 취향과 일치" },
-        b: { label: "자산·안정형", desc: "흔들리지 않는 생활 기반", crumb: "자산·안정형", tag: "자산·안정형", comment: "자산·안정형! 흔들리지 않는 생활 기반이 주는 안정감이 최고죠.", reason: "자산·안정형 취향과 일치" }
-      }
-    }
-  };
-  const LADDER_COMMON = {
-    "3a": {
-      theme: "표현", title: "연애 스타일, 어느 쪽이 좋아요?",
-      a: { label: "자주 연락·표현", desc: "다정하고 확실한 애정", crumb: "자주 연락", tag: "자주 연락·표현", comment: "하루에도 몇 번 연락! 애정 표현이 확실해야 안심이죠.", reason: "자주 연락·표현 성향과 일치" },
-      b: { label: "편안한 개인 시간", desc: "각자 존중하는 독립형", crumb: "개인 시간", tag: "개인 시간 존중", comment: "개인 시간 존중! 각자의 리듬을 지켜야 오래 편해요.", reason: "편안한 개인 시간 성향과 일치" }
-    },
-    "3b": {
-      theme: "가치관", title: "만남의 속도, 어느 쪽이 좋아요?",
-      a: { label: "결혼·출산 적극", desc: "같은 목표의 진지한 만남", crumb: "결혼·출산", tag: "결혼·출산 적극", comment: "결혼·출산 적극! 같은 목표를 향해 진지하게 나아가는 만남이네요.", reason: "결혼·출산 적극 성향과 일치" },
-      b: { label: "천천히 연애 먼저", desc: "좋은 사람부터 자연스럽게", crumb: "천천히 연애", tag: "천천히 연애", comment: "천천히 연애 먼저! 좋은 사람부터 자연스럽게 알아가요.", reason: "천천히 연애 먼저 성향과 일치" }
-    },
-    "4": {
-      theme: "소비", title: "돈 쓰는 스타일, 어느 쪽이 통할까요?",
-      a: { label: "같이 쓰는 소비", desc: "경험·여행에 아끼지 않음", crumb: "같이 쓰는 소비", tag: "같이 쓰는 소비", comment: "함께 아끼지 않고 누리는 편! 추억에 쓰는 돈엔 인색하지 않죠.", reason: "함께 쓰는 소비 성향과 일치" },
-      b: { label: "계획형 저축", desc: "미래를 위해 단단히 모음", crumb: "계획형 저축", tag: "계획형 저축", comment: "차곡차곡 계획형 저축! 미래가 든든해요.", reason: "계획형 저축 성향과 일치" }
-    },
-    "5": {
-      theme: "데이트 무드", title: "굳이 하나만 고른다면, 주말엔?",
-      a: { label: "활발한 주말", desc: "맛집·여행·액티비티", crumb: "활발한 주말", tag: "활발한 주말", comment: "주말엔 밖으로! 맛집·여행·액티비티가 최고죠.", reason: "활발한 주말 취향과 일치" },
-      b: { label: "잔잔한 휴식", desc: "카페·집·조용한 데이트", crumb: "잔잔한 휴식", tag: "잔잔한 휴식", comment: "잔잔한 휴식! 카페와 집에서의 조용한 데이트가 좋아요.", reason: "잔잔한 휴식 취향과 일치" }
-    }
-  };
-  const LADDER_STEPS = 5;
-  const LADDER_NODE_IDS = ["1", "2a", "2b", "3a", "3b", "4", "5"];
-  function ladderGender(){ const g = store.get(K.gender); return (g === "남성" || g === "여성") ? g : null; }
-  function ladderQuestion(g, nodeId){ return (LADDER_OWN[g] && LADDER_OWN[g][nodeId]) || LADDER_COMMON[nodeId] || null; }
-  function ladderNodeAt(stepIdx, answers){
-    if(stepIdx === 0) return "1";
-    if(stepIdx === 1) return answers[0] === "b" ? "2b" : "2a";
-    if(stepIdx === 2) return answers[0] === "b" ? "3b" : "3a";
-    if(stepIdx === 3) return "4";
-    return "5";
+      return { id: q.id, theme: q.theme, title: q.title, a: q.a, b: q.b, c: q.c };
+    });
   }
-  function ladderGet(){
-    const g = ladderGender();
-    if(!g) return { gender: null, nodes: [], answers: [], done: 0 };
-    const nodes = [], answers = [];
-    for(let step = 0; step < LADDER_STEPS; step++){
-      const node = ladderNodeAt(step, answers);
-      const v = store.get(K.ladder(g, node));
-      if(v !== "a" && v !== "b") break;
-      nodes.push(node);
-      answers.push(v);
-    }
-    return { gender: g, nodes: nodes, answers: answers, done: answers.length };
+  function quizGender(){ const g = store.get(K.gender); return (g === "남성" || g === "여성") ? g : null; }
+  function quizGet(){
+    const g = quizGender();
+    if(!g) return { gender: null, answers: [], done: 0 };
+    const qs = quizQuestions(g);
+    const answers = qs.map(function(q){
+      const v = store.get(K.quiz(g, q.id));
+      return (v === "a" || v === "b" || v === "c") ? v : null;
+    });
+    let done = 0;
+    answers.forEach(function(v){ if(v) done++; });
+    return { gender: g, answers: answers, done: done };
   }
-  function resetLadder(){
+  function resetQuiz(){
     ["남성", "여성"].forEach(function(g){
-      LADDER_NODE_IDS.forEach(function(id){ store.del(K.ladder(g, id)); });
+      QUIZ_DEFS.forEach(function(q){ store.del(K.quiz(g, q.id)); });
     });
   }
   function syncQuizGenderBar(){
     const bar = $("#quizGenderBar");
     if(bar) bar.hidden = false;
-    const g = ladderGender() || "";
+    const g = quizGender() || "";
     const hint = $("#qGenderHint");
     if(hint) hint.textContent = g ? (g + " 맞춤 질문") : "맞춤 질문으로 진행 중";
   }
 
+  /* ── 10문항 취향 요약 → 이상형 타입 4종 (연락 템포 × 주말 리듬) ── */
   const TYPES = {
-    AAA: { name: "직진 불꽃 로맨티스트", line: "첫눈의 설렘도, 표현도, 함께하는 주말도 확실해야 심장이 뛰는 타입이에요.", keywords: ["#설렘 폭발", "#표현 확실", "#적극 연애"] },
-    AAB: { name: "설레는 다정 집콕러", line: "설레는 비주얼에 확실한 표현, 주말은 둘만 아늑하게 충전하는 타입이에요.", keywords: ["#설렘 추구", "#다정 표현", "#집콕 충전"] },
-    ABA: { name: "낭만 액티비티 영혼", line: "설렘은 원하지만 내 리듬도 소중, 주말엔 함께 밖으로 나서는 타입이에요.", keywords: ["#설렘 추구", "#쿨한 표현", "#주말 액티비티"] },
-    ABB: { name: "낭만 자유영혼", line: "설렘은 원하지만, 내 리듬과 공간은 꼭 지켜 줘야 하는 타입이에요.", keywords: ["#설렘 추구", "#쿨한 표현", "#마이페이스"] },
-    BAA: { name: "든든한 직진 리더형", line: "능력과 안정감에 마음이 가고, 표현도 함께하는 시간도 확실한 타입이에요.", keywords: ["#안정감 우선", "#표현 확실", "#함께하는 리듬"] },
-    BAB: { name: "따뜻한 소울메이트형", line: "큰 스파크보다 매일의 다정함이 오래가는 사람이 좋은 타입이에요.", keywords: ["#다정 표현", "#오래가는 편안함", "#함께"] },
-    BBA: { name: "여유로운 동반자형", line: "서로의 시간을 존중하면서 주말엔 가볍게 함께 움직이는 어른의 연애가 어울려요.", keywords: ["#안정감 우선", "#개인시간 존중", "#가벼운 액티비티"] },
-    BBB: { name: "잔잔한 시크 동반자", line: "조용히 깊어지고 서로의 시간을 존중하는 어른의 연애가 어울려요.", keywords: ["#조용한 깊이", "#개인시간 존중", "#어른 연애"] }
+    AA: { name: "직진 불꽃 로맨티스트", line: "표현도 자주, 주말도 같이 밖으로! 적극적으로 마음을 보여 주는 타입이에요.", keywords: ["#표현 확실", "#함께하는 주말", "#적극 연애"] },
+    AB: { name: "따뜻한 소울메이트형", line: "연락과 표현은 자주, 쉬는 날은 둘만 아늑하게. 매일의 다정함이 오래가는 타입이에요.", keywords: ["#다정 표현", "#집콕 충전", "#오래가는 편안함"] },
+    BA: { name: "낭만 자유영혼", line: "주말엔 함께 밖으로 나서지만, 평소엔 내 리듬과 공간도 소중한 타입이에요.", keywords: ["#여유 있는 연락", "#주말 액티비티", "#마이페이스"] },
+    BB: { name: "잔잔한 시크 동반자", line: "조용히 깊어지고 서로의 시간을 존중하는 어른의 연애가 어울려요.", keywords: ["#차분한 소통", "#집콕 충전", "#개인시간 존중"] }
   };
 
   /* ── 신뢰 증빙 서류: 공식 발급 서류 전용 (명함 불가) ──
@@ -1083,54 +1109,50 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   const PHOTO_DOC = {
     key: "photo", short: "실물사진", badge: "실물 사진 인증",
     name: "실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)",
-    desc: "웹 앞단 미공개·블러, 양쪽 동의 후 카톡 1:1로만 전달(캡처 방지 워터마크 권장)",
+    desc: "미인증 화면은 블러 · 인증 완료 회원 전용, 결제 전 1:1 카톡으로 상대 사진 맛보기 확인 후 수락·결제 · 원본은 양쪽 동의 후 카톡 1:1로만 전달(캡처 방지 워터마크 권장)",
     req: true
   };
 
-  /* ── 예시 상대 프로필 (가상 인물 · 실제 회원 아님) ── */
+  /* ── 예시 상대 프로필 (가상 인물 · 실제 회원 아님) ──
+     traits: 10문항 취향 테스트의 문항 번호(1~10)별 A/B 성향 */
   const CANDIDATES = [
     { id: "m1", name: "박*준", gender: "남성", age: "36세", height: 181, mbti: "ESTJ",
       job: "대기업 전략기획팀 · 10년차", edu: "4년제 대졸 (경영학)", housing: "아파트 자가",
+      region: "서울 강남·서초·송파", body: "75~85kg", mobility: "수도권 이동 가능",
       intro: "주말엔 같이 밖으로! 계획 세우는 걸 좋아하고 연락이 잦은 다정한 편이에요.",
       badges: ["본인 인증", "미혼 인증", "직장 인증", "소득 인증", "학력 인증"],
-      traits: {1:"a", 2:"a", 3:"a", 4:"a", 5:"a", 6:"a", 7:"a", 8:"a"} },
+      traits: {1:"a", 2:"a", 3:"a", 4:"a", 5:"a", 6:"a", 7:"a", 8:"a", 9:"b", 10:"b"} },
     { id: "m2", name: "이*훈", gender: "남성", age: "41세", height: 174, mbti: "ENFJ",
       job: "법무법인 변호사", edu: "석사 (법학)", housing: "아파트 자가",
+      region: "서울 강남·서초·송파", body: "65~75kg", mobility: "지역 무관",
       intro: "말보다 행동으로 책임지는 리더형. 여행과 맛집을 함께 즐기고 표현도 자주 하는 편이에요.",
       badges: ["본인 인증", "미혼 인증", "직장 인증", "소득 인증", "학력 인증", "자산 인증"],
-      traits: {1:"a", 2:"b", 3:"b", 4:"b", 5:"a", 6:"a", 7:"a", 8:"a"} },
+      traits: {1:"b", 2:"b", 3:"a", 4:"a", 5:"a", 6:"a", 7:"a", 8:"a", 9:"b", 10:"a"} },
     { id: "m3", name: "차*원", gender: "남성", age: "38세", height: 179, mbti: "INTJ",
       job: "공기업 기술연구원", edu: "4년제 대졸 (기계공학)", housing: "전세",
+      region: "경기·인천", body: "75~85kg", mobility: "수도권 이동 가능",
       intro: "조용하지만 깊게 챙겨 주는 편. 주말엔 집에서 영화 보며 충전하고 소비는 계획적으로 해요.",
       badges: ["본인 인증", "미혼 인증", "직장 인증", "소득 인증", "학력 인증"],
-      traits: {1:"b", 2:"a", 3:"a", 4:"b", 5:"b", 6:"b", 7:"b", 8:"b"} },
+      traits: {1:"b", 2:"a", 3:"a", 4:"a", 5:"b", 6:"b", 7:"b", 8:"b", 9:"a", 10:"a"} },
     { id: "f1", name: "김*연", gender: "여성", age: "33세", height: 170, mbti: "ENFP",
       job: "외국계 소비재 기업 마케터", edu: "4년제 대졸 (경영학)", housing: "월세",
+      region: "서울 기타", body: "슬림", mobility: "수도권 이동 가능",
       intro: "주말엔 새로운 전시와 맛집 탐방! 리액션이 좋고 표현을 아끼지 않아요.",
       badges: ["본인 인증", "미혼 인증", "직장 인증", "소득 인증", "학력 인증"],
-      traits: {1:"a", 2:"a", 3:"a", 4:"a", 5:"a", 6:"a", 7:"a", 8:"a"} },
+      traits: {1:"a", 2:"b", 3:"a", 4:"b", 5:"a", 6:"a", 7:"a", 8:"a", 9:"a", 10:"a"} },
     { id: "f2", name: "윤*서", gender: "여성", age: "40세", height: 158, mbti: "ENFJ",
       job: "약사 · 약국 운영", edu: "4년제 대졸 (약학)", housing: "자가(주택)",
+      region: "서울 강남·서초·송파", body: "보통", mobility: "가까운 곳 선호",
       intro: "작은 키에 큰 카리스마! 알뜰하게 관리하지만 여행과 맛집엔 통 크게 써요.",
       badges: ["본인 인증", "미혼 인증", "직장 인증", "소득 인증", "학력 인증", "자산 인증"],
-      traits: {1:"a", 2:"b", 3:"b", 4:"b", 5:"a", 6:"b", 7:"a", 8:"a"} },
+      traits: {1:"b", 2:"b", 3:"b", 4:"a", 5:"a", 6:"a", 7:"a", 8:"a", 9:"b", 10:"a"} },
     { id: "f3", name: "조*희", gender: "여성", age: "35세", height: 166, mbti: "ISFJ",
       job: "공립 중학교 교사", edu: "4년제 대졸 (국어교육)", housing: "전세",
+      region: "경기·인천", body: "보통", mobility: "수도권 이동 가능",
       intro: "차분하고 다정한 집콕형. 연락은 자주 하기보다 만나서 마음을 나누는 편이에요.",
       badges: ["본인 인증", "미혼 인증", "직장 인증", "소득 인증", "학력 인증"],
-      traits: {1:"b", 2:"a", 3:"b", 4:"b", 5:"a", 6:"b", 7:"b", 8:"b"} }
+      traits: {1:"a", 2:"a", 3:"a", 4:"b", 5:"b", 6:"b", 7:"b", 8:"b", 9:"b", 10:"a"} }
   ];
-
-  /* ── 사다리 루트별 예시 프로필 궁합 (노드 id: 1 · 2a/2b · 3a/3b · 4 · 5) ── */
-  const CANDIDATE_LADDER = {
-    f1: {"1":"a","2a":"a","2b":"a","3a":"a","3b":"b","4":"a","5":"a"},
-    f2: {"1":"b","2a":"a","2b":"b","3a":"a","3b":"a","4":"a","5":"a"},
-    f3: {"1":"b","2a":"b","2b":"a","3a":"b","3b":"a","4":"b","5":"b"},
-    m1: {"1":"a","2a":"a","2b":"a","3a":"a","3b":"a","4":"a","5":"a"},
-    m2: {"1":"b","2a":"b","2b":"a","3a":"a","3b":"a","4":"a","5":"a"},
-    m3: {"1":"b","2a":"a","2b":"a","3a":"b","3b":"b","4":"b","5":"b"}
-  };
-  CANDIDATES.forEach(function(c){ c.ladder = CANDIDATE_LADDER[c.id] || {}; });
 
   /* ── 회원 선택지 ───────────────────────── */
   const GENDER_OPTIONS = ["여성", "남성"];
@@ -1144,6 +1166,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   const PARTNER_CONDITION_OPTIONS = ["초혼만", "무관"];
   const HEIGHT_OPTIONS_M = ["170 미만", "170~174", "175~179", "180~184", "185+"];
   const HEIGHT_OPTIONS_F = ["155 미만", "155~159", "160~164", "165~169", "170+"];
+  const BODY_OPTIONS_F = ["슬림", "보통", "통통", "탄탄·건강미"];
+  const BODY_OPTIONS_M = ["65kg 미만", "65~75kg", "75~85kg", "85kg 이상"];
+  const REGION_OPTIONS = ["서울 강남·서초·송파", "서울 기타", "경기·인천", "기타 지역"];
+  const MOBILITY_OPTIONS = ["가까운 곳 선호", "수도권 이동 가능", "지역 무관"];
   function heightOptions(g){ return g === "여성" ? HEIGHT_OPTIONS_F : HEIGHT_OPTIONS_M; }
   function heightLabelMid(label){
     const t = String(label == null ? "" : label).trim();
@@ -1180,9 +1206,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     [["J", "계획"], ["P", "즉흥"]]
   ];
   const BASE_FIELDS = [
-    { key: K.gender }, { key: K.age }, { key: K.height },
+    { key: K.gender }, { key: K.age }, { key: K.height }, { key: K.body },
     { key: K.mbti, valid: function(v){ return v.length === 4 && v.indexOf("-") === -1; } },
-    { key: K.job }, { key: K.edu }, { key: K.income }, { key: K.asset }, { key: K.housing }
+    { key: K.job }, { key: K.edu }, { key: K.income }, { key: K.asset }, { key: K.housing },
+    { key: K.region }, { key: K.mobility }
   ];
 
   /* ── 상태 ───────────────────────────────── */
@@ -1291,7 +1318,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   }
 
   /* ── 저장 값 조회 ───────────────────────── */
-  function allAnswered(){ return ladderGet().done === LADDER_STEPS; }
+  function allAnswered(){ return quizGet().done === QUIZ_TOTAL; }
 
   function countProfile(){
     let basic = 0;
@@ -1319,10 +1346,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   const CONSENTS = [
     { key: "terms", title: "[필수] 이용약관 및 매칭 서비스 범위 동의",
       summary: "베리페어는 파일럿 1기 매칭 주선 서비스이며, 테스트·프로필 세팅은 무료로 가볍게 이용해요.",
-      text: "베리페어(VeriPair)는 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 매칭을 주선하는 서비스입니다. 서비스 범위는 무료 선호도 테스트(5문항), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 매칭 제안·주선, 양쪽 동의 시 연락처 교환입니다. 제출 서류는 선택한 등급에 따라 달라집니다. {TIER_DOCS} 실물·본인 사진 인증(최근 정면·전신 2장 + 확인 셀카 1장)은 전 등급 공통 필수입니다. 현재는 파일럿 1기로 운영하며, 창립 1기 혜택으로 공식 서류와 실물 사진 인증을 모두 완료한 회원에게 첫 매칭 1회를 무료(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)로 제공하고, 첫 만남 이후 2회차부터 등급 요금제가 적용됩니다. 정식 유료 전환을 예정하고 있고, 회사는 결혼의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
+      text: "베리페어(VeriPair)는 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 매칭을 주선하는 서비스입니다. 서비스 범위는 무료 선호도 테스트(독립 10문항 · 3지선다), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 매칭 제안·주선, 양쪽 동의 시 연락처 교환입니다. 제출 서류는 선택한 등급에 따라 달라집니다. {TIER_DOCS} 실물·본인 사진 인증(최근 정면·전신 2장 + 확인 셀카 1장)은 전 등급 공통 필수입니다. 인증 완료 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제합니다. 현재는 파일럿 1기로 운영하며, 창립 1기 혜택으로 공식 서류와 실물 사진 인증을 모두 완료한 회원에게 첫 매칭 1회를 무료(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)로 제공하고, 첫 만남 이후 2회차부터 등급 요금제가 적용됩니다. 정식 유료 전환을 예정하고 있고, 회사는 결혼의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
     { key: "privacy", title: "[필수] 개인정보·마스킹 증빙 보관·파기 동의",
       summary: "마스킹 증빙 사본은 탈퇴 시 또는 최대 1년까지 암호화 보관 후 즉시 파기해요.",
-      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·MBTI·직군·학력·연봉·자산 구간·주거, 선택 입력한 혼인 상태·희망 상대 조건)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. 공식 발급 서류만 인정하며(명함 불가), 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. {TIER_DOCS} 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)은 카카오톡 1:1 오픈채팅으로만 제출하며, 웹 앞단에는 블러 처리해 노출하고 원본은 양쪽 동의 후 카톡 1:1로만 전달합니다(캡처 방지 워터마크 권장)." },
+      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·체형/몸무게 구간·MBTI·직군·학력·연봉·자산 구간·주거·거주 지역·만남 이동 가능 범위, 선택 입력한 혼인 상태·희망 상대 조건)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. 공식 발급 서류만 인정하며(명함 불가), 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. {TIER_DOCS} 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)은 카카오톡 1:1 오픈채팅으로만 제출하며, 미인증 화면에는 블러 처리해 노출합니다. 인증을 완료한 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제하고, 원본은 양쪽 동의 후 카톡 1:1로만 전달합니다(캡처 방지 워터마크 권장)." },
     { key: "fee", title: "[필수] 횟수 차감·이월·단계별 취소·환불 기준 동의",
       summary: "만남 1회 = 양쪽 수락 및 실제 약속 확정 시 1회 차감 · 상대 거절은 미차감 · 착수 전 7일 이내 100% 환불.",
       text: "테스트·1차 제안은 무료입니다. 이용 요금(부가세 포함, 3단계 횟수제): 베이직 1회 79,000원 / 3회권 210,000원(회당 70,000원) · 클래식 1회 159,000원 / 3회권 420,000원(회당 140,000원) · 블랙·노블레스 1회 350,000원~ / 3회권 950,000원~(회당 약 316,000원~ · 비공개 1:1 상담). 창립 1기 혜택: 파일럿 1기(창립 1기)는 공식 서류와 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회가 무료이며, 노쇼 방지 보증금 20,000원이 발생합니다(실제 만남 출석 확인 시 100% 환급 또는 크레딧 전환). 첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용됩니다. {TIER_DOCS} 차감·이월: 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감 · 프로필 단순 제안·열람, 상대 거절, 서류 불일치는 차감 없음 · 제안은 드렸으나 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 이월 없음 · 매니저 측 제안 부족으로 성사되지 못한 횟수만 익월 자동 이월 또는 비례 환불. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." },
@@ -1388,12 +1415,13 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   const DEEP_SURVEY = "https://docs.google.com/forms/d/e/1FAIpQLSdI-E20UU4S2uAQdPGRLyQ8pd3121LCfPuqchhmgskuUUcY7A/viewform";
   const SHARE_URL = "https://grimgr94.github.io/veripair/";
   const SHARE_TITLE = "베리페어(VeriPair) 선호도 테스트";
-  const SHARE_TEXT = "30초 취향 사다리로 내 이상형 루트 찾기";
+  const SHARE_TEXT = "10문항 취향 테스트로 내 이상형 핵심 취향 찾기";
   const ENTRY = {
     type: "1428387433", tags: "959976856", axes: "1588436413",
     gender: "1203476459", age: "1998608218", height: "1011519301", mbti: "2003300740",
     job: "1576475789", edu: "1974167324", income: "1596566336", asset: "885570898", housing: "149523399",
     marital: "1761188971", partnerCondition: "117204722",
+    body: "1509290309", region: "1189962552", mobility: "243817192",
     liked: "860752819", plan: "1681888936", consents: "1927967469"
   };
   const CONSENT_FORM_TEXT = [
@@ -1429,7 +1457,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       const r = computeReport();
       add(ENTRY.type, r.type.name);
       add(ENTRY.tags, r.tags.join(", "));
-      add(ENTRY.axes, "첫눈 " + r.axes[0].pct + " · 속도 " + r.axes[1].pct + " · 함께 " + r.axes[2].pct);
+      add(ENTRY.axes, "표현 " + r.axes[0].pct + " · 활동 " + r.axes[1].pct + " · 안정 " + r.axes[2].pct);
     }
     add(ENTRY.gender, store.get(K.gender));
     add(ENTRY.age, store.get(K.age));
@@ -1442,6 +1470,9 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     add(ENTRY.housing, store.get(K.housing));
     add(ENTRY.marital, store.get(K.marital));
     add(ENTRY.partnerCondition, store.get(K.partnerCondition));
+    add(ENTRY.body, store.get(K.body));
+    add(ENTRY.region, store.get(K.region));
+    add(ENTRY.mobility, store.get(K.mobility));
     const liked = likedCandidates();
     if(liked.length) add(ENTRY.liked, liked.length + "명 — " + liked.map(function(c){ return c.name; }).join(" · "));
     const plan = findPlan(store.get(K.plan));
@@ -1583,6 +1614,13 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     '</div>';
   }
 
+  function photoPreOpenHTML(){
+    return '<div class="photo-promise" role="note" aria-label="인증 후 결제 전 사진 선공개 안내">' +
+      '<b>인증 완료 회원 전용 · 결제 전 사진 선공개</b>' +
+      '<span>돈부터 내고 얼굴을 보는 구조가 아니에요. 인증을 마친 회원에 한해 <strong>결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기로 확인</strong>한 뒤, 마음에 들면 수락·결제해요. 미인증 화면은 블러이며 불특정 다수에게 공개되지 않아요.</span>' +
+    '</div>';
+  }
+
   function pricingSectionHTML(){
     return '<div class="verify-wrap pricing-wrap" id="pricingSec">' +
       '<section class="paper verify-card pricing-card" aria-labelledby="pricingTitle">' +
@@ -1591,6 +1629,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '</div>' +
         pilotOfferHTML() +
         '<p class="pricing-basis">아래 정식 요금표는 <b>2회차 이후 또는 일반 가입 기준 정가</b>예요.</p>' +
+        photoPreOpenHTML() +
         '<ul class="price-list">' +
           '<li><span>테스트 · 1차 제안</span><b>무료</b></li>' +
         '</ul>' +
@@ -1657,12 +1696,13 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '</div>' +
         '<div class="info-block">' +
           '<h3>실물·본인 사진 인증</h3>' +
-          '<p>공식 발급 서류와 별도로 본인 확인을 위해 최근 사진을 확인해요. 웹 앞단에는 공개하지 않고 블러 처리된 프사로만 보이며, 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>' +
+          '<p>공식 발급 서류와 별도로 본인 확인을 위해 최근 사진을 확인해요. 미인증 화면은 블러 처리된 프사로만 보이고, 인증을 마치면 <b>결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기로 확인한 뒤 수락·결제</b>해요. 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>' +
+          photoPreOpenHTML() +
           photoProofHTML() +
         '</div>' +
         '<div class="info-block">' +
           '<h3>인증 배지 안내</h3>' +
-          '<p>원본 서류나 정확한 소득·자산 금액은 상대에게 보여 주지 않아요. 매니저가 공식 서류를 확인한 뒤 프로필에 아래 배지만 붙여요. 실물 사진 인증을 마치면 블러 처리된 프사에 <b>실물 사진 인증</b> 배지가 붙고, 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>' +
+          '<p>원본 서류나 정확한 소득·자산 금액은 상대에게 보여 주지 않아요. 매니저가 공식 서류를 확인한 뒤 프로필에 아래 배지만 붙여요. 실물 사진 인증을 마치면 블러 처리된 프사에 <b>실물 사진 인증</b> 배지가 붙고, 인증 완료 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기로 보여 드려요. 원본은 양쪽 동의 후에만 전달돼요.</p>' +
           '<div class="badge-row">' + BADGE_GUIDE.map(function(b){ return '<span class="badge">' + ICON.check + b + '</span>'; }).join("") + '</div>' +
         '</div>' +
         '<div class="info-block">' +
@@ -1681,7 +1721,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<ul>' +
             '<li>매칭 프로필: 회원 유지 기간(<b>탈퇴 시까지</b>) 보관, 매니저가 직접 매칭에 활용</li>' +
             '<li>마스킹된 증빙 서류 사본: 검증·재매칭·분쟁 방지 목적으로 <b>회원 탈퇴 시(또는 최대 1년)</b>까지 암호화 보관 후 즉시 파기</li>' +
-            '<li>실물·본인 사진 인증: 웹 앞단에는 블러 처리해 노출하고, 원본은 양쪽 동의 후 카톡 1:1로만 전달(캡처 방지 워터마크 권장) · 검증 완료 후 <b>회원 탈퇴 시(또는 최대 1년)</b>까지 암호화 보관 후 즉시 파기</li>' +
+            '<li>실물·본인 사진 인증: 미인증 화면은 블러 처리해 노출하고, 인증 완료 회원 전용으로 결제 전 카톡 1:1 사진 선공개 · 원본은 양쪽 동의 후 카톡 1:1로만 전달(캡처 방지 워터마크 권장) · 검증 완료 후 <b>회원 탈퇴 시(또는 최대 1년)</b>까지 암호화 보관 후 즉시 파기</li>' +
             '<li>탈퇴·삭제 요청 시 즉시 파기</li>' +
             '<li>이 웹페이지에서는 증빙 파일 업로드를 받지 않아요 — <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 제출하기 →</a></li>' +
           '</ul>' +
@@ -1769,14 +1809,25 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     }
   }
 
-  /* ── STEP 1: 취향 사다리 테스트 렌더 ─────── */
+  /* ── STEP 1: 취향 테스트 렌더 (독립 10문항 · A/B/상관없음) ─────── */
   function optHTML(q, k, cur){
     const o = q[k], sel = (cur === k);
     return '<button type="button" class="opt' + (sel ? " is-sel" : "") + '" data-opt="' + k + '" aria-pressed="' + sel + '">' +
       '<span class="opt-key" aria-hidden="true">' + k.toUpperCase() + '</span>' +
-      '<span class="opt-text"><span class="opt-label">' + o.label + '</span><span class="opt-desc">' + o.desc + '</span></span>' +
+      '<span class="opt-text"><span class="opt-label">' + o.label + (o.hint ? ' <span class="opt-hint">' + o.hint + '</span>' : '') + '</span><span class="opt-desc">' + o.desc + '</span></span>' +
       '<span class="opt-check" aria-hidden="true">' + ICON.check + '</span>' +
     '</button>';
+  }
+
+  function neutralHTML(q, cur){
+    const o = q.c, sel = (cur === "c");
+    return '<div class="opt-neutral">' +
+      '<button type="button" class="opt-c' + (sel ? " is-sel" : "") + '" data-opt="c" aria-pressed="' + sel + '">' +
+        '<span class="opt-c-key" aria-hidden="true">−</span>' +
+        '<span class="opt-c-txt"><span class="opt-c-label">' + o.label + '</span><span class="opt-c-desc">' + o.desc + '</span></span>' +
+        '<span class="opt-check" aria-hidden="true">' + ICON.check + '</span>' +
+      '</button>' +
+    '</div>';
   }
 
   function renderGate(dir){
@@ -1785,7 +1836,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const gbar = $("#quizGenderBar");
     if(gbar) gbar.hidden = true;
     const anim = dir === "forward" ? " enter-f" : (dir === "back" ? " enter-b" : "");
-    $("#qCount").textContent = "0 / 5";
+    $("#qCount").textContent = "0 / " + QUIZ_TOTAL;
     $("#qTheme").textContent = "시작";
     const fill = $("#qbarFill");
     if(fill) fill.style.width = "0%";
@@ -1794,8 +1845,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
     quizStage.innerHTML =
       '<article class="paper quiz-card gate-card' + anim + '" id="gateCard">' +
-        '<h2 class="gate-title">내 취향 사다리 테스트</h2>' +
-        '<p class="gate-sub">30초 · 딱 5번만 누르면 내 취향 루트가 나와요</p>' +
+        '<h2 class="gate-title">내 취향 테스트</h2>' +
+        '<p class="gate-sub">30~45초 · 10문항, 답을 고르면 바로 넘어가요</p>' +
         '<div class="gate-opts">' +
           '<button type="button" class="gate-btn" data-gender="남성">' +
             '<span class="gate-btn-txt"><span class="gate-btn-label">남성</span><span class="gate-btn-desc">남성 맞춤 질문으로 시작</span></span>' +
@@ -1806,7 +1857,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
             '<span class="gate-btn-arrow" aria-hidden="true">' + ICON.arrow + '</span>' +
           '</button>' +
         '</div>' +
-        '<p class="gate-note">성별을 고르면 2단계 프로필의 성별·키 구간 칩도 자동으로 맞춰져요</p>' +
+        '<p class="gate-note">성별을 고르면 2단계 프로필의 키 구간·체형/몸무게 칩도 자동으로 맞춰져요</p>' +
       '</article>';
 
     const back = $("#qBack");
@@ -1818,20 +1869,20 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   function renderQuiz(dir){
     quizView.hidden = false;
     reportView.hidden = true;
-    const p = ladderGet();
-    const g = p.gender;
-    const idx = Math.max(0, Math.min(LADDER_STEPS - 1, state.quizIdx));
-    const node = ladderNodeAt(idx, p.answers.slice(0, idx));
-    const q = ladderQuestion(g, node);
-    if(!q){ state.view1 = "gate"; state.quizIdx = 0; renderGate(dir); return; }
-    const cur = (p.answers.length > idx) ? p.answers[idx] : null;
+    const g = quizGender();
+    const qs = quizQuestions(g || "남성");
+    const p = quizGet();
+    const idx = Math.max(0, Math.min(QUIZ_TOTAL - 1, state.quizIdx));
+    const q = qs[idx];
+    if(!g || !q){ state.view1 = "gate"; state.quizIdx = 0; renderGate(dir); return; }
+    const cur = p.answers[idx] || null;
     const anim = dir === "forward" ? " enter-f" : (dir === "back" ? " enter-b" : "");
     syncQuizGenderBar();
 
-    $("#qCount").textContent = (idx + 1) + " / " + LADDER_STEPS;
+    $("#qCount").textContent = (idx + 1) + " / " + QUIZ_TOTAL;
     $("#qTheme").textContent = q.theme;
     const fill = $("#qbarFill");
-    if(fill) fill.style.width = Math.round((idx + 1) / LADDER_STEPS * 100) + "%";
+    if(fill) fill.style.width = Math.round((idx + 1) / QUIZ_TOTAL * 100) + "%";
     const qbar = $("#qbar");
     if(qbar) qbar.setAttribute("aria-valuenow", String(idx + 1));
 
@@ -1843,39 +1894,39 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<div class="vs" aria-hidden="true">VS</div>' +
           optHTML(q, "b", cur) +
         '</div>' +
+        neutralHTML(q, cur) +
       '</article>';
 
     const back = $("#qBack");
     if(back) back.disabled = false;
     const hint = $("#qHint");
-    if(hint) hint.textContent = idx === 0 ? "답에 따라 다음 질문이 달라져요" : "답을 고르면 바로 다음 질문으로 넘어가요";
+    if(hint) hint.textContent = idx === 0 ? "답을 고르면 바로 다음 질문으로 넘어가요" : "A · B 중 고르거나, 아래 상관없음을 눌러요";
   }
 
   function onOptClick(btn){
     if(state.locked) return;
-    const p = ladderGet();
-    const g = p.gender;
+    const g = quizGender();
     if(!g) return;
-    const idx = Math.max(0, Math.min(LADDER_STEPS - 1, state.quizIdx));
-    const node = ladderNodeAt(idx, p.answers.slice(0, idx));
-    const q = ladderQuestion(g, node);
+    const qs = quizQuestions(g);
+    const idx = Math.max(0, Math.min(QUIZ_TOTAL - 1, state.quizIdx));
+    const q = qs[idx];
     if(!q) return;
     const key = btn.dataset.opt;
-    if(key !== "a" && key !== "b") return;
+    if(key !== "a" && key !== "b" && key !== "c") return;
     state.locked = true;
-    store.set(K.ladder(g, node), key);
+    store.set(K.quiz(g, q.id), key);
     toast(q[key].comment, 1500);
 
-    $$(".opt", quizStage).forEach(function(b){
+    $$(".opt, .opt-c", quizStage).forEach(function(b){
       const on = b === btn;
       b.classList.toggle("is-sel", on);
       b.setAttribute("aria-pressed", String(on));
       if(!on) b.classList.add("opt-dim");
     });
 
-    const wait = reduceMotion ? 140 : 640;
+    const wait = reduceMotion ? 140 : 560;
     setTimeout(function(){
-      if(state.quizIdx < LADDER_STEPS - 1){
+      if(state.quizIdx < QUIZ_TOTAL - 1){
         state.quizIdx++;
         renderQuiz("forward");
       } else {
@@ -1888,35 +1939,93 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   /* ── STEP 1: 타입 리포트 계산/렌더 ───────── */
   function computeReport(){
-    const p = ladderGet();
-    const g = p.gender;
+    const p = quizGet();
+    const g = p.gender || "남성";
+    const qs = quizQuestions(g);
     const ans = p.answers;
-    const opts = p.nodes.map(function(node, i){ return ladderQuestion(g, node)[ans[i]]; });
-    const a1 = ans[0] === "a", a3 = ans[2] === "a", a4 = ans[3] === "a", a5 = ans[4] === "a";
+    const chosen = [];
+    const tags = [];
+    qs.forEach(function(q, i){
+      const v = ans[i];
+      if(v === "a" || v === "b"){
+        chosen.push({ theme: q.theme, label: q[v].label, tag: q[v].tag });
+        if(q[v].tag) tags.push(q[v].tag);
+      }
+    });
+    const neutralCount = ans.filter(function(v){ return v === "c"; }).length;
 
-    const typeKey = (a1 ? "A" : "B") + (a3 ? "A" : "B") + (a5 ? "A" : "B");
-    const type = TYPES[typeKey] || TYPES.ABA;
-    const tags = opts.map(function(o){ return o.tag; });
-    const crumbs = opts.map(function(o){ return o.crumb; });
+    function firstClear(idxList){
+      for(let i = 0; i < idxList.length; i++){
+        const v = ans[idxList[i]];
+        if(v === "a" || v === "b") return v;
+      }
+      return null;
+    }
+    /* 타입: 연락 템포(6·성격 8) × 주말 리듬(7·데이트 5) — 상관없음이면 다음 문항으로 보완 */
+    const tempoBit = firstClear([5, 7]) || "a";
+    const weekendBit = firstClear([6, 4]) || "b";
+    const type = TYPES[tempoBit.toUpperCase() + weekendBit.toUpperCase()] || TYPES.AB;
 
-    const togetherScore = (a4 ? 1 : 0) + (a5 ? 1 : 0);
+    function axisOf(idxList){
+      let sum = 0, n = 0;
+      idxList.forEach(function(i){ const v = ans[i]; if(v === "a"){ sum += 1; n++; } else if(v === "b"){ n++; } });
+      if(!n) return null;
+      return Math.round(20 + 70 * (sum / n));
+    }
+    function capFor(v, hi, lo, mid){
+      if(v === null) return mid;
+      if(v >= 60) return hi;
+      if(v <= 45) return lo;
+      return mid;
+    }
+    const pTempo = axisOf([5]);
+    const pActive = axisOf([6, 4]);
+    const pBase = axisOf([2, 3]);
     const axes = [
-      { name: "첫눈 온도", pct: a1 ? 88 : 42, cap: a1 ? "보는 순간 설레는 비주얼·케미를 우선해요" : "직업·경제력·안정감이 먼저 보여요" },
-      { name: "관계 속도", pct: a3 ? 88 : 42, cap: a1
-          ? (a3 ? "연락과 표현이 잦은 다정한 연애가 좋아요" : "각자의 시간을 존중하는 편이 좋아요")
-          : (a3 ? "결혼·출산까지 같은 목표로 진지하게 가요" : "좋은 사람부터 천천히 알아가는 게 편해요") },
-      { name: "함께 온도", pct: [34, 62, 90][togetherScore], cap: togetherScore === 2 ? "같이 쓰고 주말도 함께 밖으로, 붙어 다니는 리듬"
-          : (togetherScore === 1 ? "평일엔 알뜰히, 주말엔 함께 여유롭게" : "각자 알뜰히 모으고 주말엔 집에서 충전") }
+      { name: "표현·연락 온도", pct: pTempo === null ? 52 : pTempo,
+        cap: capFor(pTempo, "연락과 표현이 잦은 다정한 연애가 좋아요", "각자의 시간을 존중하는 여유 있는 소통이 편해요", "상대 리듬에 맞춰 유연하게 소통해요") },
+      { name: "주말·활동 온도", pct: pActive === null ? 55 : pActive,
+        cap: capFor(pActive, "쉬는 날은 함께 밖으로 나서는 게 좋아요", "집이나 조용한 실내에서 충전하는 게 좋아요", "밖과 집, 상황에 맞게 오가요") },
+      { name: "안정·기반 온도", pct: pBase === null ? 55 : pBase,
+        cap: capFor(pBase, "안정적인 직업·생활 기반을 중요하게 봐요", "성장 가능성과 성격·가치관의 결을 더 봐요", "안정감과 가능성을 함께 봐요") }
     ];
-    const dir = [
-      a1 ? "첫눈의 설렘이 확실한 분에게 심장이 먼저 반응해요." : "듬직한 직업과 안정감이 느껴지는 분에게 마음이 가요.",
-      a1
-        ? (a3 ? "연락과 애정표현을 아끼지 않는 다정한 분이 잘 맞아요." : "서로의 시간을 존중하면서 필요할 때 곁에 있어 주는 분이 좋아요.")
-        : (a3 ? "결혼과 출산이라는 같은 목표를 향해 진지하게 나아가는 분이 좋아요." : "좋은 사람부터 천천히 알아가는 여유 있는 만남이 편해요."),
-      "가장 먼저 보는 건 \u201C" + crumbs[0] + "\u201D, 스타일은 \u201C" + crumbs[1] + "\u201D 쪽이에요.",
-      (a4 ? "같이 쓰는 소비" : "계획형 저축") + ", " + (a5 ? "주말엔 같이 밖으로 나서는" : "주말엔 집에서 충전하는") + " 리듬이면 더 잘 맞아요."
-    ];
-    return { type: type, tags: tags, crumbs: crumbs, routeLine: crumbs.join(" → "), axes: axes, dir: dir };
+
+    const dir = [];
+    const lookLabels = [];
+    [0, 1, 9].forEach(function(i){
+      const v = ans[i];
+      if((v === "a" || v === "b") && lookLabels.length < 2) lookLabels.push(qs[i][v].label);
+    });
+    if(lookLabels.length) dir.push("눈에 먼저 오는 건 " + lookLabels.map(function(l){ return "\u201C" + l + "\u201D"; }).join(", ") + " 쪽이에요.");
+    const jobV = ans[2], valV = ans[3];
+    if(jobV === "a" || jobV === "b" || valV === "a" || valV === "b"){
+      const parts = [];
+      if(jobV === "a" || jobV === "b") parts.push("직업은 \u201C" + qs[2][jobV].label + (qs[2][jobV].hint ? " " + qs[2][jobV].hint : "") + "\u201D");
+      if(valV === "a" || valV === "b") parts.push("조건은 \u201C" + qs[3][valV].label + "\u201D");
+      dir.push(parts.join(", ") + " 쪽을 봐요.");
+    }
+    const tempoV = ans[5], weekV = ans[6];
+    if(tempoV === "a" || tempoV === "b" || weekV === "a" || weekV === "b"){
+      const parts = [];
+      if(tempoV === "a" || tempoV === "b") parts.push("연락은 \u201C" + qs[5][tempoV].label + "\u201D");
+      if(weekV === "a" || weekV === "b") parts.push("주말은 \u201C" + qs[6][weekV].label + "\u201D");
+      dir.push(parts.join(", ") + " 리듬이면 더 잘 맞아요.");
+    }
+    const energyV = ans[7], paceV = ans[8];
+    if(energyV === "a" || energyV === "b" || paceV === "a" || paceV === "b"){
+      const parts = [];
+      if(energyV === "a" || energyV === "b") parts.push("성격은 \u201C" + qs[7][energyV].label + "\u201D");
+      if(paceV === "a" || paceV === "b") parts.push("속도는 \u201C" + qs[8][paceV].label + "\u201D");
+      dir.push(parts.join(", ") + " 쪽이 잘 어울려요.");
+    }
+    if(neutralCount > 0) dir.push("상관없음이 " + neutralCount + "개라 기준이 유연한 편이에요. 만나면서 취향을 좁혀 가도 좋아요.");
+    if(!dir.length) dir.push("아직 드러난 선호가 적어요. 프로필을 채우면 더 정확한 매칭 방향이 나와요.");
+
+    const summaryLine = chosen.length
+      ? chosen.slice(0, 4).map(function(x){ return x.label; }).join(" · ") + (chosen.length > 4 ? " 외 " + (chosen.length - 4) + "개" : "")
+      : "상관없음이 많아 유연한 취향";
+
+    return { type: type, tags: tags, chosen: chosen, neutralCount: neutralCount, axes: axes, dir: dir, summaryLine: summaryLine };
   }
 
   function renderReport(){
@@ -1925,10 +2034,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const prof = countProfile();
     // 1단계 성별 선택으로 자동 연동된 성별 1칸만으로는 프로필 세팅 완료로 보지 않는다.
     const hasProfile = (prof.basic - (store.get(K.gender) ? 1 : 0)) > 0;
-    const shareText = "[베리페어 취향 사다리 테스트] 나의 이상형 타입: " + r.type.name + "\n" +
-      "내가 걸어온 취향 루트: " + r.routeLine + "\n" +
+    const shareText = "[베리페어 취향 테스트] 나의 이상형 타입: " + r.type.name + "\n" +
+      "핵심 취향: " + r.summaryLine + "\n" +
       "키워드: " + r.tags.join(", ");
-    const reportShareLine = "[베리페어 취향 사다리 테스트] 나의 이상형 타입은 「" + r.type.name + "」 — " + r.routeLine;
+    const reportShareLine = "[베리페어 취향 테스트] 나의 이상형 타입은 「" + r.type.name + "」 — " + r.summaryLine;
 
     const toastEl = $("#toast");
     if(toastEl) toastEl.classList.remove("show");
@@ -1943,11 +2052,16 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<p class="type-line">' + r.type.line + '</p>' +
           '<div class="type-tags">' + r.type.keywords.map(function(k){ return '<span class="type-tag">' + k + '</span>'; }).join("") + '</div>' +
         '</div>' +
-        '<div class="route-box" aria-label="내가 걸어온 취향 루트">' +
-          '<p class="route-title">내가 걸어온 취향 루트</p>' +
-          '<div class="route-list">' +
-            r.crumbs.map(function(c){ return '<span class="route-chip">' + c + '</span>'; }).join('<span class="route-arrow" aria-hidden="true"> → </span>') +
+        '<div class="fav-box" aria-label="핵심 취향 요약">' +
+          '<p class="fav-title">핵심 취향 요약</p>' +
+          '<div class="fav-list">' +
+            (r.chosen.length
+              ? r.chosen.map(function(x){ return '<span class="fav-chip"><em>' + x.theme + '</em>' + x.label + '</span>'; }).join("")
+              : '<span class="fav-chip fav-chip-none">상관없음이 많아 기준이 유연한 타입이에요</span>') +
           '</div>' +
+          '<p class="fav-note">' + (r.chosen.length
+              ? '상관없음 ' + r.neutralCount + '개를 빼고, 뚜렷한 선호 ' + r.chosen.length + '개를 요약했어요'
+              : '선택한 항목이 상관없음뿐이에요') + '</p>' +
         '</div>' +
         '<div class="axes" aria-label="성향 지수">' +
           r.axes.map(function(a){
@@ -1960,7 +2074,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '</div>' +
         '<div class="report-sec">' +
           '<h2>' + ICON.heartLine + ' 이상형 키워드</h2>' +
-          '<div class="tag-cloud">' + r.tags.map(function(t){ return '<span class="kw">' + t + '</span>'; }).join("") + '</div>' +
+          '<div class="tag-cloud">' + (r.tags.length ? r.tags.map(function(t){ return '<span class="kw">' + t + '</span>'; }).join("") : '<span class="kw">유연한 취향</span>') + '</div>' +
         '</div>' +
         '<div class="report-sec">' +
           '<h2>' + ICON.rings + ' 이 타입의 매칭 방향</h2>' +
@@ -1977,7 +2091,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<button type="button" class="btn btn-share" id="reportShareBtn">' + ICON.share + ' 내 결과·테스트 공유하기</button>' +
           '<div class="report-sub-actions">' +
             (hasProfile ? '<button type="button" class="btn btn-ghost" data-goto="3">추천 프로필 확인하기</button>' : '') +
-            '<button type="button" class="btn btn-ghost" id="reportRetry">처음부터 다시 타기</button>' +
+            '<button type="button" class="btn btn-ghost" id="reportRetry">처음부터 다시 하기</button>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -2022,7 +2136,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const retry = $("#reportRetry");
     if(retry){
       retry.addEventListener("click", function(){
-        resetLadder();
+        resetQuiz();
         state.view1 = "gate";
         state.quizIdx = 0;
         renderGate("back");
@@ -2078,6 +2192,35 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     cur.outerHTML = heightChipGroup();
   }
 
+  function bodyOptions(g){ return g === "여성" ? BODY_OPTIONS_F : BODY_OPTIONS_M; }
+  function bodyFieldLabel(g){ return g === "여성" ? "체형" : (g === "남성" ? "몸무게 구간" : "체형 / 몸무게 구간"); }
+  function bodyChipGroup(){
+    const g = store.get(K.gender) || "";
+    const set = bodyOptions(g);
+    const cur = store.get(K.body) || "";
+    const sel = set.indexOf(cur) === -1 ? "" : cur;
+    const label = bodyFieldLabel(g);
+    const note = g === "여성" ? "부담 없이 골라 주세요" : (g === "남성" ? "구간만 톡톡 눌러 주세요" : "성별을 고르면 자동으로 바뀌어요");
+    return '<div class="field" id="bodyField">' +
+      '<div class="f-label"><span>' + label + '</span><span class="f-note">' + note + '</span></div>' +
+      '<div class="chips" data-key="' + K.body + '" data-body="1" role="group" aria-label="' + label + ' 선택">' +
+        set.map(function(o){
+          const on = (sel === o);
+          return '<button type="button" class="chip' + (on ? " is-sel" : "") + '" data-val="' + esc(o) + '" aria-pressed="' + on + '">' + esc(o) + '</button>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+  }
+
+  function refreshBodyField(){
+    const cur = $("#bodyField");
+    if(!cur) return;
+    const g = store.get(K.gender) || "";
+    const raw = store.get(K.body) || "";
+    if(raw && bodyOptions(g).indexOf(raw) === -1) store.del(K.body);
+    cur.outerHTML = bodyChipGroup();
+  }
+
   const P2_CARDS = [
     { n: 1, label: "기본 느낌" },
     { n: 2, label: "하는 일" },
@@ -2101,10 +2244,11 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       }).join("");
       return '<section class="paper form-card' + anim + '" aria-label="1장 기본 느낌">' +
         '<h2 class="sec-title">기본 느낌</h2>' +
-        '<p class="sec-sub">성별·나이·키·MBTI만 톡톡 눌러 주세요.</p>' +
+        '<p class="sec-sub">성별·나이·키·체형/몸무게·MBTI만 톡톡 눌러 주세요.</p>' +
         chipGroup("성별", K.gender, GENDER_OPTIONS) +
         chipGroup("나이", K.age, AGE_OPTIONS) +
         heightChipGroup() +
+        bodyChipGroup() +
         '<div class="field">' +
           '<div class="f-label"><span>MBTI</span><span class="f-note">네 칸을 각각 골라 주세요</span></div>' +
           '<div class="mbti-display"><span class="f-note">내 MBTI</span><span class="mbti-slots" id="mbtiSlots" aria-live="polite">' + mbtiSlots + '</span></div>' +
@@ -2133,6 +2277,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       chipGroup("연봉 구간", K.income, INCOME_OPTIONS) +
       chipGroup("자산 구간", K.asset, ASSET_OPTIONS) +
       chipGroup("주거", K.housing, HOUSING_OPTIONS) +
+      chipGroup("거주 지역", K.region, REGION_OPTIONS) +
+      chipGroup("만남 이동 가능 범위", K.mobility, MOBILITY_OPTIONS) +
       chipGroup("내 혼인 상태", K.marital, MARITAL_OPTIONS, "(선택)") +
       chipGroup("희망 상대 조건", K.partnerCondition, PARTNER_CONDITION_OPTIONS, "(선택)") +
       '<p class="p2-note">' + ICON.rings + '<span>증빙 서류는 웹에 올리지 않고, 관심 있는 상대를 고른 뒤 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>으로만 제출해요</span></p>' +
@@ -2204,14 +2350,15 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   /* ── STEP 3: 추천 프로필 ─────────────────── */
   function matchFor(c){
-    const p = ladderGet();
+    const p = quizGet();
+    if(!p.gender) return { pct: null, agree: 0, n: 0, reasons: [] };
+    const qs = quizQuestions(p.gender);
     let n = 0, agree = 0, reasons = [];
-    for(let i = 0; i < p.answers.length; i++){
-      const q = ladderQuestion(p.gender, p.nodes[i]);
-      if(!q) continue;
+    for(let i = 0; i < qs.length; i++){
       const a = p.answers[i];
+      if(a !== "a" && a !== "b") continue; // 상관없음 · 미응답은 궁합 계산에서 제외
       n++;
-      if(c.ladder && c.ladder[p.nodes[i]] === a){ agree++; reasons.push(q[a].reason); }
+      if(c.traits && c.traits[i + 1] === a){ agree++; reasons.push(qs[i][a].reason); }
     }
     const pct = n ? Math.round(58 + (agree / n) * 40) : null;
     return { pct: pct, agree: agree, n: n, reasons: reasons };
@@ -2302,15 +2449,15 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '<rect width="320" height="190" fill="url(#' + u + 'vig)"/>' +
       '</svg>' +
       '<span class="photo-ex-chip">예시 블러 이미지</span>' +
-      '<span class="photo-lock">' + ICON.lock + '<span>실물 사진 인증 · 양쪽 동의 시 1:1 공개</span></span>' +
+      '<span class="photo-lock">' + ICON.lock + '<span>미인증 화면은 블러 · 인증 후 결제 전 사진 선공개</span></span>' +
     '</div>' +
-    '<p class="photo-note">실제 매칭 시에는 본인 사진이 블러 처리되어 노출되며, 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>';
+    '<p class="photo-note">미인증 화면은 블러로 가려 두고, 인증을 마친 회원 전용으로 결제 전 1:1 카톡에서 상대 사진을 먼저 맛보기로 확인한 뒤 수락·결제해요. 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>';
   }
 
   function candCardHTML(c, m, isFirst){
     const saved = store.get(K.interest(c.id));
     const pctHtml = (m.pct === null)
-      ? '<b class="tbd">?</b><span>선호도 테스트 전</span>'
+      ? (quizGet().done > 0 ? '<b class="tbd">?</b><span>유연한 취향</span>' : '<b class="tbd">?</b><span>선호도 테스트 전</span>')
       : '<b>' + m.pct + '<small>%</small></b><span>취향 일치</span>';
 
     let extra = "";
@@ -2322,7 +2469,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         extra = '<div class="reasons"><span class="reason reason-hint">일치 항목은 적지만, 다른 매력이 있는 프로필이에요</span></div>';
       }
     } else {
-      extra = '<div class="reasons"><span class="reason reason-hint">선호도 테스트를 완료하면 궁합과 일치 이유가 나와요</span></div>';
+      extra = '<div class="reasons"><span class="reason reason-hint">' + (quizGet().done > 0 ? "상관없음으로 답한 항목이 많아 일치 항목을 계산하지 않았어요" : "선호도 테스트를 완료하면 궁합과 일치 이유가 나와요") + '</span></div>';
     }
 
     const actionHtml = saved
@@ -2342,6 +2489,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '<div>' +
           '<div class="cand-name">' + c.name + '<span class="ex-chip">가상 예시</span>' + (isFirst ? '<span class="rank">1순위 추천</span>' : '') + '</div>' +
           '<div class="cand-meta">' + c.age + ' · ' + c.height + 'cm · ' + c.mbti + '</div>' +
+          '<div class="cand-meta cand-meta-sub">' + c.region + ' · ' + c.mobility + '</div>' +
         '</div>' +
         '<div class="cand-match">' + pctHtml + '</div>' +
       '</div>' +
@@ -2351,6 +2499,9 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '<div class="spec wide"><dt>직업</dt><dd>' + c.job + '</dd></div>' +
         '<div class="spec"><dt>학력</dt><dd>' + c.edu + '</dd></div>' +
         '<div class="spec"><dt>주거</dt><dd>' + c.housing + '</dd></div>' +
+        '<div class="spec"><dt>거주 지역</dt><dd>' + c.region + '</dd></div>' +
+        '<div class="spec"><dt>이동 가능 범위</dt><dd>' + c.mobility + '</dd></div>' +
+        '<div class="spec"><dt>' + (c.gender === "여성" ? "체형" : "몸무게") + '</dt><dd>' + c.body + '</dd></div>' +
       '</dl>' +
       extra +
       actionHtml +
@@ -2359,15 +2510,16 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   function renderMember(){
     const list = getCandidates();
-    const lp = ladderGet();
-    const answered = lp.answers.length;
+    const lp = quizGet();
+    const answered = lp.done;
     const prof = countProfile();
-    const tags = lp.answers.map(function(a, i){
-      const q = ladderQuestion(lp.gender, lp.nodes[i]);
-      return q ? q[a].tag : null;
+    const lqs = lp.gender ? quizQuestions(lp.gender) : [];
+    const tags = lqs.map(function(q, i){
+      const a = lp.answers[i];
+      return (a === "a" || a === "b") ? q[a].tag : null;
     }).filter(Boolean);
     const tagLine = answered > 0
-      ? "선호도 테스트 " + answered + "/5 완료 · 내 취향: " + tags.slice(0, 3).join(" · ") + (tags.length > 3 ? " 외 " + (tags.length - 3) + "개" : "")
+      ? "선호도 테스트 " + answered + "/" + QUIZ_TOTAL + " 완료 · " + (tags.length ? ("내 취향: " + tags.slice(0, 3).join(" · ") + (tags.length > 3 ? " 외 " + (tags.length - 3) + "개" : "")) : "상관없음 위주 유연한 취향")
       : "아직 선호도 테스트를 하지 않았어요";
 
     let html =
@@ -2376,13 +2528,13 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '<p>선호도 테스트 답변으로 궁합을 계산했어요. 마음에 들면 <b>관심 있음</b>, 아니면 <b>패스</b>를 눌러 주세요.</p>' +
         '<div class="member-bar">' +
           '<span class="pill-light">' + tagLine + '</span>' +
-          (answered < 5 ? '<button type="button" class="pill-light pill-btn" data-goto="1">' + (answered === 0 ? "선호도 테스트 하러 가기" : "테스트 마저 하기 →") + '</button>' : '') +
+          (answered < QUIZ_TOTAL ? '<button type="button" class="pill-light pill-btn" data-goto="1">' + (answered === 0 ? "선호도 테스트 하러 가기" : "테스트 마저 하기 →") + '</button>' : '') +
         '</div>' +
         (prof.basic < prof.max
           ? '<div class="callout-light"><span>프로필을 세팅하면 더 잘 맞는 추천을 확인할 수 있어요.</span><button type="button" class="btn btn-gold" data-goto="2">프로필 세팅하기</button></div>'
           : '<div class="callout-light"><span>내 프로필 세팅 완료! 관심 있는 상대를 고르고 신뢰 인증 준비를 확인해 보세요.</span></div>') +
       '</div>' +
-      '<div class="notice-box" role="note"><b>가상 예시 프로필</b><span>아래 추천 프로필은 화면 이해를 돕기 위한 가상의 예시이며 실제 회원 정보가 아니에요. 프로필 사진은 실제 인물이 아닌 <b>예시 블러 이미지</b>이고, 실제 매칭에서는 본인 사진이 블러 처리되어 노출되며 양쪽 동의 후 카톡 1:1로만 원본이 전달돼요. 주선 신청 시 선호도 테스트 결과·프로필 구간·선택한 플랜·동의 여부만 비공개 접수처로 전송돼요.</span></div>' +
+      '<div class="notice-box" role="note"><b>가상 예시 프로필</b><span>아래 추천 프로필은 화면 이해를 돕기 위한 가상의 예시이며 실제 회원 정보가 아니에요. 프로필 사진은 실제 인물이 아닌 <b>예시 블러 이미지</b>이고, 실제 매칭에서는 미인증 화면에 본인 사진이 블러 처리되어 노출되며, 인증 완료 회원 전용으로 결제 전 1:1 카톡에서 상대 사진을 먼저 맛보기로 확인한 뒤 수락·결제·양쪽 동의 순서로 원본이 전달돼요. 주선 신청 시 선호도 테스트 결과·프로필 구간·선택한 플랜·동의 여부만 비공개 접수처로 전송돼요.</span></div>' +
       '<div class="cand-grid">' + list.map(function(x, i){ return candCardHTML(x.c, x.m, i === 0 && x.m.n > 0); }).join("") + '</div>' +
       '<p class="badge-note">✓ 배지는 매니저가 공식 발급 서류를 확인했다는 표시예요. 서류 원본과 정확한 소득·자산 금액은 공개되지 않아요. 실물 사진 인증을 마치면 블러 프사에 실물 사진 인증 배지가 붙어요.</p>' +
       pricingSectionHTML() +
@@ -2481,7 +2633,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
         return;
       }
-      const opt = e.target.closest ? e.target.closest(".opt") : null;
+      const opt = e.target.closest ? e.target.closest(".opt, .opt-c") : null;
       if(opt) onOptClick(opt);
     });
     const qBack = $("#qBack");
@@ -2514,7 +2666,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           c.classList.toggle("is-sel", on);
           c.setAttribute("aria-pressed", String(on));
         });
-        if(key === K.gender) refreshHeightField();
+        if(key === K.gender){ refreshHeightField(); refreshBodyField(); }
         updateCTA();
         return;
       }
