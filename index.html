@@ -9,6 +9,15 @@
 <meta property="og:title" content="베리페어 (VeriPair) — 선호도 테스트">
 <meta property="og:description" content="검증된 직장인 소개팅·소셜 매칭. 독립 10문항 3지선다 취향 테스트로 내 핵심 취향을 확인하고 30초 프로필로 매칭 신청까지. 파일럿 1기 신청 접수 중.">
 <meta name="theme-color" content="#1B2332">
+<!-- Google tag (gtag.js) — 베리페어 GA4 익명 퍼널 추적 (G-7TJMKQPKKP · 공개 클라이언트 측정 ID)
+     개인정보·식별정보(이름·연락처·나이·직업·키·체형·거주지·혼인상태·설문 답변 원문 등)는 전송하지 않는다. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7TJMKQPKKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-7TJMKQPKKP', { send_page_view: true, anonymize_ip: true });
+</script>
 <style>
 /*
   이 페이지가 될 수 있는 세 가지 (재질·색이 서로 다른 것):
@@ -936,6 +945,22 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   }
   const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
+  /* ── GA4 익명 퍼널 추적 (G-7TJMKQPKKP · 이벤트 접두사 veripair_) ─────────
+     같은 GA4 속성에 다른 사이트가 있어도 분리되도록 모든 이벤트에 veripair_ 접두사를 붙인다.
+     전송 파라미터는 gender(male|female) · q_num(1~10) 뿐이며, 이름·연락처·나이·직업·키·체형·
+     거주지·혼인상태·설문 답변 원문 같은 개인정보/식별정보는 절대 보내지 않는다.
+     gtag.js가 애드블록 등으로 차단·미로드되어도 예외가 나지 않도록 try/catch로 감싼다. */
+  function vpTrack(name, params){
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (_) {}
+  }
+  function vpOnce(key){
+    try {
+      if(store.get(key) === "1") return false;
+      store.set(key, "1");
+      return true;
+    } catch (_) { return true; }
+  }
+
   /* ── 저장소: 이 브라우저 탭 안에서만 유지 (sessionStorage · 탭을 닫으면 사라짐) ── */
   let lsOK = true;
   try{
@@ -1831,6 +1856,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     if(note && submitState !== "fail") note.textContent = verifyNoteText(liked.length);
   }
   function onVerifySubmit(){
+    /* GA4: 최종 매칭 신청 버튼 클릭 (검증 통과 여부와 무관하게 클릭 시점 기록) */
+    vpTrack("veripair_submit_click");
     if(submitState === "sending") return;
     if(appliedDone()){
       toast("이미 접수된 신청이에요.", 1700);
@@ -1991,7 +2018,11 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const key = btn.dataset.opt;
     if(key !== "a" && key !== "b" && key !== "c") return;
     state.locked = true;
+    /* GA4: 각 문항 최초 응답 시 1회 (q_num 1~10 · 답변 원문/선택값은 보내지 않는다) */
+    const qNum = idx + 1;
+    const firstAnswer = !store.get(K.quiz(g, q.id));
     store.set(K.quiz(g, q.id), key);
+    if(firstAnswer && vpOnce("vp.ga.q." + qNum)) vpTrack("veripair_test_q_answer", { q_num: qNum });
     toast(q[key].comment, 1500);
 
     $$(".opt, .opt-c", quizStage).forEach(function(b){
@@ -2107,6 +2138,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   function renderReport(){
     if(!allAnswered()){ state.view1 = "gate"; state.quizIdx = 0; renderGate(null); return; }
+    /* GA4: 10문항 완료 · 리포트 화면 도달 (세션 1회) */
+    if(vpOnce("vp.ga.complete")) vpTrack("veripair_test_complete");
     const r = computeReport();
     const prof = countProfile();
     // 1단계 성별 선택으로 자동 연동된 성별 1칸만으로는 프로필 세팅 완료로 보지 않는다.
@@ -2649,8 +2682,12 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     } else if(n === 2){
       renderStep2(null);
       updateCTA();
+      /* GA4: 2단계 프로필 세팅 진입 (세션 1회) */
+      if(vpOnce("vp.ga.step2")) vpTrack("veripair_step2_enter");
     } else if(n === 3){
       renderStep3();
+      /* GA4: 3단계 매칭 제안 진입 (세션 1회) */
+      if(vpOnce("vp.ga.step3")) vpTrack("veripair_step3_enter");
     }
     if(!opts.noScroll){
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -2685,6 +2722,14 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       }
     });
 
+    // GA4: 3분 정밀 매칭 설문 · 카카오톡 1:1 오픈채팅 클릭 (동적 링크라 문서 위임)
+    document.addEventListener("click", function(e){
+      const a = e.target.closest ? e.target.closest("a") : null;
+      if(!a) return;
+      if(a.id === "deepSurveyLink") vpTrack("veripair_deep_survey_click");
+      else if(a.getAttribute("href") === KAKAO_CHAT) vpTrack("veripair_kakao_click");
+    });
+
     // STEP 1 · 상단 '성별 다시 고르기' (시작 카드로 돌아가 성별을 다시 고른다)
     const qGenderBack = $("#qGenderBack");
     if(qGenderBack){
@@ -2704,6 +2749,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         const val = gbtn.dataset.gender;
         if(val !== "남성" && val !== "여성") return;
         store.set(K.gender, val);
+        if(vpOnce("vp.ga.test_start")) vpTrack("veripair_test_start", { gender: val === "남성" ? "male" : "female" });
         state.view1 = "quiz";
         state.quizIdx = 0;
         renderQuiz("forward");
