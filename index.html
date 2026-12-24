@@ -1232,15 +1232,16 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       '<p class="revisit-local-note">이 정보는 본인 기기 브라우저에만 저장됩니다. 다른 기기나 시크릿 모드에서는 보이지 않아요.</p>' +
       '<ol class="revisit-steps" aria-label="진행 단계">' +
         '<li class="revisit-step is-done"><b>① 접수 완료</b><span>신청 내용 전달 완료</span></li>' +
-        '<li class="revisit-step is-now"><b>② 1:1 카톡 서류 제출</b><span>지금 할 일</span></li>' +
-        '<li class="revisit-step is-todo"><b>③ 인증 완료 · 매칭</b><span>서류 확인 후 진행</span></li>' +
+        '<li class="revisit-step is-now"><b>② 1:1 카톡 사진 전달</b><span>지금 할 일</span></li>' +
+        '<li class="revisit-step is-todo"><b>③ 매칭 확정 전 서류 인증</b><span>매칭 제안 수락 시 확인</span></li>' +
       '</ol>' +
       '<div class="revisit-action-block">' +
         '<div class="revisit-guide" role="note">' +
-          '<p class="revisit-guide-what"><b>보내실 서류</b> — <b class="rg-strong">' + esc(guide.head) + '</b>' + (guide.list ? '<br>' + esc(guide.list) : '') + '</p>' +
-          '<p class="revisit-guide-mask">주민등록번호 뒷자리·불필요 정보는 가려서 1:1 카톡으로만 전송해 주세요.</p>' +
+          '<p class="revisit-guide-what"><b>보내실 서류</b> — <b class="rg-strong">지금은 가볍게 — 얼굴 사진 1장 + 셀카 1장 (전신은 선택)</b></p>' +
+          '<p class="revisit-guide-mask">신분증·혼인관계증명서 등 민감 서류는 실제 매칭 상대가 정해진 뒤 수락 직전에 확인해요(주민번호 뒷자리·주소 마스킹).</p>' +
+          '<p class="revisit-guide-mask">처음부터 민감 서류를 요구하지 않아요. 주민번호 뒷자리·주소·가족 이름은 모두 가려서 보내셔도 되며, 동의하신 대로 탈퇴 시(최대 1년)까지 안전하게 보관하고 탈퇴·삭제 요청 시 즉시 파기해요.</p>' +
         '</div>' +
-        '<a class="btn btn-primary revisit-kakao-main" id="revisitKakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">💬 1:1 카톡으로 서류·사진 제출하기</a>' +
+        '<a class="btn btn-primary revisit-kakao-main" id="revisitKakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">💬 1:1 카톡으로 사진 제출하기</a>' +
         '<div class="revisit-sub-actions">' +
           '<a class="btn btn-ghost" id="revisitSurvey" data-deep-survey="1" href="' + DEEP_SURVEY + '" target="_blank" rel="noopener noreferrer">3분 정밀 매칭 설문하기</a>' +
           '<button type="button" class="btn btn-ghost" id="revisitAgain" data-goto="1">테스트/신청 다시 보기</button>' +
@@ -1272,7 +1273,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<p class="photo-verify-line" id="revisitVerifyLine">' + revisitVerifyLineHTML(rec) + '</p>' +
           '<ul class="revisit-docs">' +
           docs.map(function(d){ return '<li><span>' + esc(d.name || d.short || "") + '</span></li>'; }).join("") +
-          '</ul><p class="revisit-local-note" style="margin-top:8px">1:1 카톡으로 제출하면 매니저가 확인 후 <b>✓ 인증 완료</b> 배지로 바뀌어요.</p></div>'
+          '</ul><p class="revisit-local-note" style="margin-top:8px">1차 사진은 1:1 카톡으로 제출하면 매니저가 확인 후 <b>✓ 인증 완료</b> 배지로 바뀌어요. 신분증·혼인관계증명서 등은 매칭 확정 직전(2차)에 1:1 카톡으로 확인해요.</p><p class="revisit-local-note" style="margin-top:4px"><b>' + esc(guide.head) + '</b> · ' + esc(guide.list) + '</p></div>'
         : '') +
       '<p class="revisit-next">이 정보는 본인 기기 브라우저에만 저장되며, 다음에 이 링크를 다시 열어도 이 화면에서 확인할 수 있어요.</p>' +
       '<button type="button" class="revisit-clear" id="revisitClear">내 기기에서 신청 기록 지우기</button>' +
@@ -1439,8 +1440,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   /* ── 실물·본인 사진 인증 (공식 발급 서류와 별도 항목) ── */
   const PHOTO_DOC = {
     key: "photo", short: "실물사진", badge: "실물 사진 인증",
-    name: "실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)",
-    desc: "미인증 화면은 블러 · 인증 완료 회원 전용, 결제 전 1:1 카톡으로 상대 사진 맛보기 확인 후 수락·결제 · 원본은 양쪽 동의 후 카톡 1:1로만 전달(캡처 방지 워터마크 권장)",
+    name: "실물·본인 사진 인증 (최근 얼굴 사진 1장 + 확인 셀카 1장 · 전신은 선택)",
+    desc: "최근 얼굴 사진 1장 + 확인 셀카 1장은 필수 · 전신 사진은 선택 사항이에요(보내 주시면 매칭 정확도가 더 올라가요) · 미인증 화면은 블러 · 인증 완료 회원 전용, 결제 전 1:1 카톡으로 상대 사진 맛보기 확인 후 수락·결제 · 원본은 양쪽 동의 후 카톡 1:1로만 전달(캡처 방지 워터마크 권장)",
     req: true
   };
 
@@ -1670,17 +1671,18 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   /* ── STEP 3: 소개·매칭 · 신뢰 인증 준비 ──── */
   /* ── 진행 절차 안내 · 항목별 개별 동의 4종 ── */
   const FLOW_STEPS = [
-    { num: "①", title: "공식 서류 확인(카톡)", desc: "카카오톡 1:1 오픈채팅으로 주민등록번호 뒷자리를 가린 공식 서류 사본을 보내고 매니저가 확인해요. 실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)도 같은 채팅으로 제출해요." },
-    { num: "②", title: "휴대폰 본인인증 · 개별 약관 동의 · 전자계약 서명(모두싸인 등, 유료 착수 전)", desc: "결제 전 본인 명의 휴대폰으로 인증하고, 아래 개별 동의 4항목을 모두 체크한 뒤 전자계약에 서명해요." },
-    { num: "③", title: "1:1 소개·매칭", desc: "창립 1기 첫 매칭 1회는 보증금 20,000원(실제 만남 출석 확인 시 100% 환급/크레딧 전환)으로 무료 진행되고, 2회차부터 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 선택 등급 요금제 1회가 차감돼요." }
+    { num: "①", title: "1차 · 1:1 카톡 사진 전달 (신청 직후)", desc: "카카오톡 1:1 오픈채팅으로 최근 얼굴 사진 1장 + 확인 셀카 1장(전신은 선택)만 편하게 보내면 돼요. 명함·직장 등 추가 배지 서류는 선택이에요." },
+    { num: "②", title: "2차 · 매칭 확정 직전 서류 인증 (매칭 제안 수락 시)", desc: "실제 어울리는 상대를 찾아 서로 만남 의사가 생겼을 때 신분증·혼인관계증명서와 등급 기준 필수 서류(직장·학력·소득 등) 마스킹 사본을 확인해요." },
+    { num: "③", title: "휴대폰 본인인증 · 개별 약관 동의 · 전자계약 서명(모두싸인 등, 유료 착수 전)", desc: "결제 전 본인 명의 휴대폰으로 인증하고, 아래 개별 동의 4항목을 모두 체크한 뒤 전자계약에 서명해요." },
+    { num: "④", title: "1:1 소개·매칭", desc: "창립 1기 첫 매칭 1회는 보증금 20,000원(실제 만남 출석 확인 시 100% 환급/크레딧 전환)으로 무료 진행되고, 2회차부터 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 선택 등급 요금제 1회가 차감돼요." }
   ];
   const CONSENTS = [
     { key: "terms", title: "[필수] 이용약관 및 매칭 서비스 범위 동의",
       summary: "베리페어는 검증된 직장인 소개팅·소셜 매칭 서비스이며, 테스트·프로필 세팅은 무료로 가볍게 이용해요.",
-      text: "베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다. 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 소개·매칭을 진행합니다. 서비스 범위는 무료 선호도 테스트(독립 10문항 · 3지선다), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 소개·매칭 제안, 양쪽 동의 시 연락처 교환입니다. 제출 서류는 성별·선택한 등급에 따라 달라집니다. {TIER_DOCS} 실물·본인 사진 인증(최근 정면·전신 2장 + 확인 셀카 1장)은 전 등급 공통 필수입니다. 인증 완료 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제합니다. 현재는 파일럿 1기로 운영하며, 창립 1기 혜택으로 공식 서류와 실물 사진 인증을 모두 완료한 회원에게 첫 매칭 1회를 무료(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)로 제공하고, 첫 만남 이후 2회차부터 등급 요금제가 적용됩니다. 정식 유료 전환을 예정하고 있고, 회사는 연애·만남의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
+      text: "베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다. 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 소개·매칭을 진행합니다. 서비스 범위는 무료 선호도 테스트(독립 10문항 · 3지선다), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 소개·매칭 제안, 양쪽 동의 시 연락처 교환입니다. 제출 서류는 성별·선택한 등급에 따라 달라집니다. {TIER_DOCS} 실물·본인 사진 인증(최근 얼굴 사진 1장 + 확인 셀카 1장 · 전신은 선택)은 전 등급 공통 필수입니다. 인증 완료 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제합니다. 현재는 파일럿 1기로 운영하며, 창립 1기 혜택으로 공식 서류와 실물 사진 인증을 모두 완료한 회원에게 첫 매칭 1회를 무료(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)로 제공하고, 첫 만남 이후 2회차부터 등급 요금제가 적용됩니다. 정식 유료 전환을 예정하고 있고, 회사는 연애·만남의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
     { key: "privacy", title: "[필수] 개인정보·마스킹 증빙 보관·파기 동의",
       summary: "마스킹 증빙 사본은 탈퇴 시 또는 최대 1년까지 암호화 보관 후 즉시 파기해요.",
-      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·체형/몸무게 구간·MBTI·직군·학력·연봉·자산 구간·주거·거주 지역·만남 이동 가능 범위, 선택 입력한 혼인 상태·희망 상대 조건)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. {DOC_RULE}, 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. {TIER_DOCS} 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 실물·본인 사진 인증 (최근 정면·전신 2장 + 확인 셀카 1장)은 카카오톡 1:1 오픈채팅으로만 제출하며, 미인증 화면에는 블러 처리해 노출합니다. 인증을 완료한 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제하고, 원본은 양쪽 동의 후 카톡 1:1로만 전달합니다(캡처 방지 워터마크 권장)." },
+      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·체형/몸무게 구간·MBTI·직군·학력·연봉·자산 구간·주거·거주 지역·만남 이동 가능 범위, 선택 입력한 혼인 상태·희망 상대 조건)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. {DOC_RULE}, 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. {TIER_DOCS} 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 실물·본인 사진 인증 (최근 얼굴 사진 1장 + 확인 셀카 1장 · 전신은 선택)은 카카오톡 1:1 오픈채팅으로만 제출하며, 미인증 화면에는 블러 처리해 노출합니다. 인증을 완료한 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제하고, 원본은 양쪽 동의 후 카톡 1:1로만 전달합니다(캡처 방지 워터마크 권장)." },
     { key: "fee", title: "[필수] 횟수 차감·이월·단계별 취소·환불 기준 동의",
       summary: "만남 1회 = 양쪽 수락 및 실제 약속 확정 시 1회 차감 · 상대 거절은 미차감 · 착수 전 7일 이내 100% 환불.",
       text: "테스트·1차 제안은 무료입니다. 이용 요금(부가세 포함, 3단계 횟수제): 베이직 1회 79,000원 / 3회권 210,000원(회당 70,000원) · 클래식 1회 159,000원 / 3회권 420,000원(회당 140,000원) · 블랙·노블레스 1회 350,000원~ / 3회권 950,000원~(회당 약 316,000원~ · 비공개 1:1 상담). 창립 1기 혜택: 파일럿 1기(창립 1기)는 공식 서류와 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회가 무료이며, 노쇼 방지 보증금 20,000원이 발생합니다(실제 만남 출석 확인 시 100% 환급 또는 크레딧 전환). 첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용됩니다. {TIER_DOCS} 차감·이월: 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감 · 프로필 단순 제안·열람, 상대 거절, 서류 불일치는 차감 없음 · 제안은 드렸으나 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 이월 없음 · 매니저 측 제안 부족으로 성사되지 못한 횟수만 익월 자동 이월 또는 비례 환불. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." },
@@ -1959,12 +1961,14 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       '<ol class="flow-steps">' +
         FLOW_STEPS.map(function(s, si){
           let fdesc = s.desc;
-          if(si === 0 && isFemaleVerify()) fdesc = "카카오톡 1:1 오픈채팅으로 주민등록번호 뒷자리를 가린 신분증·혼인관계증명서 사본(선택 서류 포함)과 실물·본인 사진 인증(최근 정면·전신 2장 + 확인 셀카 1장)을 보내고 매니저가 확인해요.";
+          if(si === 0 && isFemaleVerify()) fdesc = "카카오톡 1:1 오픈채팅으로 최근 얼굴 사진 1장 + 확인 셀카 1장(전신은 선택)만 편하게 보내면 돼요. 명함·사원증 등 추가 배지 서류는 선택이에요.";
+          if(si === 1 && isFemaleVerify()) fdesc = "실제 어울리는 상대를 찾아 서로 만남 의사가 생겼을 때 신분증·혼인관계증명서 마스킹 사본을 확인해요.";
           return '<li><span class="flow-num" aria-hidden="true">' + s.num + '</span>' +
             '<span class="flow-txt"><b>' + s.title + '</b><span>' + fdesc + '</span></span></li>';
         }).join("") +
       '</ol>' +
       '<p class="flow-note">테스트·프로필 세팅은 인증 없이 가볍게 이용하고, 휴대폰 본인인증·개별 약관 동의·전자계약 서명은 유료 매칭 착수 전에 진행해요.</p>' +
+      '<p class="flow-note"><b>처음부터 민감 서류를 요구하지 않아요.</b> 주민번호 뒷자리·주소·가족 이름은 모두 가려서 보내셔도 되며, 동의하신 대로 탈퇴 시(최대 1년)까지 안전하게 보관하고 탈퇴·삭제 요청 시 즉시 파기해요.</p>' +
     '</div>';
   }
   function deepSurveyHTML(){
@@ -1996,7 +2000,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       if(isFemaleVerify()) return "필수 3종 중 " + requiredProofCount() + "종을 체크해 주세요. (" + docBasisText() + " · " + left + "종 남음)";
       return "공식 서류 필수 " + requiredTotal() + "종 중 " + requiredProofCount() + "종을 체크해 주세요. (" + docBasisText() + " · " + left + "종 남음)";
     }
-    if(!photoProofChecked()) return "실물·본인 사진 인증(최근 정면·전신 2장 + 확인 셀카 1장) 준비도 체크해 주세요.";
+    if(!photoProofChecked()) return "실물·본인 사진 인증(최근 얼굴 사진 1장 + 확인 셀카 1장 · 전신은 선택) 준비도 체크해 주세요.";
     if(!findPlan(store.get(K.plan))) return "이용할 플랜을 하나 골라 주세요. (플랜에 따라 필수 서류가 달라져요)";
     if(!allConsents()) return "아래 필수 동의 4가지를 모두 체크해 주세요.";
     return "준비 완료! 아래 매칭 신청 버튼을 누르면 비공개 접수처로 전송돼요.";
@@ -2062,14 +2066,14 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       body =
         '<div class="prototype-done" role="status">' +
           '<h3>매칭 신청 접수 완료</h3>' +
-          '<p>매니저 맞춤 추천 신청 (예시 선택 없음) · ' + (isFemaleVerify() ? "필수" : "공식 서류 필수") + ' <b>' + reqN + '종</b>(' + (isFemaleVerify() ? "여성 간편 인증" : tierLabel(plan ? planTierId(store.get(K.plan)) : "") + " 기준") + ') · 실물 사진 인증 확인 · 선택 플랜 <b>' + planSummary(plan) + '</b> · 필수 동의 4종 확인. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 소개·매칭, 공식 서류 제출은 카카오톡 1:1 오픈채팅으로 이어서 안내해요.</p>' +
+          '<p>매니저 맞춤 추천 신청 (예시 선택 없음) · ' + (isFemaleVerify() ? "필수" : "공식 서류 필수") + ' <b>' + reqN + '종</b>(' + (isFemaleVerify() ? "여성 간편 인증" : tierLabel(plan ? planTierId(store.get(K.plan)) : "") + " 기준") + ') · 실물 사진 인증 확인 · 선택 플랜 <b>' + planSummary(plan) + '</b> · 필수 동의 4종 확인. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 소개·매칭, 공식 서류 제출은 카카오톡 1:1 오픈채팅으로 이어서 안내해요. 지금은 얼굴 사진 1장 + 확인 셀카 1장(전신은 선택)만 1:1 카톡으로 보내면 되고, 신분증·혼인관계증명서 등 서류는 매칭 확정 직전에 확인해요.</p>' +
           '<p class="fine fine-left">이미 접수된 신청이라 이 탭에서는 다시 전송되지 않아요. 다음에 이 링크를 다시 열면 <b>내 신청 확인</b> 화면에서 접수 내역을 볼 수 있어요.</p>' +
           '<a class="btn btn-primary done-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 증빙·상담 이어가기 →</a>' +
-          '<p class="fine fine-left">주민등록번호 뒷자리를 가린 <b>마스킹 사본만</b> 보내 주세요. 이 웹페이지에는 증빙 파일을 업로드하지 않아요.</p>' +
+          '<p class="fine fine-left">지금은 얼굴 사진·확인 셀카만 보내면 되고, 신분증 등 서류는 매칭 확정 직전에 주민등록번호 뒷자리를 가린 <b>마스킹 사본만</b> 보내 주세요. 이 웹페이지에는 증빙 파일을 업로드하지 않아요.</p>' +
           deepSurveyHTML() +
         '</div>';
     } else {
-      const lead = "매니저 맞춤 매칭을 신청하시려면 아래 " + (isFemaleVerify() ? "인증 서류" : "공식 서류") + "와 실물·본인 사진 인증을 준비해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">카카오톡 1:1 오픈채팅</a>으로 주민등록번호 뒷자리를 가린 사본만 보내요.";
+      const lead = "매니저 맞춤 매칭을 신청하시려면 아래 " + (isFemaleVerify() ? "인증 서류" : "공식 서류") + "와 실물·본인 사진 인증 기준을 확인해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">카카오톡 1:1 오픈채팅</a>으로 보내요. 신청 직후 1차로는 최근 얼굴 사진 1장 + 확인 셀카 1장(전신은 선택)만, 신분증·혼인관계증명서 등 서류는 매칭 확정 직전 2차로 주민등록번호 뒷자리를 가린 마스킹 사본만 보내면 돼요.";
       body =
         '<p class="verify-lead">' + lead + '</p>' +
         flowBoxHTML() +
@@ -2078,6 +2082,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
             ? '<h3>여성 간편 인증 <span class="doc-easy-badge">필수 3종 · 서류 부담↓</span></h3>' +
               '<p class="doc-easy-note">등급과 관계없이 <b>필수 3종</b> — 본인(신분증) · 혼인관계(현재 혼인 상태 확인) · 실물·본인 사진 인증 — 만 준비하면 돼요. 직장(명함·사원증 사진)·학력·소득·자산은 선택이며, <b>선택 제출 시 프로필에 추가 인증 배지 부여.</b></p>'
             : '<h3>공식 발급 서류만 인정 · 명함 불가</h3>') +
+          '<p class="doc-easy-note doc-timing"><b>1차 · 지금(신청 직후)</b> ' + (isFemaleVerify() ? "최근 얼굴 사진 1장 + 확인 셀카 1장(전신은 선택)만 1:1 카톡으로 편하게 보내면 돼요. 명함·사원증 등 추가 배지 서류는 선택이에요." : "최근 얼굴 사진 1장 + 확인 셀카 1장(전신은 선택)만 1:1 카톡으로 편하게 보내면 돼요.") + '<br><b>2차 · 매칭 확정 직전(매칭 제안 수락 시)</b> ' + (isFemaleVerify() ? "실제 어울리는 상대를 찾아 서로 만남 의사가 생겼을 때 신분증·혼인관계증명서 마스킹 사본을 확인해요." : "실제 어울리는 상대를 찾아 서로 만남 의사가 생겼을 때 신분증·혼인관계증명서와 등급 기준 필수 서류(직장·학력·소득 등) 마스킹 사본을 확인해요.") + '<br><b>처음부터 민감 서류를 요구하지 않아요.</b> 주민번호 뒷자리·주소·가족 이름은 모두 가려서 보내셔도 되며, 동의하신 대로 탈퇴 시(최대 1년)까지 안전하게 보관하고 탈퇴·삭제 요청 시 즉시 파기해요.</p>' +
           '<div class="vp-head"><span>서류 준비 체크<small>' + docBasisText() + ' · 필수 ' + reqN + '종 · 선택 ' + optN + '종</small></span><b id="proofCount">' + gotN + ' / ' + reqN + '</b></div>' +
           '<div class="vp-bar"><i id="proofBarFill" style="width:' + pct + '%"></i></div>' +
           docListHTML() +
@@ -2089,7 +2094,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '</div>' +
         '<div class="info-block">' +
           '<h3>실물·본인 사진 인증</h3>' +
-          '<p>공식 발급 서류와 별도로 본인 확인을 위해 최근 사진을 확인해요. 미인증 화면은 블러 처리된 프사로만 보이고, 인증을 마치면 <b>결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기로 확인한 뒤 수락·결제</b>해요. 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>' +
+          '<p>공식 발급 서류와 별도로 본인 확인을 위해 최근 얼굴 사진 1장과 확인 셀카 1장을 확인해요. 전신 사진은 선택 사항이에요(보내 주시면 매칭 정확도가 더 올라가요). 이 사진은 신청 직후 1차로 1:1 카톡에 보내는 가벼운 인증이고, 신분증·혼인관계증명서 등 서류는 매칭 확정 직전 2차로 확인해요. 미인증 화면은 블러 처리된 프사로만 보이고, 인증을 마치면 <b>결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기로 확인한 뒤 수락·결제</b>해요. 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>' +
           photoPreOpenHTML() +
           photoProofHTML() +
         '</div>' +
@@ -2160,7 +2165,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       return;
     }
     if(!photoProofChecked()){
-      toast("실물·본인 사진 인증(최근 정면·전신 2장 + 확인 셀카 1장) 준비를 체크해 주세요.", 2200);
+      toast("실물·본인 사진 인증(최근 얼굴 사진 1장 + 확인 셀카 1장 · 전신은 선택) 준비를 체크해 주세요.", 2200);
       return;
     }
     if(!findPlan(store.get(K.plan))){
@@ -2900,10 +2905,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<div class="curation-who-row"><span class="curation-who-label">10문항 취향 타입</span>' + typeRow + '</div>' +
           '<div class="curation-who-row"><span class="curation-who-label">프로필 조건</span>' + condRow + '</div>' +
         '</div>' +
-        '<p class="curation-desc">' + (rep ? '<b>' + esc(typeName) + '</b> 취향과 프로필 조건을 바탕으로, ' : '') + '실제 서류·사진 인증이 끝난 회원 중 어울리는 분을 매니저가 직접 선별해 1:1 카톡으로 제안해 드립니다.</p>' +
+        '<p class="curation-desc">' + (rep ? '<b>' + esc(typeName) + '</b> 취향과 프로필 조건을 바탕으로, ' : '') + '실제 서류·사진 인증이 끝난 회원 중 어울리는 분을 매니저가 직접 선별해 1:1 카톡으로 제안해 드립니다. 신청 직후에는 얼굴 사진·확인 셀카만 가볍게 보내고, 신분증 등 서류는 매칭 확정 직전에 확인해요.</p>' +
         '<ol class="curation-steps" aria-label="매칭 진행 안내">' +
-          '<li><span class="curation-num" aria-hidden="true">①</span><span>무료 신청 · 1:1 카톡 서류 인증</span></li>' +
-          '<li><span class="curation-num" aria-hidden="true">②</span><span>실제 상대 프로필 · 사진 맛보기 확인</span></li>' +
+          '<li><span class="curation-num" aria-hidden="true">①</span><span>무료 신청 · 1:1 카톡 사진 전달 (얼굴 1장 + 셀카 1장)</span></li>' +
+          '<li><span class="curation-num" aria-hidden="true">②</span><span>매칭 제안 확인 · 수락 직전 서류 인증 (신분증·혼인관계증명서)</span></li>' +
           '<li><span class="curation-num" aria-hidden="true">③</span><span>양쪽 수락 시 만남 연결</span></li>' +
         '</ol>' +
         '<p class="curation-note">파일럿 1기는 가상 후보 선택 없이 신청만으로 바로 매니저 큐레이션에 접수됩니다.</p>' +
