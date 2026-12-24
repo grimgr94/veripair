@@ -473,7 +473,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   .cta-back{padding:8px 9px}
 }
 
-/* ── STEP 3 · 추천 프로필 ────────────────── */
+/* ── STEP 3 · 매니저 맞춤 매칭 안내 ───────── */
 .view-head{margin-bottom:14px;padding:0 2px}
 .view-head h1{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.015em;color:var(--velvet-ink);margin:0 0 7px;word-break:keep-all}
 .view-head p{margin:0;font-size:13.5px;line-height:1.55;color:var(--velvet-sub);word-break:keep-all}
@@ -577,6 +577,34 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .undo-btn:active{opacity:.6}
 .velvet-fine{font-size:11.5px;line-height:1.55;color:var(--velvet-sub);text-align:center;margin:18px 4px 0;word-break:keep-all;opacity:.92}
 .velvet-fine-left{text-align:left;margin:10px 2px 0}
+
+
+/* ── STEP 3 · 매니저 맞춤 매칭 안내 ──────── */
+.curation-card{padding:24px 18px 18px}
+.curation-kicker{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--gold-ink)}
+.curation-title{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.36;letter-spacing:-.015em;color:var(--heading-accent);margin:6px 0 12px;word-break:keep-all}
+.curation-who{display:grid;gap:7px;margin:0 0 12px;padding:12px 13px;border-radius:14px;background:var(--card-2);border:1px solid var(--line)}
+.curation-who-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--ink);word-break:keep-all}
+.curation-who-label{flex:none;font-size:10.5px;font-weight:800;color:var(--gold-ink);letter-spacing:.02em;margin-right:2px}
+.curation-who-empty{font-size:12px;font-weight:600;color:var(--ink-2);word-break:keep-all}
+.curation-type{font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.35;color:var(--heading-accent);letter-spacing:-.01em}
+.curation-chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;border:1px solid var(--line-strong);background:var(--opt-bg);font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.4;white-space:nowrap}
+.curation-desc{margin:0;font-size:13.5px;font-weight:600;line-height:1.6;color:var(--ink);word-break:keep-all}
+.curation-desc b{color:var(--heading-accent);font-weight:800}
+.curation-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.curation-steps li{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--ink);word-break:keep-all}
+.curation-num{flex:none;font-family:var(--sans);font-size:14px;font-weight:800;line-height:1.4;color:var(--gold-ink)}
+.curation-note{margin:13px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--gold);background:var(--card-2);font-size:11.5px;font-weight:600;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.curation-example{margin:13px 0 0;border-radius:14px;border:1px solid var(--line);background:var(--opt-bg);overflow:hidden}
+.curation-example > summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 13px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all}
+.curation-example > summary::-webkit-details-marker{display:none}
+.curation-example > summary::after{content:"+";flex:none;font-family:var(--num);font-size:18px;font-weight:600;line-height:1;color:var(--gold-ink)}
+.curation-example[open] > summary::after{content:"\2212"}
+.curation-example > summary span{font-size:10.5px;font-weight:700;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:99px;padding:1px 7px;white-space:nowrap}
+.curation-example-body{padding:0 12px 12px;border-top:1px dashed var(--line-strong)}
+.curation-example-card{padding:18px 14px 14px;margin-top:12px}
+.curation-example-card .cand-photo{margin:-18px -14px 12px;border-radius:14px 14px 0 0;min-height:150px}
+.curation-example-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
 
 /* ── STEP 3 · 소개·매칭 · 신뢰 서류 인증 ── */
 .verify-wrap{margin-top:22px;scroll-margin-top:112px}
@@ -997,7 +1025,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   </section>
 
   <!-- STEP 3 -->
-  <section class="screen" id="screen-3" aria-label="추천 프로필과 신뢰 인증">
+  <section class="screen" id="screen-3" aria-label="매니저 맞춤 매칭과 신뢰 인증">
     <div id="viewMember"></div>
   </section>
 
@@ -1259,7 +1287,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const rec = loadLast();
     if(!rec){ showStep(1, { noScroll: true }); return; }
     state.revisit = true;
-    state.forceVerify = false;
     if(revisitView) revisitView.innerHTML = revisitHTML(rec);
     $$(".screen").forEach(function(s){ s.classList.toggle("active", s.id === "screen-revisit"); });
     $$(".navstep").forEach(function(b){ b.classList.remove("active"); b.removeAttribute("aria-current"); });
@@ -1517,7 +1544,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   ];
 
   /* ── 상태 ───────────────────────────────── */
-  const state = { step: 1, quizIdx: 0, p2Card: 1, view1: "quiz", locked: false, justLiked: false, forceVerify: false, revisit: false };
+  const state = { step: 1, quizIdx: 0, p2Card: 1, view1: "quiz", locked: false, revisit: false };
 
   const quizView = $("#quizView");
   const reportView = $("#reportView");
@@ -1803,8 +1830,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     add(ENTRY.body, store.get(K.body));
     add(ENTRY.region, store.get(K.region));
     add(ENTRY.mobility, store.get(K.mobility));
-    const liked = likedCandidates();
-    if(liked.length) add(ENTRY.liked, liked.length + "명 — " + liked.map(function(c){ return c.name; }).join(" · "));
+    // 가상 후보 선택이 없어진 흐름: 폼의 '관심 표시 프로필' 문항이 빈 값으로 남지 않도록 안전한 기본값을 보낸다.
+    add(ENTRY.liked, "매니저 맞춤 추천 신청 (예시 선택 없음)");
     const plan = findPlan(store.get(K.plan));
     if(plan) add(ENTRY.plan, plan.form);
     // 개별 동의 4항목을 모두 체크해야 전송되며, 접수 폼의 체크박스 문항(개별 동의 4종과 같은 4개 옵션)에 같은 문구 4개를 보낸다.
@@ -1812,9 +1839,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     return p;
   }
 
-  function likedCandidates(){
-    return CANDIDATES.filter(function(c){ return store.get(K.interest(c.id)) === "like"; });
-  }
   function appliedDone(){ return store.get(K.apply) === "submitted"; }
   function planTierId(key){
     const k = String(key || "");
@@ -1875,7 +1899,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   function allRequiredChecks(){ return allRequiredProofs() && photoProofChecked(); }
   function consentChecked(key){ return store.get(K.consent(key)) === "1"; }
   function allConsents(){ return CONSENTS.every(function(c){ return consentChecked(c.key); }); }
-  function canSubmit(likedCount){ return likedCount > 0 && allRequiredChecks() && allConsents() && !!findPlan(store.get(K.plan)); }
+  function canSubmit(){ return allRequiredChecks() && allConsents() && !!findPlan(store.get(K.plan)); }
 
   function docListHTML(){
     const tier = effectiveTier();
@@ -1966,8 +1990,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       '</div>';
     }).join("") + '</div><p class="fine">동의를 거부할 권리가 있으며, 필수 동의를 거부하면 소개·매칭 신청을 진행할 수 없어요.</p>';
   }
-  function verifyNoteText(likedCount){
-    if(likedCount === 0) return "추천 프로필에서 관심 있는 상대를 먼저 골라 주세요.";
+  function verifyNoteText(){
     if(!allRequiredProofs()){
       const left = requiredTotal() - requiredProofCount();
       if(isFemaleVerify()) return "필수 3종 중 " + requiredProofCount() + "종을 체크해 주세요. (" + docBasisText() + " · " + left + "종 남음)";
@@ -2023,21 +2046,15 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     '</div>';
   }
 
-  function verifySectionHTML(force){
-    const liked = likedCandidates();
-    if(liked.length === 0 && !force){
-      return '<div class="verify-wrap" id="verifySec"><p class="verify-hint">' + ICON.rings + '<span>관심 있는 상대를 고르면 신뢰 인증 준비를 안내해요</span></p></div>';
-    }
+  function verifySectionHTML(){
     const reqN = requiredTotal();
     const optN = optDocs().length;
     const gotN = requiredProofCount();
     const pct = Math.round(gotN / reqN * 100);
-    const done = appliedDone() && liked.length > 0;
-    const fresh = state.justLiked ? " is-fresh" : "";
+    const done = appliedDone();
     const head =
       '<div class="verify-head">' +
-        '<h2 class="verify-title" id="verifyTitle">소개·매칭 · 신뢰 인증 준비</h2>' +
-        '<span class="verify-interest">관심 <b>' + liked.length + '명</b></span>' +
+        '<h2 class="verify-title" id="verifyTitle">매칭 신청 · 신뢰 인증 준비</h2>' +
       '</div>';
     let body;
     if(done){
@@ -2045,20 +2062,16 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       body =
         '<div class="prototype-done" role="status">' +
           '<h3>매칭 신청 접수 완료</h3>' +
-          '<p>관심 표시한 <b>' + liked.length + '명</b> · ' + (isFemaleVerify() ? "필수" : "공식 서류 필수") + ' <b>' + reqN + '종</b>(' + (isFemaleVerify() ? "여성 간편 인증" : tierLabel(plan ? planTierId(store.get(K.plan)) : "") + " 기준") + ') · 실물 사진 인증 확인 · 선택 플랜 <b>' + planSummary(plan) + '</b> · 필수 동의 4종 확인. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 소개·매칭, 공식 서류 제출은 카카오톡 1:1 오픈채팅으로 이어서 안내해요.</p>' +
+          '<p>매니저 맞춤 추천 신청 (예시 선택 없음) · ' + (isFemaleVerify() ? "필수" : "공식 서류 필수") + ' <b>' + reqN + '종</b>(' + (isFemaleVerify() ? "여성 간편 인증" : tierLabel(plan ? planTierId(store.get(K.plan)) : "") + " 기준") + ') · 실물 사진 인증 확인 · 선택 플랜 <b>' + planSummary(plan) + '</b> · 필수 동의 4종 확인. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 소개·매칭, 공식 서류 제출은 카카오톡 1:1 오픈채팅으로 이어서 안내해요.</p>' +
           '<p class="fine fine-left">이미 접수된 신청이라 이 탭에서는 다시 전송되지 않아요. 다음에 이 링크를 다시 열면 <b>내 신청 확인</b> 화면에서 접수 내역을 볼 수 있어요.</p>' +
           '<a class="btn btn-primary done-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 증빙·상담 이어가기 →</a>' +
           '<p class="fine fine-left">주민등록번호 뒷자리를 가린 <b>마스킹 사본만</b> 보내 주세요. 이 웹페이지에는 증빙 파일을 업로드하지 않아요.</p>' +
           deepSurveyHTML() +
         '</div>';
     } else {
-      const likedChips = liked.map(function(c){
-        return '<span class="vlike">' + ICON.heart + c.name + ' · ' + c.age + '</span>';
-      }).join("");
-      const lead = "관심 있는 상대를 고르셨다면 아래 " + (isFemaleVerify() ? "인증 서류" : "공식 서류") + "와 실물·본인 사진 인증을 준비해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">카카오톡 1:1 오픈채팅</a>으로 주민등록번호 뒷자리를 가린 사본만 보내요.";
+      const lead = "매니저 맞춤 매칭을 신청하시려면 아래 " + (isFemaleVerify() ? "인증 서류" : "공식 서류") + "와 실물·본인 사진 인증을 준비해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">카카오톡 1:1 오픈채팅</a>으로 주민등록번호 뒷자리를 가린 사본만 보내요.";
       body =
         '<p class="verify-lead">' + lead + '</p>' +
-        (likedChips ? '<div class="verify-liked">' + likedChips + '</div>' : '') +
         flowBoxHTML() +
         '<div class="info-block">' +
           (isFemaleVerify()
@@ -2112,16 +2125,15 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '</div>' +
         deepSurveyHTML() +
         '<div class="verify-submit">' +
-          '<button type="button" class="btn btn-primary' + (canSubmit(liked.length) ? " is-ready" : "") + '" id="verifyCta" data-act="verify-submit"' + (submitState === "sending" ? " disabled" : "") + '>' + (submitState === "sending" ? "접수 중…" : (submitState === "fail" ? "다시 보내기" : "매칭 신청 접수하기")) + ' ' + ICON.arrow + '</button>' +
-          '<p class="verify-note" id="verifyNote">' + (submitState === "fail" ? "전송에 실패했어요. 잠시 후 다시 눌러 주세요." : verifyNoteText(liked.length)) + '</p>' +
+          '<button type="button" class="btn btn-primary' + (canSubmit() ? " is-ready" : "") + '" id="verifyCta" data-act="verify-submit"' + (submitState === "sending" ? " disabled" : "") + '>' + (submitState === "sending" ? "접수 중…" : (submitState === "fail" ? "다시 보내기" : "매칭 신청 접수하기")) + ' ' + ICON.arrow + '</button>' +
+          '<p class="verify-note" id="verifyNote">' + (submitState === "fail" ? "전송에 실패했어요. 잠시 후 다시 눌러 주세요." : verifyNoteText()) + '</p>' +
           '<p class="verify-legal verify-service-notice" id="verifyServiceNotice">베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다.</p>' +
           '<p class="verify-legal">정식 유료 매칭 전 전자계약서와 약관은 변호사 검토를 거쳐 확정됩니다.</p>' +
         '</div>';
     }
-    return '<div class="verify-wrap" id="verifySec"><section class="paper verify-card' + fresh + '" aria-labelledby="verifyTitle">' + head + body + '</section></div>';
+    return '<div class="verify-wrap" id="verifySec"><section class="paper verify-card" aria-labelledby="verifyTitle">' + head + body + '</section></div>';
   }
   function refreshVerifyState(){
-    const liked = likedCandidates();
     const gotN = requiredProofCount();
     const reqN = requiredTotal();
     const pct = Math.round(gotN / reqN * 100);
@@ -2130,9 +2142,9 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const fill = $("#proofBarFill");
     if(fill) fill.style.width = pct + "%";
     const cta = $("#verifyCta");
-    if(cta) cta.classList.toggle("is-ready", canSubmit(liked.length));
+    if(cta) cta.classList.toggle("is-ready", canSubmit());
     const note = $("#verifyNote");
-    if(note && submitState !== "fail") note.textContent = verifyNoteText(liked.length);
+    if(note && submitState !== "fail") note.textContent = verifyNoteText();
   }
   function onVerifySubmit(){
     /* GA4: 최종 매칭 신청 버튼 클릭 (검증 통과 여부와 무관하게 클릭 시점 기록) */
@@ -2140,11 +2152,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     if(submitState === "sending") return;
     if(appliedDone()){
       toast("이미 접수된 신청이에요.", 1700);
-      return;
-    }
-    const liked = likedCandidates();
-    if(liked.length === 0){
-      toast("추천 프로필에서 관심 있는 상대를 먼저 골라 주세요.", 1900);
       return;
     }
     if(!allRequiredProofs()){
@@ -2165,7 +2172,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       return;
     }
     submitState = "sending";
-    state.justLiked = false;
     renderMember();
     const body = formBody();
     try{
@@ -2481,7 +2487,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<button type="button" class="btn btn-primary" data-goto="2">내 프로필 30초 세팅하기 ' + ICON.arrow + '</button>' +
           '<button type="button" class="btn btn-share" id="reportShareBtn">' + ICON.share + ' 내 결과·테스트 공유하기</button>' +
           '<div class="report-sub-actions">' +
-            (hasProfile ? '<button type="button" class="btn btn-ghost" data-goto="3">추천 프로필 확인하기</button>' : '') +
+            (hasProfile ? '<button type="button" class="btn btn-ghost" data-goto="3">매칭 신청 · 요금 보기</button>' : '') +
             '<button type="button" class="btn btn-ghost" id="reportRetry">처음부터 다시 하기</button>' +
           '</div>' +
         '</div>' +
@@ -2672,7 +2678,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       chipGroup("만남 이동 가능 범위", K.mobility, MOBILITY_OPTIONS) +
       chipGroup("내 혼인 상태", K.marital, MARITAL_OPTIONS, "(선택)") +
       chipGroup("희망 상대 조건", K.partnerCondition, PARTNER_CONDITION_OPTIONS, "(선택)") +
-      '<p class="p2-note">' + ICON.rings + '<span>증빙 서류는 웹에 올리지 않고, 관심 있는 상대를 고른 뒤 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>으로만 제출해요</span></p>' +
+      '<p class="p2-note">' + ICON.rings + '<span>증빙 서류는 웹에 올리지 않고, 매칭 신청 후 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>으로만 제출해요</span></p>' +
     '</section>';
   }
 
@@ -2739,35 +2745,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     updateCTA();
   }
 
-  /* ── STEP 3: 추천 프로필 ─────────────────── */
-  function matchFor(c){
-    const p = quizGet();
-    if(!p.gender) return { pct: null, agree: 0, n: 0, reasons: [] };
-    const qs = quizQuestions(p.gender);
-    let n = 0, agree = 0, reasons = [];
-    for(let i = 0; i < qs.length; i++){
-      const a = p.answers[i];
-      if(a !== "a" && a !== "b") continue; // 상관없음 · 미응답은 궁합 계산에서 제외
-      n++;
-      if(c.traits && c.traits[i + 1] === a){ agree++; reasons.push(qs[i][a].reason); }
-    }
-    const pct = n ? Math.round(58 + (agree / n) * 40) : null;
-    return { pct: pct, agree: agree, n: n, reasons: reasons };
-  }
-
-  function getCandidates(){
-    const g = store.get(K.gender);
-    const pool = CANDIDATES.filter(function(c){
-      return g === "남성" ? c.gender === "여성" : c.gender === "남성";
-    });
-    const withMatch = pool.map(function(c){ return { c: c, m: matchFor(c) }; });
-    const anyAnswered = withMatch.length > 0 && withMatch[0].m.n > 0;
-    if(anyAnswered){
-      withMatch.sort(function(a, b){ return (b.m.pct || 0) - (a.m.pct || 0); });
-    }
-    return withMatch;
-  }
-
+  /* ── STEP 3: 매니저 맞춤 매칭 안내 ───────── */
   /* ── 인증 배지 단순화(2026-12-24): 사진 위 '✓ 인증 완료' 1개 + 사진 아래 한 줄 요약 ──
      여성 기본 '신원 · 실물 · 미혼 확인' / 남성 기본 '신원 · 직장 · 학력' + 소득·자산·전문직은 '+ 항목'으로 덧붙인다. */
   function verifyLineHTML(gender, flags){
@@ -2870,94 +2848,75 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     '<p class="photo-note">예시 블러 이미지 · 인증 완료 회원 전용, 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기로 확인한 뒤 수락·결제해요. 원본은 양쪽 동의 후 카톡 1:1로만 전달돼요.</p>';
   }
 
-  function candCardHTML(c, m, isFirst){
-    const saved = store.get(K.interest(c.id));
-    const pctHtml = (m.pct === null)
-      ? (quizGet().done > 0 ? '<b class="tbd">?</b><span>유연한 취향</span>' : '<b class="tbd">?</b><span>선호도 테스트 전</span>')
-      : '<b>' + m.pct + '<small>%</small></b><span>취향 일치</span>';
-
-    let extra = "";
-    if(m.n > 0){
-      const rs = m.reasons.slice(0, 3);
-      if(rs.length){
-        extra = '<div class="reasons">' + rs.map(function(r){ return '<span class="reason">' + ICON.check + r + '</span>'; }).join("") + '</div>';
-      } else {
-        extra = '<div class="reasons"><span class="reason reason-hint">일치 항목은 적지만, 다른 매력이 있는 프로필이에요</span></div>';
-      }
-    } else {
-      extra = '<div class="reasons"><span class="reason reason-hint">' + (quizGet().done > 0 ? "상관없음으로 답한 항목이 많아 일치 항목을 계산하지 않았어요" : "선호도 테스트를 완료하면 궁합과 일치 이유가 나와요") + '</span></div>';
-    }
-
-    const actionHtml = saved
-      ? '<div class="cand-result">' +
-          '<span class="stamp ' + saved + '">' + (saved === "like" ? "관심 있음" : "패스") + '</span>' +
-          '<p>' + (saved === "like" ? (appliedDone() ? "접수된 관심 프로필이에요." : "관심 목록에 담겼어요. 아래 신뢰 인증 준비에서 매칭 신청을 이어가요.") : "괜찮아요. 다음 추천에서 더 잘 맞는 분을 보여 드릴게요.") + '</p>' +
-          (appliedDone() ? '' : '<button type="button" class="undo-btn" data-act="undo" data-id="' + c.id + '">되돌리기</button>') +
-        '</div>'
-      : '<div class="cand-actions">' +
-          '<button type="button" class="btn btn-ghost" data-act="pass" data-id="' + c.id + '">패스</button>' +
-          '<button type="button" class="btn btn-primary" data-act="like" data-id="' + c.id + '">' + ICON.heart + ' 관심 있음</button>' +
-        '</div>';
-
-    return '<article class="paper cand-card">' +
-      avatarPhotoHTML(c) +
-      '<div class="cand-top">' +
-        '<div>' +
-          '<div class="cand-name">' + c.name + '<span class="ex-chip">가상 예시</span>' + (isFirst ? '<span class="rank">1순위 추천</span>' : '') + '</div>' +
-          '<div class="cand-meta">' + c.age + ' · ' + c.height + 'cm · ' + c.mbti + '</div>' +
-          '<div class="cand-meta cand-meta-sub">' + c.region + ' · ' + c.mobility + '</div>' +
-        '</div>' +
-        '<div class="cand-match">' + pctHtml + '</div>' +
+  function curationExampleHTML(){
+    const g = store.get(K.gender);
+    const c = CANDIDATES.filter(function(x){ return g === "남성" ? x.gender === "여성" : x.gender === "남성"; })[0] || CANDIDATES[0];
+    return '<details class="curation-example" id="curationExample">' +
+      '<summary>예시 화면 보기 <span>실제 회원 정보 아님</span></summary>' +
+      '<div class="curation-example-body">' +
+        '<article class="paper soft curation-example-card" aria-label="예시 프로필 화면">' +
+          avatarPhotoHTML(c) +
+          '<div class="cand-top"><div>' +
+            '<div class="cand-name">' + esc(c.name) + '<span class="ex-chip">예시</span></div>' +
+            '<div class="cand-meta">' + esc(c.age) + ' · ' + esc(c.height) + 'cm · ' + esc(c.mbti) + '</div>' +
+            '<div class="cand-meta cand-meta-sub">' + esc(c.region) + ' · ' + esc(c.mobility) + '</div>' +
+          '</div></div>' +
+          '<p class="cand-intro">' + esc(c.intro) + '</p>' +
+          '<dl class="specs">' +
+            '<div class="spec wide"><dt>직업</dt><dd>' + esc(c.job) + '</dd></div>' +
+            '<div class="spec"><dt>학력</dt><dd>' + esc(c.edu) + '</dd></div>' +
+            '<div class="spec"><dt>주거</dt><dd>' + esc(c.housing) + '</dd></div>' +
+          '</dl>' +
+        '</article>' +
+        '<p class="curation-example-note">실제 상대 프로필은 서류·사진 인증을 마친 회원 중 매니저가 1:1 카톡으로 제안해 드려요. 마음에 들면 수락·결제 단계로 이어집니다.</p>' +
       '</div>' +
-      '<p class="cand-intro">' + c.intro + '</p>' +
-      '<dl class="specs">' +
-        '<div class="spec wide"><dt>직업</dt><dd>' + c.job + '</dd></div>' +
-        '<div class="spec"><dt>학력</dt><dd>' + c.edu + '</dd></div>' +
-        '<div class="spec"><dt>주거</dt><dd>' + c.housing + '</dd></div>' +
-        '<div class="spec"><dt>거주 지역</dt><dd>' + c.region + '</dd></div>' +
-        '<div class="spec"><dt>이동 가능 범위</dt><dd>' + c.mobility + '</dd></div>' +
-        '<div class="spec"><dt>' + (c.gender === "여성" ? "체형" : "몸무게") + '</dt><dd>' + c.body + '</dd></div>' +
-      '</dl>' +
-      extra +
-      actionHtml +
-    '</article>';
+    '</details>';
   }
 
   function renderMember(){
-    const list = getCandidates();
     const lp = quizGet();
     const answered = lp.done;
-    const prof = countProfile();
+    const rep = answered >= QUIZ_TOTAL ? computeReport() : null;
     const lqs = lp.gender ? quizQuestions(lp.gender) : [];
     const tags = lqs.map(function(q, i){
       const a = lp.answers[i];
       return (a === "a" || a === "b") ? q[a].tag : null;
     }).filter(Boolean);
-    const tagLine = answered > 0
-      ? "선호도 테스트 " + answered + "/" + QUIZ_TOTAL + " 완료 · " + (tags.length ? ("내 취향: " + tags.slice(0, 3).join(" · ") + (tags.length > 3 ? " 외 " + (tags.length - 3) + "개" : "")) : "상관없음 위주 유연한 취향")
-      : "아직 선호도 테스트를 하지 않았어요";
+    const condChips = [];
+    [K.age, K.region, K.mobility].forEach(function(k){ const v = store.get(k); if(v) condChips.push(v); });
+    const typeName = rep ? rep.type.name : "";
+    const typeRow = rep
+      ? '<b class="curation-type">' + esc(typeName) + '</b>' + (tags.length ? tags.slice(0, 3).map(function(t){ return '<span class="curation-chip">' + esc(t) + '</span>'; }).join("") : '<span class="curation-chip">유연한 취향</span>')
+      : '<span class="curation-who-empty">선호도 테스트를 마치면 취향 타입이 표시돼요</span>';
+    const condRow = condChips.length
+      ? condChips.map(function(t){ return '<span class="curation-chip">' + esc(t) + '</span>'; }).join("")
+      : '<span class="curation-who-empty">프로필을 세팅하면 조건이 함께 반영돼요</span>';
 
     let html =
-      '<div class="view-head">' +
-        '<h1>이상형에 가까운 검증 프로필</h1>' +
-        '<p>선호도 테스트 답변으로 궁합을 계산했어요. 마음에 들면 <b>관심 있음</b>, 아니면 <b>패스</b>를 눌러 주세요.</p>' +
-        '<div class="member-bar">' +
-          '<span class="pill-light">' + tagLine + '</span>' +
-          (answered < QUIZ_TOTAL ? '<button type="button" class="pill-light pill-btn" data-goto="1">' + (answered === 0 ? "선호도 테스트 하러 가기" : "테스트 마저 하기 →") + '</button>' : '') +
+      '<article class="paper curation-card" id="curationCard" aria-labelledby="curationTitle">' +
+        '<span class="curation-kicker">매니저 맞춤 매칭 안내</span>' +
+        '<h1 class="curation-title" id="curationTitle">내 취향 맞춤 매칭을 준비할게요</h1>' +
+        '<div class="curation-who">' +
+          '<div class="curation-who-row"><span class="curation-who-label">10문항 취향 타입</span>' + typeRow + '</div>' +
+          '<div class="curation-who-row"><span class="curation-who-label">프로필 조건</span>' + condRow + '</div>' +
         '</div>' +
-        (prof.basic < prof.max
-          ? '<div class="callout-light"><span>프로필을 세팅하면 더 잘 맞는 추천을 확인할 수 있어요.</span><button type="button" class="btn btn-gold" data-goto="2">프로필 세팅하기</button></div>'
-          : '<div class="callout-light"><span>내 프로필 세팅 완료! 관심 있는 상대를 고르고 신뢰 인증 준비를 확인해 보세요.</span></div>') +
-      '</div>' +
-      '<div class="notice-box" role="note"><b>가상 예시 프로필</b><span>아래 추천 프로필은 화면 이해를 돕기 위한 가상의 예시이며 실제 회원 정보가 아니에요. 프로필 사진은 실제 인물이 아닌 <b>예시 블러 이미지</b>이고, 실제 매칭에서는 미인증 화면에 본인 사진이 블러 처리되어 노출되며, 인증 완료 회원 전용으로 결제 전 1:1 카톡에서 상대 사진을 먼저 맛보기로 확인한 뒤 수락·결제·양쪽 동의 순서로 원본이 전달돼요. 매칭 신청 시 선호도 테스트 결과·프로필 구간·선택한 플랜·동의 여부만 비공개 접수처로 전송돼요.</span></div>' +
-      '<div class="cand-grid">' + list.map(function(x, i){ return candCardHTML(x.c, x.m, i === 0 && x.m.n > 0); }).join("") + '</div>' +
-      '<p class="badge-note">✓ 배지는 매니저가 공식 발급 서류를 확인했다는 표시예요. 서류 원본과 정확한 소득·자산 금액은 공개되지 않아요. 실물 사진 인증을 마치면 블러 프사에 실물 사진 인증 배지가 붙어요.</p>' +
+        '<p class="curation-desc">' + (rep ? '<b>' + esc(typeName) + '</b> 취향과 프로필 조건을 바탕으로, ' : '') + '실제 서류·사진 인증이 끝난 회원 중 어울리는 분을 매니저가 직접 선별해 1:1 카톡으로 제안해 드립니다.</p>' +
+        '<ol class="curation-steps" aria-label="매칭 진행 안내">' +
+          '<li><span class="curation-num" aria-hidden="true">①</span><span>무료 신청 · 1:1 카톡 서류 인증</span></li>' +
+          '<li><span class="curation-num" aria-hidden="true">②</span><span>실제 상대 프로필 · 사진 맛보기 확인</span></li>' +
+          '<li><span class="curation-num" aria-hidden="true">③</span><span>양쪽 수락 시 만남 연결</span></li>' +
+        '</ol>' +
+        '<p class="curation-note">파일럿 1기는 가상 후보 선택 없이 신청만으로 바로 매니저 큐레이션에 접수됩니다.</p>' +
+        curationExampleHTML() +
+      '</article>' +
+      (answered < QUIZ_TOTAL
+        ? '<div class="verify-wrap"><div class="callout-light"><span>선호도 테스트를 마치면 취향 타입이 맞춤 매칭에 함께 반영돼요.</span><button type="button" class="btn btn-gold" data-goto="1">' + (answered === 0 ? "선호도 테스트 하러 가기" : "테스트 마저 하기 →") + '</button></div></div>'
+        : '') +
       pricingSectionHTML() +
-      verifySectionHTML(state.forceVerify) +
-      '<p class="velvet-fine">가상 예시 프로필로 만든 화면이에요. 실제 서비스에서는 공식 서류 검증을 통과한 회원만 소개됩니다.</p>';
+      verifySectionHTML() +
+      '<p class="velvet-fine">실제 서류·사진 인증을 마친 회원만 소개하며, 미인증 화면은 블러 처리돼요.</p>';
 
     viewMember.innerHTML = html;
-    state.justLiked = false;
   }
 
   function renderStep3(){
@@ -3031,18 +2990,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       if(!go) return;
       e.preventDefault();
       const target = parseInt(go.dataset.goto, 10);
-      if(go.dataset.verifyScroll){
-        if(likedCandidates().length === 0) state.forceVerify = true;
-      } else {
-        state.forceVerify = false;
-      }
       showStep(target);
-      if(go.dataset.verifyScroll){
-        setTimeout(function(){
-          const el = document.getElementById("verifySec");
-          if(el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-        }, 140);
-      }
     });
 
     // GA4: 3분 정밀 매칭 설문 · 카카오톡 1:1 오픈채팅 클릭 (동적 링크라 문서 위임)
@@ -3186,49 +3134,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         return;
       }
       const actBtn = e.target.closest ? e.target.closest("[data-act]") : null;
-      if(actBtn){
-        const act = actBtn.dataset.act;
-        if(act === "verify-submit"){ onVerifySubmit(); return; }
-        if(act === "undo" || act === "like" || act === "pass"){
-          if(appliedDone()){
-            toast("이미 접수된 신청은 바꿀 수 없어요.", 1700);
-            return;
-          }
-        }
-        const id = actBtn.dataset.id;
-        if(act === "undo"){
-          store.del(K.interest(id));
-          if(likedCandidates().length === 0){
-            state.forceVerify = false;
-          }
-          toast("선택을 되돌렸어요.", 1200);
-          renderMember();
-          return;
-        }
-        const hadLikes = likedCandidates().length;
-        store.set(K.interest(id), act);
-        if(act === "like"){
-          const firstLike = hadLikes === 0;
-          state.justLiked = firstLike;
-          toast(
-            firstLike ? "관심을 표시했어요! 아래에서 신뢰 인증 준비를 확인해 보세요."
-              : "관심 목록에 추가했어요. 신뢰 인증 준비는 아래에서 이어가요.",
-            firstLike ? 1900 : 1700
-          );
-          renderMember();
-          if(firstLike){
-            setTimeout(function(){
-              const el = document.getElementById("verifySec");
-              if(el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-            }, 80);
-          }
-        } else {
-          state.justLiked = false;
-          toast("패스했어요. 다른 추천을 살펴보세요.", 1500);
-          renderMember();
-        }
-        return;
-      }
+      if(actBtn && actBtn.dataset.act === "verify-submit"){ onVerifySubmit(); return; }
     });
   }
 
