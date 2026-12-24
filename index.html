@@ -440,12 +440,21 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .mbti-btn:active{transform:scale(.97)}
 .mbti-btn b{font-family:var(--num);font-size:17px;font-weight:600;letter-spacing:.02em}
 .mbti-btn.is-sel{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.mbti-none{
+  width:100%;min-height:44px;margin-top:8px;border-radius:12px;border:1.5px dashed var(--line-strong);background:transparent;
+  color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+  transition:background .16s,border-color .16s,color .16s,transform .1s;
+}
+.mbti-none:active{transform:scale(.97)}
+.mbti-none.is-sel{background:var(--primary);border-color:var(--primary);border-style:solid;color:var(--primary-ink)}
+.mbti-none-text{font-size:13px;font-weight:700;color:var(--heading-accent)}
 .text-input{
   width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--opt-bg);color:var(--ink);
   font:inherit;font-size:16px;font-weight:500;padding:10px 14px;-webkit-appearance:none;appearance:none;
 }
 .text-input::placeholder{color:var(--ink-2);opacity:.7}
 .text-input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-soft)}
+textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertical;word-break:keep-all}
 /* ── 하단 CTA 바 ────────────────────────── */
 .cta-bar{
   position:fixed;left:0;right:0;bottom:0;z-index:45;
@@ -812,26 +821,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .prototype-done p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
 .prototype-done .undo-btn{margin-top:8px}
 .prototype-done .done-kakao{margin-top:12px;width:100%;word-break:keep-all}
-/* ── 3분 정밀 매칭 설문 (1:1 상담 전) ───────── */
-.deep-survey{
-  display:flex;align-items:center;gap:11px;width:100%;min-height:60px;margin-top:14px;padding:12px 13px;border-radius:14px;
-  background:linear-gradient(165deg,#26334B 0%,#131B29 100%);border:1px solid var(--gold);
-  box-shadow:0 14px 26px -18px rgba(6,10,18,.85), inset 0 0 0 1px rgba(200,169,106,.22);
-  color:#F4EFE4;text-decoration:none;transition:transform .12s ease;
-}
-.deep-survey:active{transform:scale(.985)}
-.deep-survey:focus-visible{outline:2px solid var(--focus-paper);outline-offset:2px}
-.deep-survey-ico{
-  flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-  border:1px solid rgba(200,169,106,.55);background:rgba(200,169,106,.13);color:#E3C891;
-}
-.deep-survey-ico svg{width:19px;height:19px}
-.deep-survey-txt{flex:1;min-width:0;display:block}
-.deep-survey-kicker{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#D2B47C;line-height:1.35}
-.deep-survey-title{display:block;margin-top:2px;font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:#FBF5E8;word-break:keep-all}
-.deep-survey-sub{display:block;margin-top:3px;font-size:11.5px;font-weight:500;line-height:1.5;color:#C3C9D4;word-break:keep-all}
-.deep-survey-go{flex:none;width:22px;height:22px;display:grid;place-items:center;color:#E3C891}
-.deep-survey-go svg{width:15px;height:15px}
 .kv-link{color:var(--heading-accent);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:keep-all}
 .kv-link:active{opacity:.65}
 .site-foot .kv-link{color:var(--velvet-gold)}
@@ -922,6 +911,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .revisit-kv dt{font-weight:700;color:var(--ink-2);white-space:nowrap}
 .revisit-kv dd{margin:0;font-weight:600;color:var(--ink);word-break:keep-all}
 .revisit-plan{margin:0;font-size:14px;font-weight:800;line-height:1.45;color:var(--heading-accent)}
+.revisit-pr{margin:0;font-size:13px;font-weight:600;line-height:1.6;color:var(--ink);white-space:pre-wrap;word-break:break-word}
 .revisit-plan small{font-family:var(--num);font-size:15px;font-weight:600;color:var(--gold-ink);margin-left:6px}
 .revisit-type{margin:0;font-size:14px;font-weight:800;line-height:1.45;color:var(--heading-accent);word-break:keep-all}
 .revisit-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -1131,6 +1121,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     body: "vp.profile.body",
     region: "vp.profile.region",
     mobility: "vp.profile.mobility",
+    pr: "vp.profile.pr",
     proof: function(k){ return "vp.proof." + k; },
     interest: function(id){ return "vp.interest." + id; },
     apply: "vp.apply.status",
@@ -1190,7 +1181,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       body: store.get(K.body) || "",
       region: store.get(K.region) || "",
       mobility: store.get(K.mobility) || "",
-      mbti: validMbti(),
+      pr: store.get(K.pr) || "",
+      mbti: mbtiDisplay(),
       job: store.get(K.job) || "",
       report: r ? { type: r.type.name, keywords: r.type.keywords.slice(0, 3), tags: r.tags.slice(0, 6) } : null,
       docs: docs
@@ -1243,7 +1235,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         '</div>' +
         '<a class="btn btn-primary revisit-kakao-main" id="revisitKakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">💬 1:1 카톡으로 사진 제출하기</a>' +
         '<div class="revisit-sub-actions">' +
-          '<a class="btn btn-ghost" id="revisitSurvey" data-deep-survey="1" href="' + DEEP_SURVEY + '" target="_blank" rel="noopener noreferrer">3분 정밀 매칭 설문하기</a>' +
           '<button type="button" class="btn btn-ghost" id="revisitAgain" data-goto="1">테스트/신청 다시 보기</button>' +
         '</div>' +
       '</div>' +
@@ -1261,6 +1252,9 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         ? '<div class="revisit-sec"><h3>내 기본 조건</h3><dl class="revisit-kv">' +
           rows.map(function(r){ return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join("") +
           '</dl></div>'
+        : '') +
+      (rec.pr
+        ? '<div class="revisit-sec"><h3>한 줄 자기 PR</h3><p class="revisit-pr">' + esc(rec.pr) + '</p></div>'
         : '') +
       (rep
         ? '<div class="revisit-sec"><h3>10문항 선호도 테스트 결과</h3>' +
@@ -1537,9 +1531,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     [["T", "이성"], ["F", "감성"]],
     [["J", "계획"], ["P", "즉흥"]]
   ];
+  const MBTI_NONE = "잘 모름 / 선택 안 함";
   const BASE_FIELDS = [
     { key: K.gender }, { key: K.age }, { key: K.height }, { key: K.body },
-    { key: K.mbti, valid: function(v){ return v.length === 4 && v.indexOf("-") === -1; } },
+    { key: K.mbti, valid: function(v){ return v === MBTI_NONE || (v.length === 4 && v.indexOf("-") === -1); } },
     { key: K.job }, { key: K.edu }, { key: K.income }, { key: K.asset }, { key: K.housing },
     { key: K.region }, { key: K.mobility }
   ];
@@ -1771,7 +1766,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
      이름·전화번호·증빙 서류는 보내지 않으며, 시트 ID는 이 페이지에 넣지 않는다. */
   const FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSd_FdyTjniE8KjNyrGBwy8AUydweorDuaAX7szGydaLLhopiQ/formResponse";
   const KAKAO_CHAT = "https://open.kakao.com/o/s2nsVw2i";
-  const DEEP_SURVEY = "https://docs.google.com/forms/d/e/1FAIpQLSdI-E20UU4S2uAQdPGRLyQ8pd3121LCfPuqchhmgskuUUcY7A/viewform";
   const SHARE_URL = "https://grimgr94.github.io/veripair/";
   const SHARE_TITLE = "베리페어(VeriPair) 선호도 테스트";
   const SHARE_TEXT = "10문항 취향 테스트로 내 이상형 핵심 취향 찾기";
@@ -1781,7 +1775,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     job: "1576475789", edu: "1974167324", income: "1596566336", asset: "885570898", housing: "149523399",
     marital: "1761188971", partnerCondition: "117204722",
     body: "1509290309", region: "1189962552", mobility: "243817192",
-    liked: "860752819", plan: "1681888936", consents: "1927967469"
+    liked: "860752819", plan: "1209179504", consents: "1927967469",
+    pr: "855329836"
   };
   const CONSENT_FORM_TEXT = [
     "이용약관 및 매칭 서비스 범위 동의",
@@ -1809,6 +1804,11 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     const v = store.get(K.mbti) || "";
     return (/^[EI][SN][TF][JP]$/.test(v)) ? v : "";
   }
+  function mbtiDisplay(){
+    const v = store.get(K.mbti) || "";
+    if(v === MBTI_NONE) return MBTI_NONE;
+    return (/^[EI][SN][TF][JP]$/.test(v)) ? v : "";
+  }
   function formBody(){
     const p = new URLSearchParams();
     const add = function(k, v){ const s = String(v == null ? "" : v).trim(); if(s) p.append("entry." + k, s); };
@@ -1832,6 +1832,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
     add(ENTRY.body, store.get(K.body));
     add(ENTRY.region, store.get(K.region));
     add(ENTRY.mobility, store.get(K.mobility));
+    add(ENTRY.pr, store.get(K.pr));
     // 가상 후보 선택이 없어진 흐름: 폼의 '관심 표시 프로필' 문항이 빈 값으로 남지 않도록 안전한 기본값을 보낸다.
     add(ENTRY.liked, "매니저 맞춤 추천 신청 (예시 선택 없음)");
     const plan = findPlan(store.get(K.plan));
@@ -1971,17 +1972,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       '<p class="flow-note"><b>처음부터 민감 서류를 요구하지 않아요.</b> 주민번호 뒷자리·주소·가족 이름은 모두 가려서 보내셔도 되며, 동의하신 대로 탈퇴 시(최대 1년)까지 안전하게 보관하고 탈퇴·삭제 요청 시 즉시 파기해요.</p>' +
     '</div>';
   }
-  function deepSurveyHTML(){
-    return '<a class="deep-survey" id="deepSurveyLink" href="' + DEEP_SURVEY + '" target="_blank" rel="noopener noreferrer" aria-label="3분 정밀 매칭 설문 (1:1 상담 전 · 1~5점 척도) — 새 창에서 열기">' +
-      '<span class="deep-survey-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.4"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg></span>' +
-      '<span class="deep-survey-txt">' +
-        '<span class="deep-survey-kicker">14문항 · 1~5점 비중 점수제 · 약 3분</span>' +
-        '<span class="deep-survey-title">3분 정밀 매칭 설문 (1:1 상담 전 · 1~5점 척도)</span>' +
-        '<span class="deep-survey-sub">상담 전 3분 정밀 설문을 미리 작성해 두시면 더 정확하게 매칭해 드려요.</span>' +
-      '</span>' +
-      '<span class="deep-survey-go" aria-hidden="true">' + ICON.arrow + '</span>' +
-    '</a>';
-  }
   function consentListHTML(){
     return '<div class="consent-list">' + CONSENTS.map(function(c){
       const on = consentChecked(c.key);
@@ -2070,7 +2060,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<p class="fine fine-left">이미 접수된 신청이라 이 탭에서는 다시 전송되지 않아요. 다음에 이 링크를 다시 열면 <b>내 신청 확인</b> 화면에서 접수 내역을 볼 수 있어요.</p>' +
           '<a class="btn btn-primary done-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 증빙·상담 이어가기 →</a>' +
           '<p class="fine fine-left">지금은 얼굴 사진·확인 셀카만 보내면 되고, 신분증 등 서류는 매칭 확정 직전에 주민등록번호 뒷자리를 가린 <b>마스킹 사본만</b> 보내 주세요. 이 웹페이지에는 증빙 파일을 업로드하지 않아요.</p>' +
-          deepSurveyHTML() +
         '</div>';
     } else {
       const lead = "매니저 맞춤 매칭을 신청하시려면 아래 " + (isFemaleVerify() ? "인증 서류" : "공식 서류") + "와 실물·본인 사진 인증 기준을 확인해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">카카오톡 1:1 오픈채팅</a>으로 보내요. 신청 직후 1차로는 최근 얼굴 사진 1장 + 확인 셀카 1장(전신은 선택)만, 신분증·혼인관계증명서 등 서류는 매칭 확정 직전 2차로 주민등록번호 뒷자리를 가린 마스킹 사본만 보내면 돼요.";
@@ -2128,7 +2117,6 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
           '<h3>신청 전 동의 (필수)</h3>' +
           consentListHTML() +
         '</div>' +
-        deepSurveyHTML() +
         '<div class="verify-submit">' +
           '<button type="button" class="btn btn-primary' + (canSubmit() ? " is-ready" : "") + '" id="verifyCta" data-act="verify-submit"' + (submitState === "sending" ? " disabled" : "") + '>' + (submitState === "sending" ? "접수 중…" : (submitState === "fail" ? "다시 보내기" : "매칭 신청 접수하기")) + ' ' + ICON.arrow + '</button>' +
           '<p class="verify-note" id="verifyNote">' + (submitState === "fail" ? "전송에 실패했어요. 잠시 후 다시 눌러 주세요." : verifyNoteText()) + '</p>' +
@@ -2631,7 +2619,9 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 
   function renderProfileCard(n, anim){
     if(n === 1){
-      const mbti = (store.get(K.mbti) || "----").padEnd(4, "-").slice(0, 4);
+      const mbtiRaw = store.get(K.mbti) || "";
+      const mbtiNone = (mbtiRaw === MBTI_NONE);
+      const mbti = mbtiNone ? "----" : (mbtiRaw || "----").padEnd(4, "-").slice(0, 4);
       const mbtiSlots = [0, 1, 2, 3].map(function(i){
         const on = mbti[i] !== "-";
         return '<span class="mbti-slot' + (on ? " on" : "") + '">' + (on ? mbti[i] : "") + '</span>';
@@ -2639,7 +2629,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       const mbtiRows = MBTI_ROWS.map(function(row, i){
         return '<div class="mbti-row" data-pos="' + i + '">' +
           row.map(function(pair){
-            const l = pair[0], d = pair[1], sel = (mbti[i] === l);
+            const l = pair[0], d = pair[1], sel = (!mbtiNone && mbti[i] === l);
             return '<button type="button" class="mbti-btn' + (sel ? " is-sel" : "") + '" data-letter="' + l + '" data-pos="' + i + '" aria-pressed="' + sel + '"><b>' + l + '</b>' + d + '</button>';
           }).join("") +
         '</div>';
@@ -2653,8 +2643,9 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         bodyChipGroup() +
         '<div class="field">' +
           '<div class="f-label"><span>MBTI</span><span class="f-note">네 칸을 각각 골라 주세요</span></div>' +
-          '<div class="mbti-display"><span class="f-note">내 MBTI</span><span class="mbti-slots" id="mbtiSlots" aria-live="polite">' + mbtiSlots + '</span></div>' +
+          '<div class="mbti-display"><span class="f-note">내 MBTI</span><span class="mbti-slots" id="mbtiSlots" aria-live="polite">' + (mbtiNone ? '<span class="mbti-none-text">' + esc(MBTI_NONE) + '</span>' : mbtiSlots) + '</span></div>' +
           '<div class="mbti-box">' + mbtiRows + '</div>' +
+          '<button type="button" class="mbti-none' + (mbtiNone ? " is-sel" : "") + '" id="mbtiNoneBtn" aria-pressed="' + mbtiNone + '">' + esc(MBTI_NONE) + '</button>' +
         '</div>' +
       '</section>';
     }
@@ -2683,6 +2674,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       chipGroup("만남 이동 가능 범위", K.mobility, MOBILITY_OPTIONS) +
       chipGroup("내 혼인 상태", K.marital, MARITAL_OPTIONS, "(선택)") +
       chipGroup("희망 상대 조건", K.partnerCondition, PARTNER_CONDITION_OPTIONS, "(선택)") +
+      '<div class="field" id="prField">' +
+        '<div class="f-label"><span>한 줄 자기 PR (선택)</span></div>' +
+        '<textarea class="text-input" id="prInput" rows="3" maxlength="300" autocomplete="off" aria-label="한 줄 자기 PR (선택)">' + esc(store.get(K.pr) || "") + '</textarea>' +
+      '</div>' +
       '<p class="p2-note">' + ICON.rings + '<span>증빙 서류는 웹에 올리지 않고, 매칭 신청 후 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>으로만 제출해요</span></p>' +
     '</section>';
   }
@@ -2730,9 +2725,11 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
   function onMbtiClick(btn){
     const pos = parseInt(btn.dataset.pos, 10);
     const letter = btn.dataset.letter;
-    const arr = (store.get(K.mbti) || "----").padEnd(4, "-").slice(0, 4).split("");
+    const raw = store.get(K.mbti) || "";
+    const arr = (raw === MBTI_NONE ? "----" : (raw || "----")).padEnd(4, "-").slice(0, 4).split("");
     arr[pos] = (arr[pos] === letter) ? "-" : letter;
     store.set(K.mbti, arr.join(""));
+    if(raw === MBTI_NONE){ renderStep2(null); return; }
     const row = btn.closest(".mbti-row");
     if(row){
       $$(".mbti-btn", row).forEach(function(b){
@@ -2748,6 +2745,11 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       s.classList.toggle("on", on);
     });
     updateCTA();
+  }
+  function onMbtiNoneClick(){
+    const wasOn = (store.get(K.mbti) === MBTI_NONE);
+    if(wasOn) store.del(K.mbti); else store.set(K.mbti, MBTI_NONE);
+    renderStep2(null);
   }
 
   /* ── STEP 3: 매니저 맞춤 매칭 안내 ───────── */
@@ -2998,12 +3000,11 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       showStep(target);
     });
 
-    // GA4: 3분 정밀 매칭 설문 · 카카오톡 1:1 오픈채팅 클릭 (동적 링크라 문서 위임)
+    // GA4: 카카오톡 1:1 오픈채팅 클릭 (동적 링크라 문서 위임)
     document.addEventListener("click", function(e){
       const a = e.target.closest ? e.target.closest("a") : null;
       if(!a) return;
-      if(a.id === "deepSurveyLink" || a.hasAttribute("data-deep-survey")) vpTrack("veripair_deep_survey_click");
-      else if(a.getAttribute("href") === KAKAO_CHAT) vpTrack("veripair_kakao_click");
+      if(a.getAttribute("href") === KAKAO_CHAT) vpTrack("veripair_kakao_click");
     });
 
     // STEP 1 · 상단 '성별 다시 고르기' (시작 카드로 돌아가 성별을 다시 고른다)
@@ -3069,6 +3070,8 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
         updateCTA();
         return;
       }
+      const mn = e.target.closest ? e.target.closest("#mbtiNoneBtn") : null;
+      if(mn){ onMbtiNoneClick(); return; }
       const mb = e.target.closest ? e.target.closest(".mbti-btn") : null;
       if(mb){ onMbtiClick(mb); return; }
     });
@@ -3076,6 +3079,10 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
       if(e.target && e.target.id === "companyInput"){
         const v = e.target.value.trim();
         if(v) store.set(K.company, v); else store.del(K.company);
+      }
+      if(e.target && e.target.id === "prInput"){
+        const v = e.target.value.trim();
+        if(v) store.set(K.pr, v); else store.del(K.pr);
       }
     });
     const p2Tabs = $("#p2Tabs");
