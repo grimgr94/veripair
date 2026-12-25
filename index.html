@@ -233,6 +233,18 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .qg-mini:active{background:rgba(200,169,106,.16);color:var(--velvet-gold)}
 .qbar{height:7px;border-radius:99px;background:rgba(235,230,220,.16);border:1px solid rgba(235,230,220,.09);overflow:hidden;margin-bottom:16px}
 .qbar i{display:block;height:100%;width:12.5%;border-radius:99px;background:linear-gradient(90deg,#C8A96A,#EAD6AC);transition:width .36s cubic-bezier(.22,.8,.24,1)}
+/* ── 1단계 첫 화면 상단 후킹 안내 ── */
+.hero-intro{display:flex;flex-direction:column;align-items:center;margin:0 0 16px;text-align:center}
+.hero-badge{
+  display:inline-flex;align-items:center;min-height:24px;padding:3px 11px;border-radius:99px;
+  font-size:11px;font-weight:800;letter-spacing:.03em;color:#1F2A3D;
+  background:linear-gradient(180deg,#EAD3A2,#C8A96A);border:1px solid rgba(255,248,236,.38);
+  box-shadow:0 6px 14px -8px rgba(0,0,0,.65);white-space:nowrap;
+}
+.hero-hook{margin:10px 0 0;font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-.015em;color:var(--velvet-ink);word-break:keep-all}
+.hero-hook span{display:inline-block;white-space:nowrap}
+.hero-note{margin:7px 0 0;font-size:12px;font-weight:600;line-height:1.45;letter-spacing:.01em;color:var(--velvet-sub);word-break:keep-all}
+@media (max-width:359px){.hero-hook{font-size:18px}}
 .quiz-card{padding:24px 18px 22px}
 .quiz-card.enter-f{animation:qInF .34s cubic-bezier(.2,.8,.25,1) both}
 .quiz-card.enter-b{animation:qInB .34s cubic-bezier(.2,.8,.25,1) both}
@@ -960,7 +972,11 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   <!-- STEP 1 -->
   <section class="screen active" id="screen-1" aria-label="선호도 테스트">
     <div class="narrow">
-      <p class="velvet-fine" style="margin-top:0;margin-bottom:12px">테스트는 무료 · 답변은 이 브라우저 탭에만 남고, 매칭 신청할 때만 비공개 접수처로 전송돼요</p>
+      <div class="hero-intro" id="heroIntro" aria-label="베리페어 취향 테스트 안내">
+        <span class="hero-badge">창립 1기 · 첫 매칭 1회 무료</span>
+        <p class="hero-hook">30초 취향 테스트로, <span>나랑 맞는 사람 타입부터 확인해요</span></p>
+        <p class="hero-note">무료 · 이름/전화번호 안 받아요</p>
+      </div>
       <div id="quizView">
         <div class="quiz-gender" id="quizGenderBar" hidden>
           <span class="quiz-gender-label" id="qGenderHint">맞춤 질문으로 진행 중이에요</span>
@@ -2474,10 +2490,10 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
           '<div class="copy-head"><span>공유용 한 줄 요약</span><button type="button" class="mini-btn" id="copyBtn">전체 선택</button></div>' +
           '<p id="shareText">' + esc(shareText).replace(/\n/g, "<br>") + '</p>' +
         '</div>' +
-        '<p class="fine">재미로 보는 성향 리포트예요. 테스트·1차 제안은 무료이며, 실제 매칭은 매니저가 공식 서류를 확인한 뒤 진행해요.</p>' +
+        '<p class="fine">지금은 서류·사진 안 내요! 간단 조건만 고르면 끝 · 서류는 매칭 확정 직전에만 확인해요.</p>' +
         '<p class="report-benefit-line" role="note"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.3 6.7 6.7 2.3-6.7 2.3L12 20.2l-2.3-6.7L3 11.2l6.7-2.3L12 2.2z"/></svg><span>창립 1기 첫 매칭 1회 무료 혜택 안내</span></p>' +
         '<div class="report-actions">' +
-          '<button type="button" class="btn btn-primary" data-goto="2">내 프로필 30초 세팅하기 ' + ICON.arrow + '</button>' +
+          '<button type="button" class="btn btn-primary" data-goto="2">내 타입으로 무료 매칭 신청하기 ' + ICON.arrow + '</button>' +
           '<button type="button" class="btn btn-share" id="reportShareBtn">' + ICON.share + ' 내 결과·테스트 공유하기</button>' +
           '<div class="report-sub-actions">' +
             (hasProfile ? '<button type="button" class="btn btn-ghost" data-goto="3">매칭 신청 · 요금 보기</button>' : '') +
