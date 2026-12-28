@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>베리페어 (VeriPair) — 1분 선호도 테스트 · 서울·경기 직장인 창립 1기 모집</title>
-<meta name="description" content="베리페어(VeriPair) — 검증된 직장인 소개팅·소셜 매칭. 서울·경기 직장인 창립 1기 모집 중. 1분 선호도 테스트로 내 이상형 타입을 확인하고, 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다. 이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료(노쇼 방지 보증금 2만 원 · 실제 만남 출석 확인 후 환급). 창립 1기 베이직 1회 79,000원 / 클래식 1회 159,000원 / 블랙 1회 350,000원~ (부가세 포함, 2회차부터). 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다.">
-<meta property="og:title" content="베리페어 (VeriPair) — 1분 선호도 테스트 · 서울·경기 직장인 창립 1기 모집">
-<meta property="og:description" content="서울·경기 직장인 창립 1기 모집 중. 1분 선호도 테스트로 내 이상형 타입을 확인하고, 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다. 이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료(보증금 2만 원 · 출석 시 환급).">
+<title>베리페어 (VeriPair) — 1분 선호도 테스트 · 서울·경기 창립 1기 모집</title>
+<meta name="description" content="베리페어(VeriPair) — 검증된 직장인 소개팅·소셜 매칭. 서울·경기 창립 1기 모집 중. 1분 선호도 테스트로 내 이상형 타입을 확인하고, 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다. 이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료(노쇼 방지 보증금 2만 원 · 실제 만남 출석 확인 후 환급). 창립 1기 베이직 1회 79,000원 / 클래식 1회 159,000원 / 블랙 1회 350,000원~ (부가세 포함, 2회차부터). 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다.">
+<meta property="og:title" content="베리페어 (VeriPair) — 1분 선호도 테스트 · 서울·경기 창립 1기 모집">
+<meta property="og:description" content="서울·경기 창립 1기 모집 중. 1분 선호도 테스트로 내 이상형 타입을 확인하고, 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다. 이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료(보증금 2만 원 · 출석 시 환급).">
 <meta name="theme-color" content="#1B2332">
+<!-- 웹폰트 (display=swap · 로드 실패 시 기존 시스템 폰트 스택으로 자연 fallback) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Hahmlet:wght@600;700&display=swap">
 <!-- Google tag (gtag.js) — 베리페어 GA4 익명 퍼널 추적 (G-TLXYF4MR5J · 공개 클라이언트 측정 ID)
      개인정보·식별정보(이름·연락처·나이·직업·키·체형·거주지·혼인상태·설문 답변 원문 등)는 전송하지 않는다. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TLXYF4MR5J"></script>
@@ -1002,6 +1007,177 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   cursor:pointer;word-break:keep-all;
 }
 .revisit-clear:active{opacity:.6}
+
+/* ══ 랜딩(첫 화면) v2 — 기존 네이비+골드 톤 유지 ═══════════════════ */
+body.on-landing .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+body.on-landing .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+body.modal-open{overflow:hidden}
+.hero-intro{margin:2px 0 0}
+.hero-badge{min-height:26px;padding:4px 12px;font-size:12px}
+.hero-hook{margin-top:12px;font-family:var(--serif);font-size:clamp(26px, 7.2vw, 32px);font-weight:700;line-height:1.32;letter-spacing:-.02em;word-break:keep-all}
+.hero-hook span{display:inline-block;white-space:nowrap;color:var(--velvet-gold)}
+.hero-sub{margin-top:10px;font-size:14px;font-weight:500;line-height:1.62;letter-spacing:0;color:var(--velvet-sub)}
+.hero-trust{list-style:none;margin:14px 0 0;padding:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.trust-chip{display:flex;align-items:center;gap:6px;min-width:0;min-height:40px;padding:8px 10px;border-radius:12px;border:1px solid rgba(200,169,106,.45);background:rgba(12,18,28,.42);font-size:12.5px;font-weight:700;color:var(--velvet-ink);line-height:1.35;text-align:left;word-break:keep-all}
+.trust-chip svg{width:15px;height:15px;flex:none;color:var(--velvet-gold)}
+.start-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;border-radius:20px;transition:box-shadow .3s ease}
+.start-grid.is-flash{outline:2px solid var(--velvet-gold);outline-offset:5px;animation:startPulse .7s ease}
+@keyframes startPulse{0%{box-shadow:0 0 0 0 rgba(200,169,106,.55)}100%{box-shadow:0 0 0 12px rgba(200,169,106,0)}}
+@media (prefers-reduced-motion:reduce){.start-grid.is-flash{animation:none}}
+.start-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:156px;padding:15px 13px 13px;border-radius:18px;border:1.5px solid rgba(200,169,106,.62);background:linear-gradient(165deg, rgba(38,49,72,.94) 0%, rgba(15,22,34,.97) 100%);color:var(--velvet-ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 26px -20px rgba(4,8,14,.9);transition:transform .12s ease,border-color .18s ease}
+.start-card:active{transform:scale(.98)}
+.start-card:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sc-role{font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--velvet-gold);line-height:1.3}
+.sc-title{margin-top:6px;font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.36;letter-spacing:-.015em;color:var(--velvet-ink);word-break:keep-all}
+.sc-cta{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:800;color:var(--velvet-gold);white-space:nowrap;line-height:1.3}
+.sc-cta i{font-style:normal;display:inline-block;transform:translateY(-1px)}
+.hero-privacy{display:flex;align-items:center;justify-content:center;gap:5px;margin:12px 0 0;font-size:12.5px;font-weight:600;color:var(--velvet-sub);line-height:1.45;word-break:keep-all}
+.hero-privacy svg{width:14px;height:14px;flex:none;color:var(--velvet-gold)}
+@media (max-width:359px){
+  .hero-trust{gap:6px}
+  .trust-chip{font-size:12px;padding:7px 7px;gap:4px;min-height:38px}
+  .trust-chip svg{width:13px;height:13px}
+  .start-grid{gap:8px}
+  .start-card{min-height:144px;padding:12px 10px 11px;border-radius:16px}
+  .sc-title{font-size:17px}
+  .sc-cta{font-size:12px;padding-top:10px}
+}
+/* 랜딩 섹션 공통 */
+.land-sec{margin-top:32px}
+.land-title{margin:0;font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.36;letter-spacing:-.02em;color:var(--velvet-ink);word-break:keep-all;text-align:left}
+.land-sub{margin:7px 0 0;font-size:14px;font-weight:500;line-height:1.62;color:var(--velvet-sub);word-break:keep-all;text-align:left}
+.land-panel{margin-top:13px;border-radius:16px;border:1px solid var(--velvet-line);background:rgba(14,20,32,.42)}
+/* 조건 3단 카드 */
+.cond-panel{padding:2px 15px}
+.cond-row{display:flex;align-items:flex-start;gap:12px;padding:15px 0}
+.cond-row + .cond-row{border-top:1px solid var(--velvet-line)}
+.cond-ico{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid rgba(200,169,106,.5);background:rgba(12,18,28,.42);display:grid;place-items:center;color:var(--velvet-gold)}
+.cond-ico svg{width:21px;height:21px}
+.cond-txt{flex:1;min-width:0;text-align:left}
+.cond-txt h3{margin:3px 0 0;font-family:var(--serif);font-size:17.5px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--velvet-ink);word-break:keep-all}
+.cond-txt h3 em{font-style:normal;font-family:var(--num);font-variant-numeric:tabular-nums;font-size:19px;font-weight:600;color:var(--velvet-gold);margin-left:4px;letter-spacing:0;white-space:nowrap}
+.cond-txt p{margin:4px 0 0;font-size:14px;font-weight:500;line-height:1.62;color:var(--velvet-sub);word-break:keep-all}
+.cond-txt p b{color:var(--velvet-ink);font-weight:700}
+@media (max-width:359px){
+  .cond-panel{padding:2px 12px}
+  .cond-row{gap:10px;padding:13px 0}
+  .cond-ico{width:38px;height:38px}
+  .cond-ico svg{width:19px;height:19px}
+  .cond-txt h3{font-size:16.5px}
+}
+/* 진행 타임라인 (1줄 설명) */
+.timeline{list-style:none;margin:15px 0 0;padding:0}
+.timeline li{position:relative;display:flex;align-items:flex-start;gap:13px;padding-bottom:17px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:16.5px;top:35px;bottom:0;width:1px;background:linear-gradient(180deg, rgba(200,169,106,.55), rgba(200,169,106,.16))}
+.timeline li:last-child::before{display:none}
+.tl-num{position:relative;z-index:1;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(200,169,106,.7);background:rgba(16,23,36,.92);font-family:var(--num);font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;color:var(--velvet-gold);line-height:1}
+.tl-txt{flex:1;min-width:0;text-align:left;padding-top:1px}
+.tl-txt h3{margin:0;font-family:var(--serif);font-size:16.5px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--velvet-ink);word-break:keep-all}
+.tl-txt p{margin:3px 0 0;font-size:14px;font-weight:500;line-height:1.62;color:var(--velvet-sub);word-break:keep-all}
+/* 모집 안내 — 작은 박스 · 한 줄 흐름 */
+.recruit-box.land-recruit{margin-top:13px;padding:13px 14px}
+.recruit-inline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;margin:0;font-size:13px;line-height:1.6;text-align:left}
+.recruit-inline .ri{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.recruit-inline .ri dt{font-weight:700;color:var(--velvet-gold)}
+.recruit-inline .ri dd{margin:0;font-weight:600;color:var(--velvet-ink)}
+.recruit-inline .ri:not(:last-child)::after{content:"·";margin:0 7px 0 5px;color:rgba(200,169,106,.75);font-weight:700}
+.recruit-box .recruit-note{margin-top:8px;font-size:12.5px}
+/* 접이식 섹션 (공개 범위 표 · FAQ) — 기본 접힘 */
+.land-fold{margin-top:22px;border-radius:16px;border:1px solid var(--velvet-line);background:rgba(14,20,32,.42)}
+.land-fold > summary{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:58px;padding:14px 15px;cursor:pointer;list-style:none}
+.land-fold > summary::-webkit-details-marker{display:none}
+.land-fold > summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:16px}
+.land-fold .fold-title{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.36;letter-spacing:-.02em;color:var(--velvet-ink);word-break:keep-all;text-align:left;min-width:0}
+.land-fold .fold-hint{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--velvet-gold);white-space:nowrap}
+.land-fold .fold-hint::after{content:"+";font-family:var(--num);font-size:19px;font-weight:600;line-height:1}
+.land-fold[open] .fold-hint::after{content:"\2212"}
+.land-fold[open] > summary{border-bottom:1px solid var(--velvet-line)}
+.land-fold .fold-body{padding:13px 12px 14px}
+@media (max-width:359px){
+  .land-fold .fold-title{font-size:18px}
+  .land-fold > summary{padding:13px 12px}
+  .land-fold .fold-hint{font-size:12px}
+}
+/* 랜딩 공개 범위 표 · FAQ — 기존 표/아코디언을 벨벳 위 다크 팔레트로 렌더 */
+.on-velvet{
+  --opt-bg:rgba(12,18,28,.46);--card:rgba(16,23,36,.9);--card-2:rgba(24,33,50,.9);
+  --line:var(--velvet-line);--line-strong:rgba(214,203,182,.34);
+  --ink:var(--velvet-ink);--ink-2:var(--velvet-sub);
+  --heading-accent:var(--velvet-gold);--gold-ink:var(--velvet-gold);--gold:var(--velvet-gold);
+  --primary:#33465F;--primary-soft:rgba(51,70,95,.55);--primary-ink:#FBF7EE;
+  --focus-paper:var(--focus);
+}
+.on-velvet .vis-table{gap:8px}
+.on-velvet .vis-col{padding:12px 9px 11px;border-radius:12px}
+.on-velvet .vis-col h4{font-size:13px;margin-bottom:7px;line-height:1.4}
+.on-velvet .vis-col h4 small{font-size:11.5px;margin-top:3px}
+.on-velvet .vis-col ul{font-size:12px;line-height:1.55;gap:4px}
+.on-velvet .faq-list{gap:8px}
+.on-velvet .faq-item summary{font-size:14.5px;padding:13px 14px;line-height:1.45}
+.on-velvet .faq-item summary::after{font-size:20px}
+.on-velvet .faq-item p{font-size:14px;font-weight:500;line-height:1.62;padding:0 14px 14px;color:var(--velvet-sub)}
+.on-velvet .faq-item p b{color:var(--velvet-ink);font-weight:700}
+@media (max-width:359px){
+  .on-velvet .vis-col{padding:10px 7px 9px}
+  .on-velvet .vis-col h4{font-size:12px}
+  .on-velvet .vis-col ul{font-size:11.5px}
+  .on-velvet .faq-item summary{font-size:13.5px;padding:12px}
+  .on-velvet .faq-item p{font-size:13.5px;padding:0 12px 13px}
+}
+/* 하단 고정 CTA 바 (랜딩 전용 · 테스트 시작 전 첫 화면에서만 표시) */
+.land-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:46;
+  background:var(--velvet-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--velvet-line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+}
+.land-cta-inner{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.land-cta-txt{min-width:0;text-align:left;line-height:1.35}
+.land-cta-txt b{display:block;font-size:14.5px;font-weight:800;color:var(--velvet-ink);letter-spacing:-.01em;word-break:keep-all}
+.land-cta-txt span{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--velvet-sub);word-break:keep-all}
+.land-cta-btn{flex:none;min-height:46px;padding:10px 18px;font-size:15px;font-weight:800;border-radius:14px;white-space:nowrap}
+@media (max-width:359px){
+  .land-cta{padding-left:12px;padding-right:12px}
+  .land-cta-txt b{font-size:13.5px}
+  .land-cta-txt span{font-size:12px}
+  .land-cta-btn{padding:9px 13px;font-size:14px;min-height:44px}
+}
+/* 3단계 요금제 — 자동 결제 아님 안내 */
+.pricing-nobill{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 2px;padding:11px 12px;border-radius:12px;border:1px solid var(--gold);background:var(--card-2);font-size:13px;font-weight:800;line-height:1.5;color:var(--heading-accent);text-align:center;word-break:keep-all}
+.verify-nobill{margin:8px 0 0;padding:9px 10px;border-radius:10px;border:1px dashed var(--gold);font-size:12.5px;font-weight:700;line-height:1.5;color:var(--heading-accent);text-align:center;word-break:keep-all}
+/* 푸터 약관 버튼 · 인페이지 모달(시트) */
+.foot-legal-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.foot-legal-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:99px;
+  border:1px solid rgba(200,169,106,.55);background:rgba(235,230,220,.06);color:var(--velvet-gold);
+  font:inherit;font-size:13px;font-weight:700;cursor:pointer;word-break:keep-all;
+}
+.foot-legal-btn:active{transform:scale(.97);background:rgba(235,230,220,.13)}
+.modal-backdrop{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,10,18,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal-sheet{
+  width:100%;max-width:640px;max-height:86vh;display:flex;flex-direction:column;
+  background:var(--card);color:var(--ink);border:1px solid rgba(200,169,106,.55);border-bottom:none;
+  border-radius:20px 20px 0 0;box-shadow:0 -20px 40px -20px rgba(0,0,0,.8);
+  animation:sheetUp .26s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes sheetUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.modal-sheet{animation:none}}
+.modal-sheet:focus{outline:none}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line);flex:none}
+.modal-head h2{margin:0;font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--heading-accent)}
+.modal-close{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--card-2);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.modal-close:active{transform:scale(.95)}
+.modal-body{padding:14px 18px calc(22px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:14px;line-height:1.65;color:var(--ink);word-break:keep-all;text-align:left}
+.modal-body h3{margin:14px 0 5px;font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:-.01em;color:var(--heading-accent)}
+.modal-body h3:first-of-type{margin-top:4px}
+.modal-body p{margin:0 0 6px}
+.modal-body ul{margin:0 0 6px;padding-left:16px;display:grid;gap:4px}
+.modal-body li::marker{color:var(--gold-ink)}
+.modal-body b{font-weight:700}
+.modal-body .modal-lead{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.modal-body .modal-foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line-strong);font-size:12px;line-height:1.55;color:var(--ink-2)}
+.modal-body .kv-link{color:var(--heading-accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:359px){.brand-en{display:none}.proto-chip{padding:3px 9px}}
 </style>
 </head>
 <body>
@@ -1035,20 +1211,112 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     <button type="button" class="rb-btn" id="revisitBannerBtn">내 신청 내역 보기 →</button>
   </div>
   <!-- STEP 1 -->
-  <section class="screen active" id="screen-1" aria-label="선호도 테스트">
+  <section class="screen active" id="screen-1" aria-label="베리페어 소개와 선호도 테스트">
     <div class="narrow">
-      <div class="hero-intro" id="heroIntro" aria-label="베리페어 취향 테스트 안내">
-        <span class="hero-badge">서울·경기 직장인 창립 1기 모집 중</span>
-        <p class="hero-hook">어떤 사람이랑 <span>진짜 잘 맞을까?</span></p>
-        <p class="hero-sub">1분 선호도 테스트로 내 이상형 타입을 확인하세요. 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다.</p>
-        <p class="hero-note">이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료</p>
-        <div class="hero-chips" aria-label="진행 조건 요약">
-          <span class="hero-chip">인증 완료 시 첫 매칭 무료</span>
-          <span class="hero-chip">보증금 2만 원 · 출석 시 환급</span>
-          <span class="hero-chip">매니저 1:1 매칭</span>
+
+      <!-- 랜딩(첫 화면) -->
+      <div id="landing" aria-label="베리페어 첫 화면">
+        <div class="hero-intro" id="heroIntro" aria-label="베리페어 선호도 테스트 안내">
+          <span class="hero-badge">서울·경기 창립 1기 모집 중</span>
+          <h1 class="hero-hook">어떤 사람이랑<br><span>진짜 잘 맞을까?</span></h1>
+          <p class="hero-sub">1분 선호도 테스트로 내 이상형 타입을 확인하세요. 서류·사진 인증을 마친 분들 중에서 매니저가 직접 골라 소개합니다.</p>
+          <ul class="hero-trust" aria-label="베리페어 신뢰 기준">
+            <li class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.6-7 9.5-4.1-1.9-7-5.1-7-9.5V6l7-3z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.7"/></svg>직장·학력 서류 인증</li>
+            <li class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.2"/></svg>실물 사진 인증</li>
+            <li class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><path d="M16.5 6.2a2.9 2.9 0 0 1 0 5.6"/><path d="M17.4 14.2c1.8.5 3 1.9 3.4 3.8"/></svg>매니저 직접 큐레이션</li>
+            <li class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M4 13h16"/><path d="M12 9v11"/><path d="M12 9c-1.6-3-5.6-3.3-5.6-.8 0 1.6 2.2 1.9 5.6.8z"/><path d="M12 9c1.6-3 5.6-3.3 5.6-.8 0 1.6-2.2 1.9-5.6.8z"/></svg>인증 완료 시 첫 매칭 무료</li>
+          </ul>
+          <div class="start-grid" id="startCards" role="group" aria-label="선호도 테스트 시작">
+            <button type="button" class="start-card" data-gender="남성" aria-label="남성 회원 · 여성 이상형 선호도 테스트 1분 테스트 시작">
+              <span class="sc-role">남성 회원</span>
+              <span class="sc-title">여성 이상형 선호도 테스트</span>
+              <span class="sc-cta">1분 테스트 시작 <i aria-hidden="true">→</i></span>
+            </button>
+            <button type="button" class="start-card" data-gender="여성" aria-label="여성 회원 · 남성 이상형 선호도 테스트 1분 테스트 시작">
+              <span class="sc-role">여성 회원</span>
+              <span class="sc-title">남성 이상형 선호도 테스트</span>
+              <span class="sc-cta">1분 테스트 시작 <i aria-hidden="true">→</i></span>
+            </button>
+          </div>
+          <p class="hero-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.4" width="14" height="9.6" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></svg>이름·전화번호 없이 테스트부터 시작할 수 있어요</p>
         </div>
+
+        <!-- 조건 3단 -->
+        <section class="land-sec" aria-labelledby="landCondTitle">
+          <h2 class="land-title" id="landCondTitle">신청 전에, 조건부터 확인하세요</h2>
+          <p class="land-sub">무료 조건과 보증금은 신청 단계에서 숨기지 않고 먼저 알려드립니다.</p>
+          <div class="land-panel cond-panel">
+            <div class="cond-row">
+              <span class="cond-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.2" width="16" height="10.8" rx="2"/><path d="M4 13h16"/><path d="M12 9.2V20"/><path d="M12 9.2c-1.6-3-5.6-3.3-5.6-.8 0 1.6 2.2 1.9 5.6.8z"/><path d="M12 9.2c1.6-3 5.6-3.3 5.6-.8 0 1.6-2.2 1.9-5.6.8z"/></svg></span>
+              <div class="cond-txt">
+                <h3>첫 매칭 무료</h3>
+                <p>공식 서류와 실물 사진 인증을 <b>모두 완료한 회원</b>에게 첫 매칭을 무료로 제공합니다.</p>
+              </div>
+            </div>
+            <div class="cond-row">
+              <span class="cond-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.6-7 9.5-4.1-1.9-7-5.1-7-9.5V6l7-3z"/><rect x="9.6" y="11.2" width="4.8" height="4" rx="1"/><path d="M10.8 11.2v-1a1.2 1.2 0 0 1 2.4 0v1"/></svg></span>
+              <div class="cond-txt">
+                <h3>노쇼 방지 보증금 <em>20,000원</em></h3>
+                <p>약속을 지키는 보증금이에요. <b>실제 만남 출석 확인 후 100% 환급</b>됩니다.</p>
+              </div>
+            </div>
+            <div class="cond-row">
+              <span class="cond-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17"/><path d="M7 14.5h4"/></svg></span>
+              <div class="cond-txt">
+                <h3>2회차부터 요금제 적용</h3>
+                <p>첫 매칭 이후 이어지는 소개부터는 요금제가 적용돼요. <b>2회차부터 79,000원~</b>, 자동으로 결제되지 않으며 매칭 제안에 동의한 뒤 결제합니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 진행 타임라인 -->
+        <section class="land-sec" aria-labelledby="landFlowTitle">
+          <h2 class="land-title" id="landFlowTitle">이렇게 진행돼요</h2>
+          <p class="land-sub">테스트 결과는 매니저가 상대를 고를 때 함께 확인합니다.</p>
+          <ol class="timeline">
+            <li><span class="tl-num" aria-hidden="true">1</span><div class="tl-txt"><h3>프로필 검토</h3><p>테스트 결과와 프로필을 매니저가 먼저 확인해요.</p></div></li>
+            <li><span class="tl-num" aria-hidden="true">2</span><div class="tl-txt"><h3>서류·사진 인증</h3><p>1:1 오픈채팅으로 신분증(뒷자리 가림)·사진·2차 서류를 확인해요.</p></div></li>
+            <li><span class="tl-num" aria-hidden="true">3</span><div class="tl-txt"><h3>매니저 매칭 제안</h3><p>잘 맞는 인증 회원을 매니저가 직접 골라 제안해요.</p></div></li>
+            <li><span class="tl-num" aria-hidden="true">4</span><div class="tl-txt"><h3>양쪽 수락 후 일정 조율</h3><p>두 분 모두 수락하면 만남 일정을 조율해 드려요.</p></div></li>
+          </ol>
+        </section>
+
+        <!-- 파일럿 1기 모집 안내 (작은 박스) -->
+        <section class="land-sec" aria-labelledby="landRecruitTitle">
+          <h2 class="land-title" id="landRecruitTitle">파일럿 1기 모집 안내</h2>
+          <div class="recruit-box land-recruit" id="recruitBox" role="region" aria-label="파일럿 1기 모집 안내">
+            <dl class="recruit-inline">
+              <div class="ri"><dt>모집 지역</dt><dd>서울·경기</dd></div>
+              <div class="ri"><dt>모집 정원</dt><dd>남녀 각 15명 (파일럿 1기)</dd></div>
+              <div class="ri"><dt>신청 마감</dt><dd>정원 마감 시까지</dd></div>
+              <div class="ri"><dt>예상 제안 기간</dt><dd>인증 완료 후 1~2주 내</dd></div>
+            </dl>
+            <p class="recruit-note">인증 완료 시 첫 매칭 1회 무료 · 노쇼 방지 보증금 2만 원은 실제 만남 출석 확인 후 100% 환급돼요.</p>
+          </div>
+        </section>
+
+        <!-- 공개 범위 표 (기본 접힘 — 궁금한 사람만 펼쳐 보기) -->
+        <details class="land-fold on-velvet" id="landVisFold">
+          <summary>
+            <span class="fold-title">내 정보, 어디까지 보일까요?</span>
+            <span class="fold-hint">공개 범위 보기</span>
+          </summary>
+          <div class="fold-body"><div id="landingVisTable"></div></div>
+        </details>
+
+        <!-- 자주 묻는 질문 8문항 (기본 접힘) -->
+        <details class="land-fold on-velvet" id="landFaqFold">
+          <summary>
+            <span class="fold-title">자주 묻는 질문</span>
+            <span class="fold-hint">FAQ 8문항</span>
+          </summary>
+          <div class="fold-body" id="landingFaq"></div>
+        </details>
       </div>
-      <div id="quizView">
+
+      <!-- 테스트 진행 화면 -->
+      <div id="quizView" hidden>
         <div class="quiz-gender" id="quizGenderBar" hidden>
           <span class="quiz-gender-label" id="qGenderHint">맞춤 질문으로 진행 중이에요</span>
           <button type="button" class="qg-mini" id="qGenderBack">성별 다시 고르기</button>
@@ -1065,16 +1333,6 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
         </div>
       </div>
       <div id="reportView" hidden></div>
-      <section class="recruit-box" id="recruitBox" aria-label="창립 1기 모집 안내">
-        <h3>창립 1기 모집 안내</h3>
-        <dl class="recruit-grid">
-          <div class="recruit-item"><dt>모집 지역</dt><dd>서울·경기</dd></div>
-          <div class="recruit-item"><dt>모집 정원</dt><dd>남녀 각 15명 (파일럿 1기)</dd></div>
-          <div class="recruit-item"><dt>신청 마감</dt><dd>정원 마감 시까지</dd></div>
-          <div class="recruit-item"><dt>매칭 제안 예상 기간</dt><dd>인증 완료 후 1~2주 내</dd></div>
-        </dl>
-        <p class="recruit-note">인증 완료 시 첫 매칭 1회 무료 · 노쇼 방지 보증금 2만 원은 실제 만남 출석 확인 후 환급 또는 크레딧으로 전환돼요.</p>
-      </section>
     </div>
   </section>
 
@@ -1091,7 +1349,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
         <div class="pilot-banner-in">
           <span class="pilot-badge">파일럿 1기 · 창립 멤버 혜택</span>
           <p class="pilot-title">창립 1기 전용 · 첫 매칭 1회 무료</p>
-          <p class="pilot-sub">공식 서류 + 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회 무료 <span class="pilot-dep">(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)</span></p>
+          <p class="pilot-sub">공식 서류 + 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회 무료 <span class="pilot-dep">(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급)</span></p>
           <p class="pilot-next">첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용돼요.</p>
         </div>
       </div>
@@ -1141,10 +1399,14 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
         <dt>문의</dt><dd><a href="https://open.kakao.com/o/s2nsVw2i" target="_blank" rel="noopener noreferrer">1:1 오픈채팅 (보통 24시간 이내 답변)</a></dd>
         <dt>서류 확인</dt><dd>매니저 단독 열람</dd>
         <dt>보관·파기</dt><dd>본인 확인 후 원본 즉시 파기, 탈퇴·종료 요청 시 기록 삭제</dd>
-        <dt>보증금 환급</dt><dd>실제 만남 출석 확인 후 환급 또는 크레딧 전환</dd>
+        <dt>보증금 환급</dt><dd>실제 만남 출석 확인 후 100% 환급</dd>
         <dt>매칭 미제안·상대 취소</dt><dd>보증금 100% 환급 및 무료 매칭 기회 유지</dd>
       </dl>
       <p class="pn-foot">정식 유료 전환 전 사업자 정보·이용약관·개인정보처리방침을 확정 게시하고, 전자계약서와 약관은 변호사 검토를 거쳐 확정합니다.</p>
+    </div>
+    <div class="foot-legal-row" aria-label="약관 안내">
+      <button type="button" class="foot-legal-btn" data-legal="terms">이용약관</button>
+      <button type="button" class="foot-legal-btn" data-legal="privacy">개인정보처리방침</button>
     </div>
   </footer>
 </main>
@@ -1153,6 +1415,28 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   <div class="cta-inner">
     <button type="button" class="cta-back" id="ctaBack" aria-label="이전으로">← 이전</button>
     <button type="button" class="btn btn-gold" id="ctaGo">다음: 하는 일 →</button>
+  </div>
+</div>
+
+<!-- 랜딩 전용 하단 고정 CTA (테스트 시작 전 첫 화면에서만 표시) -->
+<div class="land-cta" id="landCta" hidden>
+  <div class="land-cta-inner">
+    <div class="land-cta-txt">
+      <b>파일럿 1기 모집 중</b>
+      <span>인증 완료 시 첫 매칭 무료</span>
+    </div>
+    <button type="button" class="btn btn-gold land-cta-btn" id="landCtaBtn">1분 테스트 시작</button>
+  </div>
+</div>
+
+<!-- 이용약관 · 개인정보처리방침 인페이지 모달 -->
+<div class="modal-backdrop" id="legalModal" hidden>
+  <div class="modal-sheet" id="legalSheet" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" tabindex="-1">
+    <div class="modal-head">
+      <h2 id="legalModalTitle">이용약관</h2>
+      <button type="button" class="modal-close" id="legalModalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="legalModalBody"></div>
   </div>
 </div>
 
@@ -1181,7 +1465,14 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
      거주지·혼인상태·설문 답변 원문 같은 개인정보/식별정보는 절대 보내지 않는다.
      gtag.js가 애드블록 등으로 차단·미로드되어도 예외가 나지 않도록 try/catch로 감싼다. */
   function vpTrack(name, params){
-    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (_) {}
+    try {
+      if (typeof window.gtag === 'function') {
+        const p = utmParams();
+        const src = params || {};
+        for (const k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) p[k] = src[k]; }
+        window.gtag('event', name, p);
+      }
+    } catch (_) {}
   }
   function vpOnce(key){
     try {
@@ -1353,7 +1644,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
         (plan
           ? (plan.key === "pilot_free"
               ? '<p class="revisit-plan">창립 1기 · 첫 매칭 1회 무료</p>' +
-                '<p class="revisit-local-note" style="margin-top:4px">보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환 · 실제 결제는 매니저 안내 후 진행돼요.</p>'
+                '<p class="revisit-local-note" style="margin-top:4px">보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급 · 실제 결제는 매니저 안내 후 진행돼요.</p>'
               : '<p class="revisit-plan">' + esc(plan.name) + '<small>' + esc(plan.price) + '</small></p>' +
                 '<p class="revisit-local-note" style="margin-top:4px">' + esc(plan.per || "부가세 포함") + ' · 실제 결제는 매니저 안내 후 진행돼요.</p>')
           : '<p class="revisit-plan">-</p>') +
@@ -1399,9 +1690,128 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     document.body.classList.remove("on-step-2");
     const cta = $("#ctaBar");
     if(cta) cta.hidden = true;
+    syncLandCta();
     syncRevisitBanner();
     try{ window.scrollTo({ top: 0, behavior: "auto" }); }catch(e){}
   }
+
+
+  /* ── 랜딩(첫 화면) 하단 고정 CTA 표시·숨김 ─────────────────────
+     첫 화면(step 1 · 테스트 시작 전 view1 === "gate" · 재방문 아님)에서만 표시한다.
+     테스트 진행 중 · 결과 · 2·3단계에서는 숨겨 기존 #ctaBar와 겹치지 않는다. */
+  function syncLandCta(){
+    const onLanding = state.step === 1 && state.view1 === "gate" && !state.revisit;
+    const bar = $("#landCta");
+    if(bar) bar.hidden = !onLanding;
+    document.body.classList.toggle("on-landing", onLanding);
+    const landing = $("#landing");
+    if(landing && state.step === 1){
+      landing.hidden = (state.view1 === "quiz" || state.view1 === "report");
+    }
+  }
+
+  /* ── UTM 파라미터 보존 (채널별 전환 측정) ───────────────────────
+     URL의 utm_source · utm_medium · utm_campaign 을 sessionStorage에 저장하고,
+     GA4 veripair_ 이벤트에 source · medium · campaign 을 함께 보낸다.
+     개인정보·입력값은 절대 GA4로 보내지 않으며, UTM 값도 영문·숫자·일부 기호만 남긴다. */
+  const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
+  const UTM_STORE = { utm_source: "vp.utm.source", utm_medium: "vp.utm.medium", utm_campaign: "vp.utm.campaign" };
+  function cleanUtm(v){
+    return String(v || "").replace(/[^A-Za-z0-9._\-]/g, "").slice(0, 48);
+  }
+  function captureUtm(){
+    let q = "";
+    try{ q = String(location.search || ""); }catch(e){ return; }
+    if(!q) return;
+    const params = {};
+    q.replace(/^\?/, "").split("&").forEach(function(pair){
+      const i = pair.indexOf("=");
+      if(i < 0) return;
+      let k = pair.slice(0, i);
+      try{ k = decodeURIComponent(k); }catch(e){}
+      if(UTM_KEYS.indexOf(k) === -1) return;
+      let val = "";
+      try{ val = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, " ")); }catch(e){ val = ""; }
+      params[k] = cleanUtm(val);
+    });
+    UTM_KEYS.forEach(function(k){
+      if(Object.prototype.hasOwnProperty.call(params, k)){
+        if(params[k]) store.set(UTM_STORE[k], params[k]); else store.del(UTM_STORE[k]);
+      }
+    });
+  }
+  function utmParams(){
+    const out = {};
+    const src = store.get(UTM_STORE.utm_source);
+    const med = store.get(UTM_STORE.utm_medium);
+    const camp = store.get(UTM_STORE.utm_campaign);
+    if(src) out.source = src;
+    if(med) out.medium = med;
+    if(camp) out.campaign = camp;
+    return out;
+  }
+
+  /* ── 이용약관 · 개인정보처리방침 (파일럿 1기 운영 기준) ────────── */
+  const LEGAL_DOCS = {
+    terms: {
+      title: "이용약관",
+      html:
+        '<p class="modal-lead">파일럿 1기 운영 기준으로 작성했습니다. 정식 유료 전환 전 변호사 검토를 거쳐 확정·게시합니다.</p>' +
+        '<h3>제1조 (목적 · 서비스 성격)</h3>' +
+        '<p>베리페어(VeriPair, 이하 "서비스")는 결혼을 전제로 한 국내결혼중개업이 아닌, 서류·사진 인증을 마친 회원 간의 연애·만남을 돕는 <b>소개팅·소셜 매칭 서비스</b>입니다. 서비스는 만남의 기회를 연결하는 역할이며, 만남의 성사나 결과를 보증하지 않습니다.</p>' +
+        '<h3>제2조 (파일럿 1기 운영)</h3>' +
+        '<ul>' +
+          '<li>창립 1기 회원에게는 공식 서류 인증과 실물 사진 인증을 모두 완료한 경우 <b>첫 매칭 1회를 무료</b>로 제공합니다.</li>' +
+          '<li>노쇼 방지 보증금 20,000원은 실제 만남 출석이 확인되면 <b>100% 환급</b>합니다.</li>' +
+          '<li>첫 만남 이후 2회차부터는 안내한 등급 요금제(베이직·클래식·블랙)가 적용됩니다. 요금은 매칭 제안에 동의한 뒤에만 결제하며 자동으로 결제되지 않습니다.</li>' +
+        '</ul>' +
+        '<h3>제3조 (가입 · 인증)</h3>' +
+        '<p>신청 정보는 사실이어야 하며, 1차(최근 얼굴 사진 1장 · 신분증 주민번호 뒷자리 가림)와 2차(혼인관계증명서 · 재직증명서 또는 건강보험 자격득실확인서, 사업자·프리랜서는 사업자등록증 또는 소득금액증명원) 서류 확인을 거칩니다. 허위 서류나 타인 명의로 제출한 경우 이용이 제한될 수 있습니다. 본인 확인이 끝난 서류 원본은 확인 후 원본 즉시 파기하며, 회원 탈퇴 · 삭제 요청 시 기록을 즉시 삭제합니다.</p>' +
+        '<h3>제4조 (매칭 진행)</h3>' +
+        '<p>매니저가 선호도 테스트 결과와 프로필을 확인해 상대를 제안하고, 양쪽 모두 수락하면 만남 일정을 조율합니다. 매칭 미제안 · 상대 취소 시 보증금 100% 환급 및 무료 매칭 기회가 유지됩니다.</p>' +
+        '<h3>제5조 (취소 · 환불)</h3>' +
+        '<ul>' +
+          '<li>매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 또는 상대 거절 · 서류 불일치로 무산된 경우 <b>100% 환불</b> (확인일 기준 3영업일 이내 처리)</li>' +
+          '<li>상대방 프로필 소개 · 연락처 교환 등 매칭 용역 개시 후 본인 변심, 당일 노쇼는 환불되지 않습니다.</li>' +
+          '<li>첫 매칭 보증금 20,000원은 실제 만남 출석 확인 시 100% 환급합니다.</li>' +
+        '</ul>' +
+        '<h3>제6조 (안전한 만남)</h3>' +
+        '<p>첫 만남은 공개된 장소에서 진행해 주세요. 상대가 취소하거나 노쇼한 경우 보증금 100% 환급과 무료 매칭 기회를 유지합니다.</p>' +
+        '<h3>제7조 (약관 변경 · 문의)</h3>' +
+        '<p>약관이 바뀌면 이 페이지에 게시합니다. 문의는 1:1 오픈채팅으로 남겨 주시면 보통 24시간 이내 답변드립니다.</p>' +
+        '<p class="modal-foot">운영: 베리페어 운영팀 (창립 1기 파일럿) · 정식 유료 전환 전 사업자 정보(상호·대표자·사업자등록번호·주소)를 확정해 게시하며, 전자계약서와 약관은 변호사 검토를 거쳐 확정합니다.</p>'
+    },
+    privacy: {
+      title: "개인정보처리방침",
+      html:
+        '<p class="modal-lead">파일럿 1기 운영 기준으로 작성했습니다. 정식 유료 전환 전 변호사 검토를 거쳐 확정·게시합니다.</p>' +
+        '<h3>1. 수집하는 항목</h3>' +
+        '<ul>' +
+          '<li><b>신청 항목</b>: 성별 · 연령대 · 키 구간 · 체형/몸무게 구간 · MBTI · 직군 · 학력 · 연봉 구간 · 자산 구간 · 주거 · 거주 지역 · 이동 가능 범위 · 혼인 상태 · 선호도 테스트 결과 · 희망 상대 조건(희망 키 포함) · 선택한 플랜 · 동의 여부</li>' +
+          '<li><b>선택 항목</b>: 한 줄 자기 PR, 외모 자가평가, 직장·학교명, 소개 카드 연봉·자산 표시 여부</li>' +
+          '<li><b>인증 자료</b>(카카오톡 1:1 제출): 얼굴 사진 · 전신 사진(선택), 신분증(주민번호 뒷자리 가림), 혼인관계증명서, 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원)</li>' +
+          '<li>이름 · 전화번호 · 주민등록번호는 이 페이지에서 받지 않습니다.</li>' +
+        '</ul>' +
+        '<h3>2. 수집 · 이용 목적</h3>' +
+        '<p>선호도 테스트 결과 확인, 매니저 맞춤 매칭 제안, 신원 · 혼인 · 직장 확인, 신청 접수 및 상담 안내에만 사용합니다.</p>' +
+        '<h3>3. 보관 기간 · 파기</h3>' +
+        '<ul>' +
+          '<li>매칭 프로필: 회원 유지 기간(탈퇴 시까지)</li>' +
+          '<li>본인 확인이 끝난 서류 원본: 확인 후 즉시 파기</li>' +
+          '<li>마스킹된 증빙 서류 사본 · 인증 사진: 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기</li>' +
+          '<li>탈퇴 · 삭제 요청 시 즉시 파기</li>' +
+        '</ul>' +
+        '<h3>4. 제3자 제공 · 처리위탁</h3>' +
+        '<p>법령에 근거한 경우를 제외하고 제3자에게 제공하지 않습니다. 신청 내용은 Google Forms/Sheets(Google LLC, 미국)로 전송 · 보관됩니다. 소개 카드는 양쪽 동의 후 매니저가 1:1로 전달하고, 사진은 워터마크를 넣어 별도로 공개합니다.</p>' +
+        '<h3>5. 공개 범위</h3>' +
+        '<p>상대에게 보이는 항목 · 매니저만 보는 항목 · 인증에만 쓰는 항목은 페이지의 공개 범위 표와 같습니다. 정확한 회사명 · 학교명 · 연락처 · 원본 서류는 상대에게 보이지 않습니다.</p>' +
+        '<h3>6. 이용자의 권리</h3>' +
+        '<p>언제든지 1:1 오픈채팅으로 본인 정보의 열람 · 정정 · 삭제를 요청할 수 있으며, 요청 시 지체 없이 처리합니다.</p>' +
+        '<h3>7. 문의</h3>' +
+        '<p>베리페어 운영팀 (창립 1기 파일럿) · <a class="kv-link" href="https://open.kakao.com/o/s2nsVw2i" target="_blank" rel="noopener noreferrer">1:1 오픈채팅</a> (보통 24시간 이내 답변)</p>' +
+        '<p class="modal-foot">정식 유료 전환 전 사업자 정보와 개인정보 보호책임자 · 처리방침을 확정해 게시합니다.</p>'
+    }
+  };
 
   /* ── 인라인 아이콘 ─────────────────────── */
   const ICON = {
@@ -1787,20 +2197,20 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   const FLOW_STEPS = [
     { num: "①", title: "1차 · 1:1 카톡 사진·신분증 전달 (신청 직후)", desc: "카카오톡 1:1 오픈채팅으로 최근 얼굴 사진 1장과 신분증(주민번호 뒷자리 가림)만 편하게 보내면 돼요. 전신 사진 1장은 선택이에요." },
     { num: "②", title: "2차 · 양쪽 OK 후 서류 확인 (만남 확정 직전)", desc: "서로 만날 의사가 확인되면 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원) 마스킹 사본을 확인해요." },
-    { num: "③", title: "확정 전 · 노쇼 방지 보증금 20,000원 입금", desc: "2차 서류 확인이 끝나고 만남이 확정되기 직전에 보증금 20,000원을 입금해요. 실제 만남에 출석하면 전액 환급(또는 크레딧 전환)돼요." },
+    { num: "③", title: "확정 전 · 노쇼 방지 보증금 20,000원 입금", desc: "2차 서류 확인이 끝나고 만남이 확정되기 직전에 보증금 20,000원을 입금해요. 실제 만남에 출석하면 100% 환급돼요." },
     { num: "④", title: "휴대폰 본인인증 · 개별 약관 동의 · 전자계약 서명(모두싸인 등, 유료 착수 전)", desc: "결제 전 본인 명의 휴대폰으로 인증하고, 아래 개별 동의 4항목을 모두 체크한 뒤 전자계약에 서명해요." },
-    { num: "⑤", title: "1:1 소개·매칭", desc: "창립 1기 첫 매칭 1회는 보증금 20,000원(실제 만남 출석 확인 시 100% 환급/크레딧 전환)으로 무료 진행되고, 2회차부터 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 선택 등급 요금제 1회가 차감돼요." }
+    { num: "⑤", title: "1:1 소개·매칭", desc: "창립 1기 첫 매칭 1회는 보증금 20,000원(실제 만남 출석 확인 시 100% 환급)으로 무료 진행되고, 2회차부터 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 선택 등급 요금제 1회가 차감돼요." }
   ];
   const CONSENTS = [
     { key: "terms", title: "[필수] 이용약관 및 매칭 서비스 범위 동의",
       summary: "베리페어는 검증된 직장인 소개팅·소셜 매칭 서비스이며, 테스트·프로필 세팅은 무료로 가볍게 이용해요.",
-      text: "베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다. 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 소개·매칭을 진행합니다. 서비스 범위는 무료 선호도 테스트(독립 10문항 · 3지선다), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 소개·매칭 제안, 양쪽 동의 시 연락처 교환입니다. 제출 서류는 남녀·등급 공통 최종 인증 기준을 따릅니다. {TIER_DOCS} 1차 확인(신청·오픈채팅 시)은 최근 얼굴 사진 1장과 신분증 사본(주민번호 뒷자리 가림), 양쪽 OK 후 2차 확인은 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원), 2차 서류가 끝난 뒤 만남 확정 직전(확정 전)에는 노쇼 방지 보증금 20,000원(출석 시 전액 환급) 입금으로 진행합니다. 인증 완료 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제합니다. 현재는 파일럿 1기로 운영하며, 창립 1기 혜택으로 공식 서류와 실물 사진 인증을 모두 완료한 회원에게 첫 매칭 1회를 무료(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)로 제공하고, 첫 만남 이후 2회차부터 등급 요금제가 적용됩니다. 정식 유료 전환을 예정하고 있고, 회사는 연애·만남의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
+      text: "베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다. 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 소개·매칭을 진행합니다. 서비스 범위는 무료 선호도 테스트(독립 10문항 · 3지선다), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 소개·매칭 제안, 양쪽 동의 시 연락처 교환입니다. 제출 서류는 남녀·등급 공통 최종 인증 기준을 따릅니다. {TIER_DOCS} 1차 확인(신청·오픈채팅 시)은 최근 얼굴 사진 1장과 신분증 사본(주민번호 뒷자리 가림), 양쪽 OK 후 2차 확인은 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원), 2차 서류가 끝난 뒤 만남 확정 직전(확정 전)에는 노쇼 방지 보증금 20,000원(출석 시 전액 환급) 입금으로 진행합니다. 인증 완료 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제합니다. 현재는 파일럿 1기로 운영하며, 창립 1기 혜택으로 공식 서류와 실물 사진 인증을 모두 완료한 회원에게 첫 매칭 1회를 무료(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급)로 제공하고, 첫 만남 이후 2회차부터 등급 요금제가 적용됩니다. 정식 유료 전환을 예정하고 있고, 회사는 연애·만남의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
     { key: "privacy", title: "[필수] 개인정보·마스킹 증빙 보관·파기 동의",
       summary: "마스킹 증빙 사본은 탈퇴 시 또는 최대 1년까지 암호화 보관 후 즉시 파기해요.",
       text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·체형/몸무게 구간·MBTI·직군·학력·연봉·자산 구간·주거·거주 지역·만남 이동 가능 범위, 선택 입력한 혼인 상태·희망 상대 조건·희망 상대 키·직장·학교 이름·외모 자가평가·소개 카드 공개 범위)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. {DOC_RULE} 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. {TIER_DOCS} 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 최근 얼굴 사진 1장과 신분증 사본(주민번호 뒷자리 가림), 전신 사진 1장(선택)은 카카오톡 1:1 오픈채팅으로만 제출하며, 미인증 화면에는 블러 처리해 노출합니다. 인증을 완료한 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제하고, 원본은 양쪽 동의 후 카톡 1:1로만 전달합니다(캡처 방지 워터마크 권장)." },
     { key: "fee", title: "[필수] 횟수 차감·이월·단계별 취소·환불 기준 동의",
       summary: "만남 1회 = 양쪽 수락 및 실제 약속 확정 시 1회 차감 · 상대 거절은 미차감 · 착수 전 7일 이내 100% 환불.",
-      text: "테스트·1차 제안은 무료입니다. 이용 요금(부가세 포함, 3단계 횟수제): 베이직 1회 79,000원 / 3회권 210,000원(회당 70,000원) · 클래식 1회 159,000원 / 3회권 420,000원(회당 140,000원) · 블랙·노블레스 1회 350,000원~ / 3회권 950,000원~(회당 약 316,000원~ · 비공개 1:1 상담). 창립 1기 혜택: 파일럿 1기(창립 1기)는 공식 서류와 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회가 무료이며, 노쇼 방지 보증금 20,000원이 발생합니다(실제 만남 출석 확인 시 100% 환급 또는 크레딧 전환). 첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용됩니다. {TIER_DOCS} 차감·이월: 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감 · 프로필 단순 제안·열람, 상대 거절, 서류 불일치는 차감 없음 · 제안은 드렸으나 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 이월 없음 · 매니저 측 제안 부족으로 성사되지 못한 횟수만 익월 자동 이월 또는 비례 환불. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." },
+      text: "테스트·1차 제안은 무료입니다. 이용 요금(부가세 포함, 3단계 횟수제): 베이직 1회 79,000원 / 3회권 210,000원(회당 70,000원) · 클래식 1회 159,000원 / 3회권 420,000원(회당 140,000원) · 블랙·노블레스 1회 350,000원~ / 3회권 950,000원~(회당 약 316,000원~ · 비공개 1:1 상담). 창립 1기 혜택: 파일럿 1기(창립 1기)는 공식 서류와 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회가 무료이며, 노쇼 방지 보증금 20,000원이 발생합니다(실제 만남 출석 확인 시 100% 환급). 첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용됩니다. {TIER_DOCS} 차감·이월: 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감 · 프로필 단순 제안·열람, 상대 거절, 서류 불일치는 차감 없음 · 제안은 드렸으나 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 이월 없음 · 매니저 측 제안 부족으로 성사되지 못한 횟수만 익월 자동 이월 또는 비례 환불. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." },
     { key: "safety", title: "[필수] 서류 확인 한계·허위 서류 책임·공개장소 만남 안전 고지 확인",
       summary: "서류는 제출 시점 기준 확인 · 허위 서류는 즉시 영구 제명·환불 불가 · 만남은 공개된 장소에서.",
       text: "회사는 공식 발급 서류를 제출 시점 기준으로 확인하며, 제3자 발급 기관의 위·변조 여부까지 100% 확인할 수 없습니다. 서류를 위·변조·도용하거나 기혼 사실을 은폐한 것이 확인되면 즉시 영구 제명되고 환불되지 않으며, 민사상·형사상 책임은 회원 본인에게 있습니다. 만남은 공개된 장소에서 진행하고 개인 간 직거래·금전 요구는 금지합니다. 당사자 간 분쟁·불법행위에 대해 회사는 고의·중대한 과실이 없는 한 법적 책임을 지지 않으며, 매니저는 신고 접수·사실 확인 등 주의의무를 다합니다." }
@@ -1813,7 +2223,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
      서류 기준은 남녀·등급 공통 최종 인증 기준(1차 2종 · 2차 2종 · 선택 1종 · 확정 전 보증금)이 적용된다. */
   const PLAN_TIERS = [
     { id: "pilot", free: true, name: "창립 1기 · 첫 매칭 1회 무료 (보증금 20,000원 · 출석 시 환급)", tag: "기본 · 추천",
-      desc: "파일럿 1기 첫 신청자 전용 · 보증금 20,000원은 실제 만남 출석 확인 시 100% 환급/크레딧 전환 · 남녀·등급 공통 최종 인증 기준",
+      desc: "파일럿 1기 첫 신청자 전용 · 보증금 20,000원은 실제 만남 출석 확인 시 100% 환급 · 남녀·등급 공통 최종 인증 기준",
       options: [
         { key: "pilot_free", label: "첫 매칭 1회 무료로 시작하기", price: "무료", per: "보증금 20,000원 · 출석 시 환급", name: "창립 1기 · 첫 매칭 1회 무료 (보증금 20,000원 · 출석 시 환급)", form: "창립 1기 첫 매칭 1회 무료 (보증금 2만원·출석 시 환급)" }
       ] },
@@ -2022,7 +2432,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     return '<div class="doc-list"><div class="doc doc-fixed" role="note">' +
       '<span class="doc-txt">' +
         '<span class="doc-name">노쇼 방지 보증금 20,000원 입금 <em>확정 전</em></span>' +
-        '<span class="doc-desc">2차 서류 확인이 끝나고 만남 확정 직전에 입금 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환</span>' +
+        '<span class="doc-desc">2차 서류 확인이 끝나고 만남 확정 직전에 입금 · 실제 만남 출석 확인 시 100% 환급</span>' +
       '</span>' +
     '</div></div>';
   }
@@ -2077,7 +2487,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   function pilotOfferHTML(){
     return '<div class="pilot-offer" role="note" aria-label="창립 1기 첫 1회 혜택">' +
       '<div class="pilot-offer-top"><span class="pilot-offer-badge">창립 1기 첫 1회 혜택</span><b class="pilot-offer-title">창립 1기 전용 · 첫 매칭 1회 무료</b></div>' +
-      '<p class="pilot-offer-cond">공식 서류 + 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회 무료 <span class="pilot-offer-dep">(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)</span></p>' +
+      '<p class="pilot-offer-cond">공식 서류 + 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회 무료 <span class="pilot-offer-dep">(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급)</span></p>' +
       '<p class="pilot-offer-next">첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용돼요.</p>' +
     '</div>';
   }
@@ -2096,7 +2506,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       '<ul class="trust-list">' +
         '<li><b>1차 필수</b><span>최근 얼굴 사진 1장 + 신분증(주민번호 뒷자리 가림)</span></li>' +
         '<li><b>2차 필수</b><span>혼인관계증명서 + 재직증명서 또는 건강보험 자격득실확인서</span></li>' +
-        '<li><b>확정 전</b><span>노쇼 방지 보증금 2만 원 · 실제 만남 출석 확인 후 100% 환급 또는 크레딧 전환</span></li>' +
+        '<li><b>확정 전</b><span>노쇼 방지 보증금 2만 원 · 실제 만남 출석 확인 후 100% 환급</span></li>' +
       '</ul>' +
       '<p class="trust-dep">인증 완료 시 첫 매칭 1회 무료 · 2회차부터 선택 등급 요금제 적용 · 매칭 미제안·상대 취소 시 보증금 100% 환급 및 무료 매칭 기회 유지</p>' +
     '</div>';
@@ -2112,7 +2522,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
         '<li><i>3</i>매니저 매칭 제안</li>' +
         '<li><i>4</i>양쪽 수락 후 일정 조율</li>' +
       '</ol>' +
-      '<p>첫 매칭은 인증 완료 시 무료입니다. 노쇼 방지 보증금 2만 원은 실제 만남 출석 확인 후 환급 또는 크레딧으로 전환됩니다.</p>' +
+      '<p>첫 매칭은 인증 완료 시 무료입니다. 노쇼 방지 보증금 2만 원은 실제 만남 출석 확인 후 100% 환급됩니다.</p>' +
     '</div>';
   }
   function visibilityTableHTML(){
@@ -2171,7 +2581,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
         '<dt>문의</dt><dd><a href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">1:1 오픈채팅 (보통 24시간 이내 답변)</a></dd>' +
         '<dt>서류 확인</dt><dd>매니저 단독 열람</dd>' +
         '<dt>보관·파기</dt><dd>본인 확인 후 원본 즉시 파기, 탈퇴·종료 요청 시 기록 삭제</dd>' +
-        '<dt>보증금 환급</dt><dd>실제 만남 출석 확인 후 환급 또는 크레딧 전환</dd>' +
+        '<dt>보증금 환급</dt><dd>실제 만남 출석 확인 후 100% 환급</dd>' +
         '<dt>매칭 미제안·상대 취소</dt><dd>보증금 100% 환급 및 무료 매칭 기회 유지</dd>' +
       '</dl>' +
       '<p class="pn-foot">정식 유료 전환 전 사업자 정보·이용약관·개인정보처리방침을 확정 게시하고, 전자계약서와 약관은 변호사 검토를 거쳐 확정합니다.</p>';
@@ -2186,10 +2596,14 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
        "매칭 미제안·상대 취소 시 <b>보증금 100% 환급 및 무료 매칭 기회가 유지</b>돼요. 매니저 측 제안 부족으로 성사되지 못한 횟수는 익월 자동 이월 또는 비례 환불되고, 상대방 거절·서류 불일치도 차감 없음이에요."],
       ["상대가 취소하거나 노쇼하면 보증금은 어떻게 되나요?",
        "상대가 취소하거나 노쇼해서 만남이 무산되면 <b>보증금 100%를 환급</b>하고 무료 매칭 기회를 유지해요. 반대로 본인이 당일 노쇼한 경우에는 환불되지 않고 재매칭이 제한돼요."],
-      ["2회차 요금은 언제부터 발생하나요?",
-       "첫 매칭 1회는 인증을 완료하면 무료이고, <b>첫 만남 이후 2회차부터</b> 선택하신 등급 요금제(베이직/클래식/블랙)가 적용돼요. 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감돼요."],
+      ["2회차 요금은 얼마이고 언제부터 발생하나요?",
+       "첫 매칭 1회는 인증을 완료하면 무료이고, <b>첫 만남 이후 2회차부터</b> 등급 요금제가 적용돼요. <b>베이직 79,000원(3회권 21만) / 클래식 159,000원(3회권 42만) / 블랙·노블레스 350,000원~(3회권 95만~)</b> — 부가세 포함, 1회 = 양쪽 수락 및 실제 약속 확정 기준이에요. <b>자동 결제가 아니며, 매칭 제안에 동의한 뒤에만 결제합니다.</b>"],
       ["탈퇴하면 자료는 언제 삭제되나요?",
-       "탈퇴·삭제 요청 시 <b>즉시 파기</b>해요. 본인 확인이 끝난 원본은 즉시 파기하고, 마스킹 증빙 사본은 동의하신 대로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기해요."]
+       "탈퇴·삭제 요청 시 <b>즉시 파기</b>해요. 본인 확인이 끝난 원본은 즉시 파기하고, 마스킹 증빙 사본은 동의하신 대로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기해요."],
+      ["결혼 전제 서비스인가요?",
+       "아니요. 결혼을 전제로 한 국내결혼중개업이 아닌, <b>검증된 분들 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스</b>입니다."],
+      ["문의하면 언제 답변을 받을 수 있나요?",
+       "1:1 오픈채팅으로 남겨 주시면 <b>보통 24시간 이내</b> 답변드립니다."]
     ];
     return '<div class="faq-list">' + items.map(function(it, i){
       return '<details class="faq-item" data-faq="' + (i + 1) + '"><summary>' + it[0] + '</summary><p>' + it[1] + '</p></details>';
@@ -2208,6 +2622,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
         '<ul class="price-list">' +
           '<li><span>테스트 · 1차 제안</span><b>무료</b></li>' +
         '</ul>' +
+        '<p class="pricing-nobill" role="note">자동으로 결제되지 않습니다 · 매칭 제안에 동의한 뒤 결제합니다</p>' +
         planTiersHTML() +
         '<p class="fine fine-left">인증 기준: 남녀·등급 공통 — 1차 최근 얼굴 사진 1장 · 신분증(뒷자리 가림) / 선택 전신 사진 1장 / 2차 혼인관계증명서 · 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서: 사업자등록증 또는 소득금액증명원) / 확정 전 노쇼 방지 보증금 20,000원(출석 시 전액 환급)</p>' +
         '<p class="fine fine-left">플랜(1회 / 3회권)은 접수 후 매니저 안내 단계에서 확정하며, 실제 결제는 아직 이뤄지지 않아요.</p>' +
@@ -2279,7 +2694,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
           '<ul>' +
             '<li><b>100% 환불</b> — 매칭 착수 전(상대방 프로필 소개 전) <b>7일 이내</b> 취소 요청 시</li>' +
             '<li><b>100% 환불</b> — 상대방 거절 또는 상대방 서류 불일치/미제출로 매칭이 무산된 경우</li>' +
-            '<li><b>보증금 100% 환급</b> — 창립 1기 첫 매칭 보증금 20,000원은 실제 만남 출석 확인 시 전액 환급 또는 크레딧으로 전환</li>' +
+            '<li><b>보증금 100% 환급</b> — 창립 1기 첫 매칭 보증금 20,000원은 실제 만남 출석 확인 시 100% 환급</li>' +
             '<li>환불 처리는 확인일 기준 <b>3영업일 이내</b></li>' +
             '<li><b>환불 불가</b> — 상대방 프로필 소개 · 연락처 교환 등 매칭 용역 개시 후 본인 변심</li>' +
             '<li><b>환불 불가</b> — 당일 노쇼 (재매칭 제한)</li>' +
@@ -2316,6 +2731,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
           '<button type="button" class="btn btn-primary' + (canSubmit() ? " is-ready" : "") + '" id="verifyCta" data-act="verify-submit"' + (submitState === "sending" ? " disabled" : "") + '>' + (submitState === "sending" ? "접수 중…" : (submitState === "fail" ? "다시 보내기" : "매칭 신청 접수하기")) + ' ' + ICON.arrow + '</button>' +
           '<p class="verify-note" id="verifyNote">' + (submitState === "fail" ? "전송에 실패했어요. 잠시 후 다시 눌러 주세요." : verifyNoteText()) + '</p>' +
           '<p class="verify-legal verify-service-notice" id="verifyServiceNotice">베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다.</p>' +
+          '<p class="verify-nobill" role="note">자동으로 결제되지 않습니다 · 매칭 제안에 동의한 뒤 결제합니다</p>' +
           '<p class="verify-legal">정식 유료 매칭 전 전자계약서와 약관은 변호사 검토를 거쳐 확정됩니다.</p>' +
         '</div>';
     }
@@ -2410,44 +2826,31 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   }
 
   function renderGate(dir){
-    quizView.hidden = false;
+    /* 랜딩(첫 화면)을 보여 준다. 테스트 시작 전에는 quizView · reportView를 숨긴다. */
+    const landing = $("#landing");
+    if(landing) landing.hidden = false;
+    quizView.hidden = true;
     reportView.hidden = true;
     const gbar = $("#quizGenderBar");
     if(gbar) gbar.hidden = true;
-    const anim = dir === "forward" ? " enter-f" : (dir === "back" ? " enter-b" : "");
-    $("#qCount").textContent = "0 / " + QUIZ_TOTAL;
-    $("#qTheme").textContent = "시작";
-    const fill = $("#qbarFill");
-    if(fill) fill.style.width = "0%";
-    const qbar = $("#qbar");
-    if(qbar) qbar.setAttribute("aria-valuenow", "0");
-
-    quizStage.innerHTML =
-      '<article class="paper quiz-card gate-card' + anim + '" id="gateCard">' +
-        '<h2 class="gate-title">내 취향 테스트</h2>' +
-        '<p class="gate-sub">30~45초 · 10문항, 답을 고르면 바로 넘어가요</p>' +
-        '<div class="gate-opts">' +
-          '<button type="button" class="gate-btn" data-gender="남성">' +
-            '<span class="gate-btn-txt"><span class="gate-btn-label">남성</span><span class="gate-btn-desc">남성 맞춤 질문으로 시작</span></span>' +
-            '<span class="gate-btn-arrow" aria-hidden="true">' + ICON.arrow + '</span>' +
-          '</button>' +
-          '<button type="button" class="gate-btn" data-gender="여성">' +
-            '<span class="gate-btn-txt"><span class="gate-btn-label">여성</span><span class="gate-btn-desc">여성 맞춤 질문으로 시작</span></span>' +
-            '<span class="gate-btn-arrow" aria-hidden="true">' + ICON.arrow + '</span>' +
-          '</button>' +
-        '</div>' +
-        '<p class="gate-note">성별을 고르면 2단계 프로필의 키 구간·체형/몸무게 칩도 자동으로 맞춰져요</p>' +
-      '</article>';
-
+    quizStage.innerHTML = "";
     const back = $("#qBack");
     if(back) back.disabled = true;
     const hint = $("#qHint");
     if(hint) hint.textContent = "성별을 고르면 맞춤 질문이 시작돼요";
+    const qCount = $("#qCount"); if(qCount) qCount.textContent = "0 / " + QUIZ_TOTAL;
+    const qTheme = $("#qTheme"); if(qTheme) qTheme.textContent = "시작";
+    const fill = $("#qbarFill"); if(fill) fill.style.width = "0%";
+    const qbar = $("#qbar"); if(qbar) qbar.setAttribute("aria-valuenow", "0");
+    syncLandCta();
   }
 
   function renderQuiz(dir){
+    const landing = $("#landing");
+    if(landing) landing.hidden = true;
     quizView.hidden = false;
     reportView.hidden = true;
+    syncLandCta();
     const g = quizGender();
     const qs = quizQuestions(g || "남성");
     const p = quizGet();
@@ -2634,8 +3037,11 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
 
     const toastEl = $("#toast");
     if(toastEl) toastEl.classList.remove("show");
+    const landing = $("#landing");
+    if(landing) landing.hidden = true;
     quizView.hidden = true;
     reportView.hidden = false;
+    syncLandCta();
     reportView.innerHTML =
       '<article class="paper report-card">' +
         '<div class="report-top">' +
@@ -3216,14 +3622,82 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       /* GA4: 3단계 매칭 제안 진입 (세션 1회) */
       if(vpOnce("vp.ga.step3")) vpTrack("veripair_step3_enter");
     }
+    syncLandCta();
     syncRevisitBanner();
     if(!opts.noScroll){
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     }
   }
 
+  function startQuizAs(val){
+    if(val !== "남성" && val !== "여성") return;
+    store.set(K.gender, val);
+    if(vpOnce("vp.ga.test_start")) vpTrack("veripair_test_start", { gender: val === "남성" ? "male" : "female" });
+    state.view1 = "quiz";
+    state.quizIdx = 0;
+    renderQuiz("forward");
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
   /* ── 이벤트 연결 ────────────────────────── */
   function bindEvents(){
+    // 랜딩 하단 고정 CTA → 남/여 시작 카드로 부드럽게 이동 + 하이라이트
+    const landCtaBtn = $("#landCtaBtn");
+    if(landCtaBtn){
+      landCtaBtn.addEventListener("click", function(){
+        const grid = $("#startCards");
+        if(!grid) return;
+        try{ grid.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }catch(e){}
+        grid.classList.remove("is-flash");
+        void grid.offsetWidth;
+        grid.classList.add("is-flash");
+        setTimeout(function(){ grid.classList.remove("is-flash"); }, 1400);
+        if(typeof vpTrack === "function") vpTrack("veripair_landing_cta_click");
+      });
+    }
+    // 랜딩 FAQ · 접이식 섹션 열기 (GA4 익명 이벤트 · 답변 내용은 보내지 않음)
+    const landingEl = $("#landing");
+    if(landingEl){
+      landingEl.addEventListener("click", function(e){
+        const faqSum = e.target.closest ? e.target.closest(".faq-item > summary") : null;
+        if(faqSum && typeof vpTrack === "function"){ vpTrack("veripair_faq_open"); return; }
+        const foldSum = e.target.closest ? e.target.closest(".land-fold > summary") : null;
+        if(foldSum && typeof vpTrack === "function") vpTrack("veripair_landing_fold_open");
+      });
+    }
+    // 이용약관 · 개인정보처리방침 인페이지 모달
+    const legalModal = $("#legalModal");
+    const legalSheet = $("#legalSheet");
+    const legalTitle = $("#legalModalTitle");
+    const legalBody = $("#legalModalBody");
+    let legalReturnFocus = null;
+    function openLegal(key){
+      if(!legalModal || !LEGAL_DOCS[key]) return;
+      legalReturnFocus = document.activeElement;
+      legalTitle.textContent = LEGAL_DOCS[key].title;
+      legalBody.innerHTML = LEGAL_DOCS[key].html;
+      legalBody.scrollTop = 0;
+      legalModal.hidden = false;
+      document.body.classList.add("modal-open");
+      if(typeof vpTrack === "function") vpTrack("veripair_legal_open", { doc: key });
+      try{ legalSheet.focus(); }catch(e){}
+    }
+    function closeLegal(){
+      if(!legalModal || legalModal.hidden) return;
+      legalModal.hidden = true;
+      document.body.classList.remove("modal-open");
+      if(legalReturnFocus && legalReturnFocus.focus){ try{ legalReturnFocus.focus(); }catch(e){} }
+      legalReturnFocus = null;
+    }
+    document.addEventListener("click", function(e){
+      const lb = e.target.closest ? e.target.closest("[data-legal]") : null;
+      if(lb){ e.preventDefault(); openLegal(lb.dataset.legal); return; }
+      if(e.target && e.target.id === "legalModalClose"){ closeLegal(); return; }
+      if(legalModal && e.target === legalModal){ closeLegal(); }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" || e.keyCode === 27) closeLegal();
+    });
     const shareFooterBtn = $("#shareBtnFooter");
     if(shareFooterBtn){
       shareFooterBtn.addEventListener("click", function(){
@@ -3276,22 +3750,12 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       });
     }
 
-    // STEP 1 · 시작 카드(성별 선택) + 문항 선택
-    quizStage.addEventListener("click", function(e){
-      const gbtn = e.target.closest ? e.target.closest(".gate-btn[data-gender]") : null;
-      if(gbtn){
-        const val = gbtn.dataset.gender;
-        if(val !== "남성" && val !== "여성") return;
-        store.set(K.gender, val);
-        if(vpOnce("vp.ga.test_start")) vpTrack("veripair_test_start", { gender: val === "남성" ? "male" : "female" });
-        state.view1 = "quiz";
-        state.quizIdx = 0;
-        renderQuiz("forward");
-        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-        return;
-      }
+    // STEP 1 · 랜딩 시작 카드(성별 선택) + 문항 선택
+    document.addEventListener("click", function(e){
+      const gbtn = e.target.closest ? e.target.closest(".start-card[data-gender], .gate-btn[data-gender]") : null;
+      if(gbtn){ startQuizAs(gbtn.dataset.gender); return; }
       const opt = e.target.closest ? e.target.closest(".opt, .opt-c") : null;
-      if(opt) onOptClick(opt);
+      if(opt && quizStage.contains(opt)) onOptClick(opt);
     });
     const qBack = $("#qBack");
     if(qBack){
@@ -3432,6 +3896,11 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   function init(){
     // 1단계에 들어오면 항상 '남성 / 여성' 시작 카드부터 연다.
     // 기존에 저장된 값(프로필·이전 답변)은 지우지 않고 그대로 둔다.
+    captureUtm();
+    const lVis = $("#landingVisTable");
+    if(lVis) lVis.innerHTML = visibilityTableHTML();
+    const lFaq = $("#landingFaq");
+    if(lFaq) lFaq.innerHTML = faqHTML();
     state.view1 = "gate";
     state.quizIdx = 0;
     bindEvents();
