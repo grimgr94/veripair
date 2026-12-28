@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>베리페어 (VeriPair) — 선호도 테스트</title>
-<meta name="description" content="베리페어(VeriPair) — 검증된 직장인 소개팅·소셜 매칭. 독립 10문항 3지선다 취향 테스트로 핵심 취향 요약을 확인하고 30초 프로필을 세팅해 보세요. 창립 1기 전용 · 첫 매칭 1회 무료(공식 서류 + 실물 사진 인증 완료 회원) · 인증 완료 회원 전용, 결제 전 1:1 카톡으로 상대 사진 맛보기 확인 후 수락·결제 · 베이직 1회 79,000원 / 3회권 210,000원 · 클래식 1회 159,000원 / 3회권 420,000원 · 블랙 1회 350,000원~ / 3회권 950,000원~ (부가세 포함). 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다.">
-<meta property="og:title" content="베리페어 (VeriPair) — 선호도 테스트">
-<meta property="og:description" content="검증된 직장인 소개팅·소셜 매칭. 독립 10문항 3지선다 취향 테스트로 내 핵심 취향을 확인하고 30초 프로필로 매칭 신청까지. 파일럿 1기 신청 접수 중.">
+<title>베리페어 (VeriPair) — 1분 선호도 테스트 · 서울·경기 직장인 창립 1기 모집</title>
+<meta name="description" content="베리페어(VeriPair) — 검증된 직장인 소개팅·소셜 매칭. 서울·경기 직장인 창립 1기 모집 중. 1분 선호도 테스트로 내 이상형 타입을 확인하고, 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다. 이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료(노쇼 방지 보증금 2만 원 · 실제 만남 출석 확인 후 환급). 창립 1기 베이직 1회 79,000원 / 클래식 1회 159,000원 / 블랙 1회 350,000원~ (부가세 포함, 2회차부터). 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다.">
+<meta property="og:title" content="베리페어 (VeriPair) — 1분 선호도 테스트 · 서울·경기 직장인 창립 1기 모집">
+<meta property="og:description" content="서울·경기 직장인 창립 1기 모집 중. 1분 선호도 테스트로 내 이상형 타입을 확인하고, 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다. 이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료(보증금 2만 원 · 출석 시 환급).">
 <meta name="theme-color" content="#1B2332">
 <!-- Google tag (gtag.js) — 베리페어 GA4 익명 퍼널 추적 (G-TLXYF4MR5J · 공개 클라이언트 측정 ID)
      개인정보·식별정보(이름·연락처·나이·직업·키·체형·거주지·혼인상태·설문 답변 원문 등)는 전송하지 않는다. -->
@@ -170,7 +170,7 @@ button:focus-visible, input:focus-visible, a:focus-visible{outline:2px solid var
 /* ── 껍데기 ─────────────────────────────── */
 .shell{max-width:1000px;margin:0 auto;padding:20px 18px calc(44px + env(safe-area-inset-bottom,0px))}
 .narrow{max-width:600px;margin:0 auto}
-body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+body.on-step-2 .shell{padding-bottom:calc(156px + env(safe-area-inset-bottom,0px))}
 .screen{display:none}
 .screen.active{display:block;animation:rise .34s cubic-bezier(.2,.8,.25,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -244,7 +244,18 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .hero-hook{margin:10px 0 0;font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-.015em;color:var(--velvet-ink);word-break:keep-all}
 .hero-hook span{display:inline-block;white-space:nowrap}
 .hero-note{margin:7px 0 0;font-size:12px;font-weight:600;line-height:1.45;letter-spacing:.01em;color:var(--velvet-sub);word-break:keep-all}
-@media (max-width:359px){.hero-hook{font-size:18px}}
+.hero-sub{margin:8px 0 0;max-width:470px;font-size:13px;font-weight:600;line-height:1.55;color:var(--velvet-sub);word-break:keep-all}
+.hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.hero-chip{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:3px 10px;border-radius:99px;border:1px solid rgba(200,169,106,.5);background:rgba(12,18,28,.36);font-size:11.5px;font-weight:700;color:var(--velvet-ink);line-height:1.3;word-break:keep-all}
+.hero-chip svg{width:11px;height:11px;flex:none;color:var(--velvet-gold)}
+.recruit-box{margin:22px auto 0;max-width:600px;padding:14px 15px 12px;border-radius:16px;border:1px solid var(--velvet-line);background:rgba(14,20,32,.42);color:var(--velvet-sub);font-size:12.5px;line-height:1.5}
+.recruit-box h3{margin:0 0 8px;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--velvet-ink);letter-spacing:-.01em}
+.recruit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.recruit-item{min-width:0;padding:9px 10px;border-radius:11px;background:rgba(12,18,28,.32);border:1px solid var(--velvet-line)}
+.recruit-item dt{font-size:10.5px;font-weight:700;color:var(--velvet-gold);letter-spacing:.02em;margin:0}
+.recruit-item dd{margin:2px 0 0;font-size:12.5px;font-weight:700;color:var(--velvet-ink);word-break:keep-all}
+.recruit-note{margin:9px 0 0;font-size:11.5px;line-height:1.5;color:var(--velvet-sub);word-break:keep-all}
+@media (max-width:359px){.hero-hook{font-size:18px}.recruit-grid{grid-template-columns:1fr}}
 .quiz-card{padding:24px 18px 22px}
 .quiz-card.enter-f{animation:qInF .34s cubic-bezier(.2,.8,.25,1) both}
 .quiz-card.enter-b{animation:qInB .34s cubic-bezier(.2,.8,.25,1) both}
@@ -419,6 +430,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .f-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:9px}
 .f-note{font-size:11.5px;font-weight:500;color:var(--ink-2)}
 .f-req{display:inline-flex;align-items:center;margin-left:5px;font-size:10.5px;font-weight:700;line-height:1.4;color:var(--primary-ink);background:var(--primary);border-radius:99px;padding:1px 7px;vertical-align:1px}
+.f-opt{display:inline-flex;align-items:center;margin-left:5px;font-size:10.5px;font-weight:700;line-height:1.4;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line-strong);border-radius:99px;padding:1px 7px;vertical-align:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{
   min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--opt-bg);color:var(--ink);
@@ -430,6 +442,7 @@ body.on-step-2 .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px
 .chip.is-sel::before{content:"✓";font-size:12.5px;font-weight:700;line-height:1}
 .chips.is-missing .chip{border-color:#B23A2F;box-shadow:0 0 0 2px rgba(178,58,47,.14)}
 .f-assure{margin:7px 0 0;font-size:12px;font-weight:600;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.f-assure-block{margin:0 0 8px}
 .p2-skip{
   display:flex;align-items:center;width:max-content;max-width:100%;min-height:44px;
   margin:2px 0 -8px auto;padding:6px 2px;border:none;background:none;
@@ -856,12 +869,60 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
 .share-fallback textarea{display:block;width:100%;min-height:52px;padding:8px 10px;border-radius:8px;border:1px solid var(--velvet-line);background:rgba(12,18,28,.42);color:var(--velvet-ink);font:inherit;font-size:12px;line-height:1.5;resize:none;user-select:text;-webkit-user-select:text}
 .site-foot{
   margin:26px auto 0;max-width:600px;padding:16px 4px 4px;border-top:1px solid var(--velvet-line);
-  color:var(--velvet-sub);font-size:11.5px;line-height:1.6;text-align:center;word-break:keep-all;opacity:.95;
+  color:var(--velvet-sub);font-size:12.5px;line-height:1.66;text-align:center;word-break:keep-all;opacity:1;
 }
 .site-foot b{color:var(--velvet-ink);font-weight:700}
-.site-foot p{margin:0 0 4px}
-.site-foot .foot-legal{margin-top:6px;font-size:11px;line-height:1.55;opacity:.92;word-break:keep-all}
-.site-foot .foot-notice{margin:9px auto 10px;max-width:540px;font-size:12px;line-height:1.55;font-weight:700;color:var(--velvet-ink);opacity:.97;word-break:keep-all}
+.site-foot p{margin:0 0 6px}
+.site-foot .foot-legal{margin-top:6px;font-size:11.5px;line-height:1.6;color:var(--velvet-sub);opacity:1;word-break:keep-all}
+.site-foot .foot-notice{margin:9px auto 10px;max-width:540px;font-size:13px;line-height:1.6;font-weight:700;color:var(--velvet-ink);opacity:1;word-break:keep-all}
+/* ── 운영 주체 · 개인정보 안내 (푸터·신청 화면 공용) ── */
+.pilot-notice{margin:12px 0 0;padding:12px 14px;border-radius:14px;border:1px solid var(--velvet-line);background:rgba(14,20,32,.42);color:var(--velvet-sub);font-size:12px;line-height:1.6;text-align:left;word-break:keep-all}
+.pilot-notice h3{margin:0 0 7px;font-family:var(--serif);font-size:14.5px;font-weight:700;color:var(--velvet-ink);letter-spacing:-.01em}
+.pilot-notice dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;margin:0}
+.pilot-notice dt{font-weight:700;color:var(--velvet-gold);white-space:nowrap}
+.pilot-notice dd{margin:0;color:var(--velvet-ink);font-weight:600}
+.pilot-notice a{color:var(--velvet-gold);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.pilot-notice .pn-foot{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--velvet-line);font-size:11.5px;font-weight:500;line-height:1.55;color:var(--velvet-sub)}
+.paper .pilot-notice{margin:0;border:1px dashed var(--line-strong);background:var(--opt-bg);color:var(--ink-2)}
+.paper .pilot-notice h3{color:var(--ink)}
+.paper .pilot-notice dt{color:var(--gold-ink)}
+.paper .pilot-notice dd{color:var(--ink)}
+.paper .pilot-notice a{color:var(--heading-accent)}
+.paper .pilot-notice .pn-foot{color:var(--ink-2);border-top-color:var(--line-strong)}
+/* ── 3단계 상단 인증·보증금 요약 ── */
+.trust-summary{margin:0 0 14px;padding:13px 14px 12px;border-radius:16px;background:linear-gradient(160deg, rgba(38,49,72,.94) 0%, rgba(15,22,34,.96) 100%);border:1px solid rgba(200,169,106,.62);color:var(--velvet-ink);box-shadow:0 14px 26px -20px rgba(4,8,14,.9)}
+.trust-summary h2{margin:0 0 8px;font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--velvet-gold)}
+.trust-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trust-list li{display:flex;align-items:flex-start;gap:7px;font-size:12px;font-weight:600;line-height:1.5;word-break:keep-all}
+.trust-list li b{flex:none;min-width:48px;color:var(--velvet-gold);font-weight:800}
+.trust-list li span{flex:1;min-width:0;color:var(--velvet-ink)}
+.trust-dep{margin:8px 0 0;padding-top:8px;border-top:1px dashed rgba(200,169,106,.42);font-size:11.5px;font-weight:500;line-height:1.5;color:var(--velvet-sub);word-break:keep-all}
+/* ── 3단계 신청 화면 · 4단계 요약 · 공개 범위 표 · FAQ ── */
+.apply-summary{margin:14px 0 0;padding:13px 13px 12px;border-radius:14px;background:var(--card-2);border:1px solid var(--gold)}
+.apply-summary h3{margin:0 0 8px;font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.apply-steps{list-style:none;margin:0 0 9px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px}
+.apply-steps li{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;line-height:1.4;color:var(--ink);word-break:keep-all}
+.apply-steps li i{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:800;color:var(--primary-ink);background:var(--primary)}
+.apply-steps li:not(:last-child)::after{content:"\2192";margin-left:2px;color:var(--gold-ink);font-weight:700}
+.apply-summary p{margin:0;font-size:12px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.vis-table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
+.vis-col{min-width:0;padding:9px 7px 8px;border-radius:11px;background:var(--opt-bg);border:1px solid var(--line)}
+.vis-col h4{margin:0 0 6px;font-size:11px;font-weight:800;line-height:1.35;color:var(--heading-accent);word-break:keep-all;overflow-wrap:anywhere}
+.vis-col h4 small{display:block;margin-top:2px;font-size:9.5px;font-weight:600;line-height:1.35;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.vis-col ul{margin:0;padding:0 0 0 10px;display:grid;gap:3px;font-size:10px;line-height:1.45;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.vis-col li::marker{color:var(--gold-ink)}
+@media (max-width:339px){.vis-table{grid-template-columns:1fr}}
+.scope-pick{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-strong)}
+.scope-pick-title{margin:0 0 5px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.faq-list{display:grid;gap:7px;margin-top:2px}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:var(--opt-bg);overflow:hidden}
+.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 12px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);word-break:keep-all}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:none;font-family:var(--num);font-size:18px;font-weight:600;line-height:1;color:var(--gold-ink)}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item p{margin:0;padding:0 12px 12px;font-size:12px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.faq-item p b{color:var(--ink);font-weight:700}
+.report-link-note{margin:14px 0 0;padding:12px 13px;border-radius:12px;background:var(--primary-soft);border:1px solid rgba(200,169,106,.45);font-size:12.5px;font-weight:600;line-height:1.55;color:var(--ink);text-align:center;word-break:keep-all}
 
 /* ── 토스트 ─────────────────────────────── */
 .toast{
@@ -977,9 +1038,15 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   <section class="screen active" id="screen-1" aria-label="선호도 테스트">
     <div class="narrow">
       <div class="hero-intro" id="heroIntro" aria-label="베리페어 취향 테스트 안내">
-        <span class="hero-badge">창립 1기 · 첫 매칭 1회 무료</span>
-        <p class="hero-hook">30초 취향 테스트로, <span>나랑 맞는 사람 타입부터 확인해요</span></p>
-        <p class="hero-note">무료 · 이름/전화번호 안 받아요</p>
+        <span class="hero-badge">서울·경기 직장인 창립 1기 모집 중</span>
+        <p class="hero-hook">어떤 사람이랑 <span>진짜 잘 맞을까?</span></p>
+        <p class="hero-sub">1분 선호도 테스트로 내 이상형 타입을 확인하세요. 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다.</p>
+        <p class="hero-note">이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료</p>
+        <div class="hero-chips" aria-label="진행 조건 요약">
+          <span class="hero-chip">인증 완료 시 첫 매칭 무료</span>
+          <span class="hero-chip">보증금 2만 원 · 출석 시 환급</span>
+          <span class="hero-chip">매니저 1:1 매칭</span>
+        </div>
       </div>
       <div id="quizView">
         <div class="quiz-gender" id="quizGenderBar" hidden>
@@ -998,6 +1065,16 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
         </div>
       </div>
       <div id="reportView" hidden></div>
+      <section class="recruit-box" id="recruitBox" aria-label="창립 1기 모집 안내">
+        <h3>창립 1기 모집 안내</h3>
+        <dl class="recruit-grid">
+          <div class="recruit-item"><dt>모집 지역·대상</dt><dd>서울·경기 직장인</dd></div>
+          <div class="recruit-item"><dt>모집 정원</dt><dd>남녀 각 15명 (파일럿 1기)</dd></div>
+          <div class="recruit-item"><dt>신청 마감</dt><dd>정원 마감 시까지</dd></div>
+          <div class="recruit-item"><dt>매칭 제안 예상 기간</dt><dd>인증 완료 후 1~2주 내</dd></div>
+        </dl>
+        <p class="recruit-note">인증 완료 시 첫 매칭 1회 무료 · 노쇼 방지 보증금 2만 원은 실제 만남 출석 확인 후 환급 또는 크레딧으로 전환돼요.</p>
+      </section>
     </div>
   </section>
 
@@ -1021,7 +1098,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       <div class="p2-progress">
         <div class="p2-line">
           <span class="p2-now" id="p2Now"><b>1</b> / 3 · 기본 느낌</span>
-          <span class="p2-stat"><b id="ctaPct">0%</b> <span id="ctaCount">0 / 12 항목 완료</span></span>
+          <span class="p2-stat"><span id="ctaCount">0 / 12 항목 입력</span></span>
         </div>
         <div class="qbar p2-bar" id="p2Bar" role="progressbar" aria-label="프로필 카드 진행률" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><i id="p2BarFill" style="width:33.333%"></i></div>
         <div class="p2-tabs" id="p2Tabs" role="group" aria-label="프로필 카드 단계 선택">
@@ -1045,7 +1122,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   </section>
 
   <footer class="site-foot">
-    <p><b>베리페어 (VeriPair)</b> · 파일럿 1기 준비 중</p>
+    <p><b>베리페어 (VeriPair)</b> · 파일럿 1기 모집 중</p>
     <p class="foot-notice" id="veripairServiceNotice">베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다.</p>
     <p>이 페이지는 파일럿 1기 신청 접수 페이지예요. 신청 내용은 비공개 접수처로 전송되고, 결제와 실제 소개·매칭은 매니저 안내 후 진행돼요.</p>
     <p>증빙 서류는 이 웹페이지에 업로드하지 않으며, 공식 발급 서류만 <a class="kv-link" href="https://open.kakao.com/o/s2nsVw2i" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>으로 제출받습니다.</p>
@@ -1057,8 +1134,18 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       <p>복사가 막혀 있어요. 아래 주소를 길게 눌러 복사해 주세요.</p>
       <textarea id="shareFallbackText" readonly rows="2" aria-label="공유할 링크"></textarea>
     </div>
-    <p>사업자 정보 · 이용약관 · 개인정보처리방침은 정식 오픈 전 게시됩니다.</p>
-    <p class="foot-legal">정식 유료 매칭 전 전자계약서와 약관은 변호사 검토를 거쳐 확정됩니다.</p>
+    <div class="pilot-notice" id="footPilotNotice" role="note" aria-label="운영 주체 및 개인정보 안내">
+      <h3>운영 · 개인정보 안내</h3>
+      <dl>
+        <dt>운영</dt><dd>베리페어 운영팀 (창립 1기 파일럿)</dd>
+        <dt>문의</dt><dd><a href="https://open.kakao.com/o/s2nsVw2i" target="_blank" rel="noopener noreferrer">1:1 오픈채팅 (보통 24시간 이내 답변)</a></dd>
+        <dt>서류 확인</dt><dd>매니저 단독 열람</dd>
+        <dt>보관·파기</dt><dd>본인 확인 후 원본 즉시 파기, 탈퇴·종료 요청 시 기록 삭제</dd>
+        <dt>보증금 환급</dt><dd>실제 만남 출석 확인 후 환급 또는 크레딧 전환</dd>
+        <dt>매칭 미제안·상대 취소</dt><dd>보증금 100% 환급 및 무료 매칭 기회 유지</dd>
+      </dl>
+      <p class="pn-foot">정식 유료 전환 전 사업자 정보·이용약관·개인정보처리방침을 확정 게시하고, 전자계약서와 약관은 변호사 검토를 거쳐 확정합니다.</p>
+    </div>
   </footer>
 </main>
 
@@ -1087,6 +1174,9 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
 
   /* ── GA4 익명 퍼널 추적 (G-TLXYF4MR5J · 이벤트 접두사 veripair_) ─────────
      같은 GA4 속성에 다른 사이트가 있어도 분리되도록 모든 이벤트에 veripair_ 접두사를 붙인다.
+     이벤트: test_start · test_q_answer · test_complete · step2_enter · step3_enter ·
+            result_share · copy_summary · share_click · plan_select · disclosure_set ·
+            faq_open · submit_click · kakao_click · revisit_view
      전송 파라미터는 gender(male|female) · q_num(1~10) 뿐이며, 이름·연락처·나이·직업·키·체형·
      거주지·혼인상태·설문 답변 원문 같은 개인정보/식별정보는 절대 보내지 않는다.
      gtag.js가 애드블록 등으로 차단·미로드되어도 예외가 나지 않도록 try/catch로 감싼다. */
@@ -1143,6 +1233,8 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     region: "vp.profile.region",
     mobility: "vp.profile.mobility",
     pr: "vp.profile.pr",
+    looks: "vp.profile.looks",
+    disclosure: "vp.profile.disclosure",
     proof: function(k){ return "vp.proof." + k; },
     interest: function(id){ return "vp.interest." + id; },
     apply: "vp.apply.status",
@@ -1204,6 +1296,8 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       mobility: store.get(K.mobility) || "",
       partnerHeight: store.get(K.partnerHeight) || "",
       pr: store.get(K.pr) || "",
+      looks: store.get(K.looks) || "",
+      disclosure: store.get(K.disclosure) || "",
       mbti: mbtiDisplay(),
       job: store.get(K.job) || "",
       report: r ? { type: r.type.name, keywords: r.type.keywords.slice(0, 3), tags: r.tags.slice(0, 6) } : null,
@@ -1227,6 +1321,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     if(rec.height) rows.push(["키", rec.height]);
     if(rec.mbti) rows.push(["MBTI", rec.mbti]);
     if(rec.job) rows.push(["직업군", rec.job]);
+    if(rec.looks) rows.push(["외모 자가평가 (매니저만)", rec.looks]);
     const plan = rec.plan;
     const rep = rec.report;
     const guide = revisitDocGuide(rec);
@@ -1296,6 +1391,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   function showRevisit(){
     const rec = loadLast();
     if(!rec){ showStep(1, { noScroll: true }); return; }
+    if(vpOnce("vp.ga.revisit")) vpTrack("veripair_revisit_view");
     state.revisit = true;
     if(revisitView) revisitView.innerHTML = revisitHTML(rec);
     $$(".screen").forEach(function(s){ s.classList.toggle("active", s.id === "screen-revisit"); });
@@ -1499,6 +1595,14 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   const BODY_OPTIONS_M = ["65kg 미만", "65~75kg", "75~85kg", "85kg 이상"];
   const REGION_OPTIONS = ["서울 강남·서초·송파", "서울 기타", "경기·인천", "기타 지역"];
   const MOBILITY_OPTIONS = ["가까운 곳 선호", "수도권 이동 가능", "지역 무관"];
+  /* 외모 자가평가 (선택 · 매니저만 확인) */
+  const LOOKS_SELF_OPTIONS = ["밝고 호감형", "단아·청순", "훈훈·믿음직", "화려·세련", "귀엽고 어려 보임", "잘 모르겠음"];
+  /* 소개 카드 연봉·자산 공개 범위 (선택 · 기본은 남성 포함 / 여성 제외) */
+  const DISCLOSURE_OPTIONS = [
+    { val: "default", label: "기본 규칙대로" },
+    { val: "hide", label: "소개 카드에서 빼기" },
+    { val: "show", label: "소개 카드에 포함" }
+  ];
   function heightOptions(g){ return g === "여성" ? HEIGHT_OPTIONS_F : HEIGHT_OPTIONS_M; }
   function heightLabelMid(label){
     const t = String(label == null ? "" : label).trim();
@@ -1559,7 +1663,14 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, ms || 1500);
+    const dur = Math.max(1400, Math.min(2400, ms || 2000));
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, dur);
+  }
+  function hideToast(){
+    const el = $("#toast");
+    if(!el) return;
+    clearTimeout(toastTimer);
+    el.classList.remove("show");
   }
 
   /* ── 링크·결과 공유 ─────────────────────── */
@@ -1626,7 +1737,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     function fallbackCopy(){
       copyShareText(clipboardText).then(function(ok){
         if(ok){
-          toast(copyMsg, 1600);
+          toast(copyMsg, 2200);
         } else {
           showShareFallback(clipboardText);
         }
@@ -1660,10 +1771,8 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   }
   function updateCTA(){
     const p = countProfile();
-    const pct = Math.round(p.basic / p.max * 100);
-    const pctEl = $("#ctaPct"), cntEl = $("#ctaCount");
-    if(pctEl) pctEl.textContent = pct + "%";
-    if(cntEl) cntEl.textContent = p.basic + " / " + p.max + " 항목 완료";
+    const cntEl = $("#ctaCount");
+    if(cntEl) cntEl.textContent = p.basic + " / " + p.max + " 항목 입력";
   }
   function eduMissing(){ return !String(store.get(K.edu) || "").trim(); }
   function blockEduRequired(){
@@ -1688,7 +1797,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       text: "베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다. 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 소개·매칭을 진행합니다. 서비스 범위는 무료 선호도 테스트(독립 10문항 · 3지선다), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 소개·매칭 제안, 양쪽 동의 시 연락처 교환입니다. 제출 서류는 남녀·등급 공통 최종 인증 기준을 따릅니다. {TIER_DOCS} 1차 확인(신청·오픈채팅 시)은 최근 얼굴 사진 1장과 신분증 사본(주민번호 뒷자리 가림), 양쪽 OK 후 2차 확인은 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원), 2차 서류가 끝난 뒤 만남 확정 직전(확정 전)에는 노쇼 방지 보증금 20,000원(출석 시 전액 환급) 입금으로 진행합니다. 인증 완료 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제합니다. 현재는 파일럿 1기로 운영하며, 창립 1기 혜택으로 공식 서류와 실물 사진 인증을 모두 완료한 회원에게 첫 매칭 1회를 무료(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급/크레딧 전환)로 제공하고, 첫 만남 이후 2회차부터 등급 요금제가 적용됩니다. 정식 유료 전환을 예정하고 있고, 회사는 연애·만남의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
     { key: "privacy", title: "[필수] 개인정보·마스킹 증빙 보관·파기 동의",
       summary: "마스킹 증빙 사본은 탈퇴 시 또는 최대 1년까지 암호화 보관 후 즉시 파기해요.",
-      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·체형/몸무게 구간·MBTI·직군·학력·연봉·자산 구간·주거·거주 지역·만남 이동 가능 범위, 선택 입력한 혼인 상태·희망 상대 조건·희망 상대 키)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. {DOC_RULE} 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. {TIER_DOCS} 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 최근 얼굴 사진 1장과 신분증 사본(주민번호 뒷자리 가림), 전신 사진 1장(선택)은 카카오톡 1:1 오픈채팅으로만 제출하며, 미인증 화면에는 블러 처리해 노출합니다. 인증을 완료한 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제하고, 원본은 양쪽 동의 후 카톡 1:1로만 전달합니다(캡처 방지 워터마크 권장)." },
+      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·체형/몸무게 구간·MBTI·직군·학력·연봉·자산 구간·주거·거주 지역·만남 이동 가능 범위, 선택 입력한 혼인 상태·희망 상대 조건·희망 상대 키·직장·학교 이름·외모 자가평가·소개 카드 공개 범위)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. {DOC_RULE} 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. {TIER_DOCS} 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 최근 얼굴 사진 1장과 신분증 사본(주민번호 뒷자리 가림), 전신 사진 1장(선택)은 카카오톡 1:1 오픈채팅으로만 제출하며, 미인증 화면에는 블러 처리해 노출합니다. 인증을 완료한 회원 전용으로 결제 전 1:1 카톡으로 상대 사진을 먼저 맛보기 확인한 뒤 수락·결제하고, 원본은 양쪽 동의 후 카톡 1:1로만 전달합니다(캡처 방지 워터마크 권장)." },
     { key: "fee", title: "[필수] 횟수 차감·이월·단계별 취소·환불 기준 동의",
       summary: "만남 1회 = 양쪽 수락 및 실제 약속 확정 시 1회 차감 · 상대 거절은 미차감 · 착수 전 7일 이내 100% 환불.",
       text: "테스트·1차 제안은 무료입니다. 이용 요금(부가세 포함, 3단계 횟수제): 베이직 1회 79,000원 / 3회권 210,000원(회당 70,000원) · 클래식 1회 159,000원 / 3회권 420,000원(회당 140,000원) · 블랙·노블레스 1회 350,000원~ / 3회권 950,000원~(회당 약 316,000원~ · 비공개 1:1 상담). 창립 1기 혜택: 파일럿 1기(창립 1기)는 공식 서류와 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회가 무료이며, 노쇼 방지 보증금 20,000원이 발생합니다(실제 만남 출석 확인 시 100% 환급 또는 크레딧 전환). 첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용됩니다. {TIER_DOCS} 차감·이월: 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감 · 프로필 단순 제안·열람, 상대 거절, 서류 불일치는 차감 없음 · 제안은 드렸으나 본인 사정(패스·일정 미확정 등)으로 못 쓴 횟수는 이월 없음 · 매니저 측 제안 부족으로 성사되지 못한 횟수만 익월 자동 이월 또는 비례 환불. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심과 당일 노쇼(재매칭 제한)는 환불되지 않습니다." },
@@ -1837,7 +1946,17 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     add(ENTRY.mobility, store.get(K.mobility));
     add(ENTRY.pr, store.get(K.pr));
     // 가상 후보 선택이 없어진 흐름: 폼의 '관심 표시 프로필' 문항이 빈 값으로 남지 않도록 안전한 기본값을 보낸다.
-    add(ENTRY.liked, "매니저 맞춤 추천 신청 (예시 선택 없음)");
+    // 매니저만 확인하는 선택 항목(직장·학교 이름 · 외모 자가평가 · 소개 카드 공개 범위)은
+    // 기본값 뒤에 덧붙여 전송한다. (기본 상태에서는 값이 그대로 유지된다)
+    const managerBits = [];
+    const company = String(store.get(K.company) || "").trim();
+    if(company) managerBits.push("직장·학교: " + company);
+    const looks = String(store.get(K.looks) || "").trim();
+    if(looks) managerBits.push("외모 자가평가: " + looks);
+    const disc = store.get(K.disclosure) || "";
+    if(disc === "hide") managerBits.push("소개 카드 연봉·자산: 표시 안 함");
+    else if(disc === "show") managerBits.push("소개 카드 연봉·자산: 포함");
+    add(ENTRY.liked, "매니저 맞춤 추천 신청 (예시 선택 없음)" + (managerBits.length ? " · " + managerBits.join(" · ") : ""));
     const plan = findPlan(store.get(K.plan));
     if(plan) add(ENTRY.plan, plan.form);
     // 개별 동의 4항목을 모두 체크해야 전송되며, 접수 폼의 체크박스 문항(개별 동의 4종과 같은 4개 옵션)에 같은 문구 4개를 보낸다.
@@ -1970,6 +2089,113 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     '</div>';
   }
 
+  /* ── 3단계 상단 인증·보증금 요약 (탭으로 바로 들어와도 먼저 보이게) ── */
+  function trustSummaryHTML(){
+    return '<div class="trust-summary" id="trustSummary" role="note" aria-label="인증·보증금 요약">' +
+      '<h2>인증·보증금 한눈에 보기</h2>' +
+      '<ul class="trust-list">' +
+        '<li><b>1차 필수</b><span>최근 얼굴 사진 1장 + 신분증(주민번호 뒷자리 가림)</span></li>' +
+        '<li><b>2차 필수</b><span>혼인관계증명서 + 재직증명서 또는 건강보험 자격득실확인서</span></li>' +
+        '<li><b>확정 전</b><span>노쇼 방지 보증금 2만 원 · 실제 만남 출석 확인 후 100% 환급 또는 크레딧 전환</span></li>' +
+      '</ul>' +
+      '<p class="trust-dep">인증 완료 시 첫 매칭 1회 무료 · 2회차부터 선택 등급 요금제 적용 · 매칭 미제안·상대 취소 시 보증금 100% 환급 및 무료 매칭 기회 유지</p>' +
+    '</div>';
+  }
+
+  /* ── 마지막 신청 화면: 4단계 진행 요약 · 공개 범위 3열 표 · 운영 고지 · FAQ ── */
+  function applySummaryHTML(){
+    return '<div class="apply-summary" id="applySummary" role="note" aria-label="신청 진행 요약">' +
+      '<h3>신청 후 진행 순서</h3>' +
+      '<ol class="apply-steps">' +
+        '<li><i>1</i>프로필 검토</li>' +
+        '<li><i>2</i>서류·실물 사진 인증</li>' +
+        '<li><i>3</i>매니저 매칭 제안</li>' +
+        '<li><i>4</i>양쪽 수락 후 일정 조율</li>' +
+      '</ol>' +
+      '<p>첫 매칭은 인증 완료 시 무료입니다. 노쇼 방지 보증금 2만 원은 실제 만남 출석 확인 후 환급 또는 크레딧으로 전환됩니다.</p>' +
+    '</div>';
+  }
+  function visibilityTableHTML(){
+    return '<div class="vis-table" role="table" aria-label="정보 공개 범위">' +
+      '<div class="vis-col" role="cell">' +
+        '<h4>상대에게 보이는 것<small>양쪽 동의 후 1:1 소개 카드</small></h4>' +
+        '<ul>' +
+          '<li>출생연도(YY년생)</li>' +
+          '<li>학력 구간</li>' +
+          '<li>키 · 체형</li>' +
+          '<li>MBTI</li>' +
+          '<li>거주 · 이동 범위</li>' +
+          '<li>직업군</li>' +
+          '<li>한 줄 PR</li>' +
+          '<li>남성 카드: 연봉·자산 포함 / 여성 카드: 제외</li>' +
+          '<li>사진은 양쪽 인증·동의 후 워터마크로 별도 공개</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="vis-col" role="cell">' +
+        '<h4>매니저만 보는 것</h4>' +
+        '<ul>' +
+          '<li>이름 · 연락처</li>' +
+          '<li>정확한 회사명 · 학교명</li>' +
+          '<li>외모 자가평가</li>' +
+          '<li>여성 연봉 · 자산</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="vis-col" role="cell">' +
+        '<h4>인증에만 쓰는 것</h4>' +
+        '<ul>' +
+          '<li>신분증(뒷자리 가림)</li>' +
+          '<li>혼인관계증명서</li>' +
+          '<li>재직 · 건보 · 소득 서류</li>' +
+          '<li>확인 후 원본 즉시 파기</li>' +
+        '</ul>' +
+      '</div>' +
+    '</div>';
+  }
+  function disclosurePickerHTML(){
+    const cur = store.get(K.disclosure) || "default";
+    return '<div class="scope-pick" id="disclosurePicker">' +
+      '<p class="scope-pick-title">소개 카드에 연봉·자산 표시 <span class="f-opt">선택</span></p>' +
+      '<p class="f-assure f-assure-block">구간만 선택 · 공개 범위는 신청 단계에서 고를 수 있어요. 기본은 남성 카드 포함 · 여성 카드 제외예요.</p>' +
+      '<div class="chips" data-key="' + K.disclosure + '" data-disclosure="1" role="group" aria-label="소개 카드 연봉·자산 공개 범위">' +
+        DISCLOSURE_OPTIONS.map(function(o){
+          const on = (cur === o.val);
+          return '<button type="button" class="chip' + (on ? " is-sel" : "") + '" data-val="' + o.val + '" aria-pressed="' + on + '">' + o.label + '</button>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+  }
+  function pilotNoticeInnerHTML(){
+    return '<h3>운영 · 개인정보 안내</h3>' +
+      '<dl>' +
+        '<dt>운영</dt><dd>베리페어 운영팀 (창립 1기 파일럿)</dd>' +
+        '<dt>문의</dt><dd><a href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">1:1 오픈채팅 (보통 24시간 이내 답변)</a></dd>' +
+        '<dt>서류 확인</dt><dd>매니저 단독 열람</dd>' +
+        '<dt>보관·파기</dt><dd>본인 확인 후 원본 즉시 파기, 탈퇴·종료 요청 시 기록 삭제</dd>' +
+        '<dt>보증금 환급</dt><dd>실제 만남 출석 확인 후 환급 또는 크레딧 전환</dd>' +
+        '<dt>매칭 미제안·상대 취소</dt><dd>보증금 100% 환급 및 무료 매칭 기회 유지</dd>' +
+      '</dl>' +
+      '<p class="pn-foot">정식 유료 전환 전 사업자 정보·이용약관·개인정보처리방침을 확정 게시하고, 전자계약서와 약관은 변호사 검토를 거쳐 확정합니다.</p>';
+  }
+  function faqHTML(){
+    const items = [
+      ["인증 서류는 어디에 제출하나요?",
+       "서류는 이 웹페이지에 올리지 않아요. <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">1:1 오픈채팅</a>으로만 제출해요. 신청 직후 1차로 <b>최근 얼굴 사진 1장 + 신분증(주민번호 뒷자리 가림)</b>, 전신 사진 1장은 선택이에요. 양쪽 OK 후 2차로 <b>혼인관계증명서 + 재직증명서 또는 건강보험 자격득실확인서</b>(사업자·프리랜서는 사업자등록증 또는 소득금액증명원)를 마스킹 사본으로 확인해요."],
+      ["상대에게 내 직장명과 연봉이 보이나요?",
+       "정확한 회사명·학교명·이름·연락처는 <b>매니저만 확인</b>하고 상대에게는 보이지 않아요. 양쪽 동의 후 1:1 소개 카드에는 출생연도·학력 구간·키·체형·MBTI·거주·이동 범위·직업군·한 줄 PR만 담겨요. 연봉·자산은 <b>남성 카드는 구간으로 포함되고 여성 카드에는 제외</b>되며, 신청 단계에서 소개 카드에서 빼거나 포함하도록 고를 수 있어요."],
+      ["매칭 제안이 오지 않으면 어떻게 되나요?",
+       "매칭 미제안·상대 취소 시 <b>보증금 100% 환급 및 무료 매칭 기회가 유지</b>돼요. 매니저 측 제안 부족으로 성사되지 못한 횟수는 익월 자동 이월 또는 비례 환불되고, 상대방 거절·서류 불일치도 차감 없음이에요."],
+      ["상대가 취소하거나 노쇼하면 보증금은 어떻게 되나요?",
+       "상대가 취소하거나 노쇼해서 만남이 무산되면 <b>보증금 100%를 환급</b>하고 무료 매칭 기회를 유지해요. 반대로 본인이 당일 노쇼한 경우에는 환불되지 않고 재매칭이 제한돼요."],
+      ["2회차 요금은 언제부터 발생하나요?",
+       "첫 매칭 1회는 인증을 완료하면 무료이고, <b>첫 만남 이후 2회차부터</b> 선택하신 등급 요금제(베이직/클래식/블랙)가 적용돼요. 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감돼요."],
+      ["탈퇴하면 자료는 언제 삭제되나요?",
+       "탈퇴·삭제 요청 시 <b>즉시 파기</b>해요. 본인 확인이 끝난 원본은 즉시 파기하고, 마스킹 증빙 사본은 동의하신 대로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기해요."]
+    ];
+    return '<div class="faq-list">' + items.map(function(it, i){
+      return '<details class="faq-item" data-faq="' + (i + 1) + '"><summary>' + it[0] + '</summary><p>' + it[1] + '</p></details>';
+    }).join("") + '</div>';
+  }
+
   function pricingSectionHTML(){
     return '<div class="verify-wrap pricing-wrap" id="pricingSec">' +
       '<section class="paper verify-card pricing-card" aria-labelledby="pricingTitle">' +
@@ -2019,10 +2245,12 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
           '<p class="fine fine-left">이미 접수된 신청이라 이 탭에서는 다시 전송되지 않아요. 다음에 이 링크를 다시 열면 <b>내 신청 확인</b> 화면에서 접수 내역을 볼 수 있어요.</p>' +
           '<a class="btn btn-primary done-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 증빙·상담 이어가기 →</a>' +
           '<p class="fine fine-left">지금은 최근 얼굴 사진 1장과 신분증(주민등록번호 뒷자리를 가린 <b>마스킹 사본</b>)만 보내 주세요. 2차 서류와 보증금 20,000원(출석 시 전액 환급)은 양쪽 OK 후 만남 확정 직전에 차례로 안내해요. 이 웹페이지에는 증빙 파일을 업로드하지 않아요.</p>' +
+          '<div class="pilot-notice" role="note" aria-label="운영 주체 및 개인정보 안내">' + pilotNoticeInnerHTML() + '</div>' +
         '</div>';
     } else {
       const lead = "매니저 맞춤 매칭을 신청하시려면 아래 최종 인증 기준을 확인해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">카카오톡 1:1 오픈채팅</a>으로 보내요. 신청 직후 1차로는 최근 얼굴 사진 1장과 신분증(주민등록번호 뒷자리 가림)만, 양쪽 OK 후 2차로는 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원)를 주민등록번호 뒷자리를 가린 마스킹 사본으로 보내면 돼요. 2차 서류가 끝나면 만남 확정 직전(확정 전)에 보증금 20,000원(출석 시 전액 환급)을 입금해요.";
       body =
+        applySummaryHTML() +
         '<p class="verify-lead">' + lead + '</p>' +
         flowBoxHTML() +
         '<div class="info-block">' +
@@ -2066,6 +2294,19 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
             '<li>탈퇴·삭제 요청 시 즉시 파기</li>' +
             '<li>이 웹페이지에서는 증빙 파일 업로드를 받지 않아요 — <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 제출하기 →</a></li>' +
           '</ul>' +
+        '</div>' +
+        '<div class="info-block" id="privacyScope">' +
+          '<h3>공개 범위 한눈에 보기</h3>' +
+          visibilityTableHTML() +
+          disclosurePickerHTML() +
+          '<p class="fine">사진은 양쪽 인증·동의 후 워터마크를 넣어 별도로 공개하고, 원본은 1:1로만 전달해요.</p>' +
+        '</div>' +
+        '<div class="info-block" id="pilotNoticeBlock">' +
+          '<div class="pilot-notice" role="note" aria-label="운영 주체 및 개인정보 안내">' + pilotNoticeInnerHTML() + '</div>' +
+        '</div>' +
+        '<div class="info-block" id="faqBlock">' +
+          '<h3>자주 묻는 질문 (FAQ)</h3>' +
+          faqHTML() +
         '</div>' +
         '<div class="info-block">' +
           '<h3>신청 전 동의 (필수)</h3>' +
@@ -2287,16 +2528,22 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     const ans = p.answers;
     const chosen = [];
     const tags = [];
+    let neutralCount = 0;
     qs.forEach(function(q, i){
       const v = ans[i];
       if(v === "a" || v === "b"){
         chosen.push({ theme: q.theme, label: q[v].label, tag: q[v].tag });
         if(q[v].tag) tags.push(q[v].tag);
-      } else if(v === "c" && q.c && q.c.tag){
-        tags.push(q.c.tag);
+      } else if(v === "c"){
+        if(q.c && q.c.tag){
+          /* 나이 문항의 '동갑·상관없음'은 '나이 무관'이라는 뚜렷한 선호로 요약에 반영 */
+          chosen.push({ theme: q.theme, label: q.c.tag, tag: q.c.tag });
+          tags.push(q.c.tag);
+        } else {
+          neutralCount++;
+        }
       }
     });
-    const neutralCount = ans.filter(function(v){ return v === "c"; }).length;
 
     function firstClear(idxList){
       for(let i = 0; i < idxList.length; i++){
@@ -2406,7 +2653,9 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
               : '<span class="fav-chip fav-chip-none">상관없음이 많아 기준이 유연한 타입이에요</span>') +
           '</div>' +
           '<p class="fav-note">' + (r.chosen.length
-              ? '상관없음 ' + r.neutralCount + '개를 빼고, 뚜렷한 선호 ' + r.chosen.length + '개를 요약했어요'
+              ? (r.neutralCount > 0
+                  ? '상관없음 ' + r.neutralCount + '개를 빼고, 뚜렷한 선호 ' + r.chosen.length + '개를 요약했어요'
+                  : '뚜렷한 선호 ' + r.chosen.length + '개를 요약했어요')
               : '선택한 항목이 상관없음뿐이에요') + '</p>' +
         '</div>' +
         '<div class="axes" aria-label="성향 지수">' +
@@ -2431,10 +2680,11 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
           '<p id="shareText">' + esc(shareText).replace(/\n/g, "<br>") + '</p>' +
         '</div>' +
         '<p class="fine">지금은 서류·사진 안 내요! 간단 조건만 고르면 끝 · 1:1 카톡에서 사진 1장 + 신분증(주민번호 뒷자리 가림)만 가볍게 확인해요.</p>' +
-        '<p class="report-benefit-line" role="note"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.3 6.7 6.7 2.3-6.7 2.3L12 20.2l-2.3-6.7L3 11.2l6.7-2.3L12 2.2z"/></svg><span>창립 1기 첫 매칭 1회 무료 혜택 안내</span></p>' +
+        '<p class="report-link-note" role="note">이 리포트는 매니저가 상대를 고를 때 함께 확인합니다. 내 타입과 잘 맞는 인증 회원이 있으면 우선 제안해 드려요.</p>' +
+        '<p class="report-benefit-line" role="note"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.3 6.7 6.7 2.3-6.7 2.3L12 20.2l-2.3-6.7L3 11.2l6.7-2.3L12 2.2z"/></svg><span>인증 완료 시 첫 매칭 1회 무료 · 보증금 2만 원(출석 시 환급)</span></p>' +
         '<div class="report-actions">' +
-          '<button type="button" class="btn btn-primary" data-goto="2">내 타입으로 무료 매칭 신청하기 ' + ICON.arrow + '</button>' +
-          '<button type="button" class="btn btn-share" id="reportShareBtn">' + ICON.share + ' 내 결과·테스트 공유하기</button>' +
+          '<button type="button" class="btn btn-primary" data-goto="2">내 타입으로 매칭 신청하기 ' + ICON.arrow + '</button>' +
+          '<button type="button" class="btn btn-share" id="reportShareBtn">' + ICON.share + ' 결과 카드 공유하기</button>' +
           '<div class="report-sub-actions">' +
             (hasProfile ? '<button type="button" class="btn btn-ghost" data-goto="3">매칭 신청 · 요금 보기</button>' : '') +
             '<button type="button" class="btn btn-ghost" id="reportRetry">처음부터 다시 하기</button>' +
@@ -2458,24 +2708,26 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
         let copied = false;
         try{ copied = document.execCommand("copy"); }catch(e){ copied = false; }
         if(copied){
-          toast("요약을 복사했어요!", 1400);
+          vpTrack("veripair_copy_summary");
+          toast("요약을 복사했어요!", 2000);
           copyBtn.textContent = "복사됨";
           setTimeout(function(){ const b = $("#copyBtn"); if(b) b.textContent = "전체 선택"; }, 1500);
         } else if(selected){
-          toast("요약 문장이 선택됐어요. 길게 눌러 복사해 주세요.", 2300);
+          toast("요약 문장이 선택됐어요. 길게 눌러 복사해 주세요.", 2200);
         } else {
-          toast("요약 문장을 길게 눌러 복사해 주세요.", 2300);
+          toast("요약 문장을 길게 눌러 복사해 주세요.", 2200);
         }
       });
     }
     const reportShare = $("#reportShareBtn");
     if(reportShare){
       reportShare.addEventListener("click", function(){
+        vpTrack("veripair_result_share");
         shareUrlOrCopy({
           title: SHARE_TITLE + " — " + r.type.name,
           text: reportShareLine,
           clipboardText: reportShareLine + "\n" + SHARE_URL,
-          copyMsg: "결과·테스트 링크를 복사했어요!"
+          copyMsg: "링크가 복사됐어요! 친구한테 보내 보세요"
         });
       });
     }
@@ -2495,10 +2747,12 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
   }
 
   /* ── STEP 2: 프로필 폼 렌더 ─────────────── */
-  function chipGroup(label, key, options, note, required){
+  function fBadge(required){ return required ? ' <span class="f-req">필수</span>' : ' <span class="f-opt">선택</span>'; }
+  function chipGroup(label, key, options, note, required, hint){
     const cur = store.get(key) || "";
     return '<div class="field">' +
-      '<div class="f-label"><span>' + label + (required ? ' <span class="f-req">필수</span>' : '') + '</span>' + (note ? '<span class="f-note">' + note + '</span>' : '') + '</div>' +
+      '<div class="f-label"><span>' + label + fBadge(required) + '</span>' + (note ? '<span class="f-note">' + note + '</span>' : '') + '</div>' +
+      (hint ? '<p class="f-assure f-assure-block">' + hint + '</p>' : '') +
       '<div class="chips" data-key="' + key + '">' +
         options.map(function(o){
           const sel = (cur === o);
@@ -2513,7 +2767,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     const set = heightOptions(g);
     const sel = heightLabelFor(store.get(K.height), g);
     return '<div class="field" id="heightField">' +
-      '<div class="f-label"><span>키</span><span class="f-note">구간만 톡톡 눌러 주세요</span></div>' +
+      '<div class="f-label"><span>키 <span class="f-opt">선택</span></span><span class="f-note">구간만 톡톡 눌러 주세요</span></div>' +
       '<div class="chips" data-key="' + K.height + '" data-height="1" role="group" aria-label="키 구간 선택">' +
         set.map(function(o){
           const on = (sel === o);
@@ -2548,7 +2802,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     const label = bodyFieldLabel(g);
     const note = g === "여성" ? "부담 없이 골라 주세요" : (g === "남성" ? "구간만 톡톡 눌러 주세요" : "성별을 고르면 자동으로 바뀌어요");
     return '<div class="field" id="bodyField">' +
-      '<div class="f-label"><span>' + label + '</span><span class="f-note">' + note + '</span></div>' +
+      '<div class="f-label"><span>' + label + ' <span class="f-opt">선택</span></span><span class="f-note">' + note + '</span></div>' +
       '<div class="chips" data-key="' + K.body + '" data-body="1" role="group" aria-label="' + label + ' 선택">' +
         set.map(function(o){
           const on = (sel === o);
@@ -2567,6 +2821,20 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     cur.outerHTML = bodyChipGroup();
   }
 
+  function looksChipGroup(){
+    const cur = store.get(K.looks) || "";
+    return '<div class="field" id="looksField">' +
+      '<div class="f-label"><span>외모 자가평가 <span class="f-opt">선택</span></span><span class="f-note">매니저만 확인해요</span></div>' +
+      '<p class="f-assure f-assure-block">상대에게 공개되지 않아요. 매칭 정확도를 높이는 데만 써요.</p>' +
+      '<div class="chips" data-key="' + K.looks + '" data-looks="1" role="group" aria-label="외모 자가평가 선택">' +
+        LOOKS_SELF_OPTIONS.map(function(o){
+          const on = (cur === o);
+          return '<button type="button" class="chip' + (on ? " is-sel" : "") + '" data-val="' + esc(o) + '" aria-pressed="' + on + '">' + esc(o) + '</button>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+  }
+
   function partnerHeightOptions(g){ return g === "남성" ? PARTNER_HEIGHT_OPTIONS_M : PARTNER_HEIGHT_OPTIONS_F; }
   function partnerHeightChipGroup(){
     const g = store.get(K.gender) || "";
@@ -2574,7 +2842,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     const cur = store.get(K.partnerHeight) || "";
     const sel = set.indexOf(cur) === -1 ? "" : cur;
     return '<div class="field" id="partnerHeightField">' +
-      '<div class="f-label"><span>희망 상대 키</span><span class="f-note">선택 · cm 이상 구간</span></div>' +
+      '<div class="f-label"><span>희망 상대 키 <span class="f-opt">선택</span></span><span class="f-note">cm 이상 구간</span></div>' +
       '<div class="chips" data-key="' + K.partnerHeight + '" data-ph="1" role="group" aria-label="희망 상대 키 선택">' +
         set.map(function(o){
           const on = (sel === o);
@@ -2617,13 +2885,14 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       }).join("");
       return '<section class="paper form-card' + anim + '" aria-label="1장 기본 느낌">' +
         '<h2 class="sec-title">기본 느낌</h2>' +
-        '<p class="sec-sub">성별·나이·키·체형/몸무게·MBTI만 톡톡 눌러 주세요.</p>' +
-        chipGroup("성별", K.gender, GENDER_OPTIONS) +
-        chipGroup("나이", K.age, AGE_OPTIONS) +
+        '<p class="sec-sub">성별·나이·키·체형/몸무게·MBTI를 톡톡 눌러 주세요. 선택 항목은 건너뛰어도 돼요.</p>' +
+        chipGroup("성별", K.gender, GENDER_OPTIONS, "1단계에서 고른 성별로 자동 설정", true) +
+        chipGroup("나이", K.age, AGE_OPTIONS, "", false) +
         heightChipGroup() +
         bodyChipGroup() +
+        looksChipGroup() +
         '<div class="field">' +
-          '<div class="f-label"><span>MBTI</span><span class="f-note">네 칸을 각각 골라 주세요</span></div>' +
+          '<div class="f-label"><span>MBTI <span class="f-opt">선택</span></span><span class="f-note">네 칸을 각각 골라 주세요</span></div>' +
           '<div class="mbti-display"><span class="f-note">내 MBTI</span><span class="mbti-slots" id="mbtiSlots" aria-live="polite">' + (mbtiNone ? '<span class="mbti-none-text">' + esc(MBTI_NONE) + '</span>' : mbtiSlots) + '</span></div>' +
           '<div class="mbti-box">' + mbtiRows + '</div>' +
           '<button type="button" class="mbti-none' + (mbtiNone ? " is-sel" : "") + '" id="mbtiNoneBtn" aria-pressed="' + mbtiNone + '">' + esc(MBTI_NONE) + '</button>' +
@@ -2634,30 +2903,31 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       const company = store.get(K.company) || "";
       return '<section class="paper form-card' + anim + '" aria-label="2장 하는 일">' +
         '<h2 class="sec-title">하는 일</h2>' +
-        '<p class="sec-sub">직업군과 학벌(필수)을 골라 주세요. 회사명은 안 쓰셔도 괜찮아요.</p>' +
-        chipGroup("직업군", K.job, JOB_OPTIONS) +
-        '<p class="f-assure">정확한 직장은 나중에 서류 인증 때만 매니저에게만 보여요.</p>' +
+        '<p class="sec-sub">직업군과 학력을 골라 주세요. 학력만 필수이고, 직장·학교 이름은 선택이에요.</p>' +
+        chipGroup("직업군", K.job, JOB_OPTIONS, "", false) +
         '<div class="field">' +
-          '<div class="f-label"><span>회사명 <span class="f-note">(선택 · 안 쓰셔도 돼요)</span></span></div>' +
-          '<input class="text-input" id="companyInput" type="text" maxlength="30" placeholder="예: 삼성전자" autocomplete="off" value="' + esc(company) + '">' +
-          '<p class="f-assure">추천 카드엔 절대 공개되지 않아요.</p>' +
+          '<div class="f-label"><span>직장·학교 이름 <span class="f-opt">선택</span></span></div>' +
+          '<p class="f-assure f-assure-block">선택 입력 · 매니저만 확인해요.</p>' +
+          '<input class="text-input" id="companyInput" type="text" maxlength="30" placeholder="예: 삼성전자 (학교명은 받지 않아요)" autocomplete="off" value="' + esc(company) + '">' +
+          '<p class="f-assure">소개 카드에는 절대 공개되지 않아요.</p>' +
         '</div>' +
-        chipGroup("학벌", K.edu, EDU_OPTIONS, "구간을 골라 주세요", true) +
+        chipGroup("학력", K.edu, EDU_OPTIONS, "구간을 골라 주세요", true) +
       '</section>';
     }
     return '<section class="paper form-card' + anim + '" aria-label="3장 생활 기반">' +
       '<h2 class="sec-title">생활 기반</h2>' +
-      '<p class="sec-sub">대략적인 구간이면 충분해요.</p>' +
-      chipGroup("연봉 구간", K.income, INCOME_OPTIONS) +
-      chipGroup("자산 구간", K.asset, ASSET_OPTIONS) +
-      chipGroup("주거", K.housing, HOUSING_OPTIONS) +
-      chipGroup("거주 지역", K.region, REGION_OPTIONS) +
-      chipGroup("만남 이동 가능 범위", K.mobility, MOBILITY_OPTIONS) +
-      chipGroup("내 혼인 상태", K.marital, MARITAL_OPTIONS, "(선택)") +
-      chipGroup("희망 상대 조건", K.partnerCondition, PARTNER_CONDITION_OPTIONS, "(선택)") +
+      '<p class="sec-sub">대략적인 구간이면 충분해요. 아는 항목만 골라도 매칭 제안이 열려요.</p>' +
+      '<p class="f-assure f-assure-block">구간만 선택 · 공개 범위는 신청 단계에서 고를 수 있어요.</p>' +
+      chipGroup("연봉 구간", K.income, INCOME_OPTIONS, "", false) +
+      chipGroup("자산 구간", K.asset, ASSET_OPTIONS, "", false) +
+      chipGroup("주거", K.housing, HOUSING_OPTIONS, "", false) +
+      chipGroup("거주 지역", K.region, REGION_OPTIONS, "", false) +
+      chipGroup("만남 이동 가능 범위", K.mobility, MOBILITY_OPTIONS, "", false) +
+      chipGroup("내 혼인 상태", K.marital, MARITAL_OPTIONS, "", false) +
+      chipGroup("희망 상대 조건", K.partnerCondition, PARTNER_CONDITION_OPTIONS, "", false) +
       partnerHeightChipGroup() +
       '<div class="field" id="prField">' +
-        '<div class="f-label"><span>한 줄 자기 PR (선택)</span></div>' +
+        '<div class="f-label"><span>한 줄 자기 PR <span class="f-opt">선택</span></span><span class="f-note">소개 카드에 보여요</span></div>' +
         '<textarea class="text-input" id="prInput" rows="3" maxlength="300" autocomplete="off" aria-label="한 줄 자기 PR (선택)">' + esc(store.get(K.pr) || "") + '</textarea>' +
       '</div>' +
       '<p class="p2-note">' + ICON.rings + '<span>증빙 서류는 웹에 올리지 않고, 매칭 신청 후 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>으로만 제출해요</span></p>' +
@@ -2882,6 +3152,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       : '<span class="curation-who-empty">프로필을 세팅하면 조건이 함께 반영돼요</span>';
 
     let html =
+      trustSummaryHTML() +
       '<article class="paper curation-card" id="curationCard" aria-labelledby="curationTitle">' +
         '<span class="curation-kicker">매니저 맞춤 매칭 안내</span>' +
         '<h1 class="curation-title" id="curationTitle">내 취향 맞춤 매칭을 준비할게요</h1>' +
@@ -2919,6 +3190,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     opts = opts || {};
     state.step = n;
     state.revisit = false;
+    hideToast();
     $$(".screen").forEach(function(s){ s.classList.toggle("active", s.id === "screen-" + n); });
     $$(".navstep").forEach(function(b){
       const on = (parseInt(b.dataset.goto, 10) === n);
@@ -2955,6 +3227,7 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
     const shareFooterBtn = $("#shareBtnFooter");
     if(shareFooterBtn){
       shareFooterBtn.addEventListener("click", function(){
+        vpTrack("veripair_share_click");
         shareUrlOrCopy({});
       });
     }
@@ -3108,11 +3381,29 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
       refreshVerifyState();
     });
     viewMember.addEventListener("click", function(e){
+      const scopeChip = e.target.closest ? e.target.closest("#disclosurePicker .chip") : null;
+      if(scopeChip){
+        const box = scopeChip.closest(".chips");
+        const val = scopeChip.dataset.val || "default";
+        store.set(K.disclosure, val);
+        if(box){
+          $$(".chip", box).forEach(function(c){
+            const on = (c === scopeChip);
+            c.classList.toggle("is-sel", on);
+            c.setAttribute("aria-pressed", String(on));
+          });
+        }
+        vpTrack("veripair_disclosure_set");
+        return;
+      }
+      const faqSum = e.target.closest ? e.target.closest(".faq-item > summary") : null;
+      if(faqSum) vpTrack("veripair_faq_open");
       const plBtn = e.target.closest ? e.target.closest(".plan[data-plan]") : null;
       if(plBtn){
         if(appliedDone()){ toast("이미 접수된 신청이에요.", 1700); return; }
         const key = plBtn.dataset.plan;
         store.set(K.plan, key);
+        vpTrack("veripair_plan_select");
         const sy = window.scrollY;
         renderMember();
         if(window.scrollY !== sy) window.scrollTo(0, sy);
