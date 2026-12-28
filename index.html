@@ -149,6 +149,18 @@ button:focus-visible, input:focus-visible, a:focus-visible{outline:2px solid var
 .brand-seal{width:27px;height:27px;color:var(--velvet-gold);flex:none}
 .brand-name{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.005em;color:var(--velvet-ink);white-space:nowrap}
 .brand-en{font-family:var(--num);font-weight:600;font-size:13px;letter-spacing:.07em;color:var(--velvet-gold);white-space:nowrap;padding-top:2px}
+.head-share{
+  position:relative;display:inline-flex;align-items:center;gap:4px;flex:none;
+  padding:5px 11px;border-radius:99px;border:1px solid rgba(200,169,106,.55);
+  background:rgba(235,230,220,.06);color:var(--velvet-gold);
+  font:inherit;font-size:12px;line-height:1.2;font-weight:700;letter-spacing:-.01em;
+  cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  transition:background .16s, transform .12s;
+}
+.head-share svg{width:13px;height:13px;flex:none}
+.head-share:active{transform:scale(.96);background:rgba(235,230,220,.13)}
+.head-share::after{content:"";position:absolute;inset:-9px -4px}
+@media (hover:hover){.head-share:hover{background:rgba(235,230,220,.12)}}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .navstep{
   min-height:44px;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 4px;
@@ -859,15 +871,10 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
 .site-foot .kv-link{color:var(--velvet-gold)}
 .foot-kakao{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--velvet-gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .foot-kakao:active{opacity:.7}
-.foot-share-row{display:flex;justify-content:center;align-items:center;gap:2px 10px;flex-wrap:wrap;margin-top:2px}
-.foot-share{
-  display:inline-flex;align-items:center;gap:4px;min-height:0;padding:6px 12px;border-radius:99px;
-  border:1px solid rgba(200,169,106,.55);background:rgba(235,230,220,.06);color:var(--velvet-gold);
-  font:inherit;font-size:12.5px;line-height:1.2;font-weight:700;letter-spacing:-.01em;cursor:pointer;word-break:keep-all;
-  transition:background .16s, transform .12s;
-}
-.foot-share svg{width:14px;height:14px;flex:none}
-.foot-share:active{transform:scale(.97);background:rgba(235,230,220,.13)}
+.foot-contact-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}
+.site-foot .foot-contact-row{margin:0}
+.foot-contact-row .foot-kakao{padding:0;white-space:nowrap}
+.foot-contact-sep{flex:none;color:rgba(214,203,182,.35);font-size:12.5px;line-height:1;user-select:none;-webkit-user-select:none}
 .share-fallback{margin:8px auto 0;max-width:360px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(200,169,106,.55);background:rgba(235,230,220,.06);text-align:left}
 .share-fallback p{margin:0 0 6px;font-size:11.5px;color:var(--velvet-sub)}
 .share-fallback textarea{display:block;width:100%;min-height:52px;padding:8px 10px;border-radius:8px;border:1px solid var(--velvet-line);background:rgba(12,18,28,.42);color:var(--velvet-ink);font:inherit;font-size:12px;line-height:1.5;resize:none;user-select:text;-webkit-user-select:text}
@@ -1200,6 +1207,7 @@ body.modal-open{overflow:hidden}
         <span class="brand-name">베리페어</span>
         <span class="brand-en">VeriPair</span>
       </div>
+      <button type="button" class="head-share" id="shareBtnHead" aria-label="테스트 링크 공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>공유</button>
     </div>
     <nav class="steps" aria-label="진행 단계">
       <button type="button" class="navstep active" data-goto="1" aria-current="step"><i>1</i><span class="ns-full">선호도 테스트</span><span class="ns-short">테스트</span></button>
@@ -1375,11 +1383,7 @@ body.modal-open{overflow:hidden}
   </section>
 
   <footer class="site-foot">
-    <p><b>베리페어 운영팀</b></p>
-    <div class="foot-share-row">
-      <a class="foot-kakao" href="https://open.kakao.com/o/s2nsVw2i" target="_blank" rel="noopener noreferrer">1:1 문의 (카톡) →</a>
-      <button type="button" class="foot-share" id="shareBtnFooter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>테스트 링크 공유하기</button>
-    </div>
+    <p class="foot-contact-row"><b>베리페어 운영팀</b><span class="foot-contact-sep" aria-hidden="true">|</span><a class="foot-kakao" href="https://open.kakao.com/o/s2nsVw2i" target="_blank" rel="noopener noreferrer">1:1 문의 (카톡) →</a></p>
     <div class="share-fallback" id="shareFallback" hidden>
       <p>복사가 막혀 있어요. 아래 주소를 길게 눌러 복사해 주세요.</p>
       <textarea id="shareFallbackText" readonly rows="2" aria-label="공유할 링크"></textarea>
@@ -3680,9 +3684,9 @@ body.modal-open{overflow:hidden}
     document.addEventListener("keydown", function(e){
       if(e.key === "Escape" || e.keyCode === 27) closeLegal();
     });
-    const shareFooterBtn = $("#shareBtnFooter");
-    if(shareFooterBtn){
-      shareFooterBtn.addEventListener("click", function(){
+    const shareHeadBtn = $("#shareBtnHead");
+    if(shareHeadBtn){
+      shareHeadBtn.addEventListener("click", function(){
         vpTrack("veripair_share_click");
         shareUrlOrCopy({});
       });
