@@ -2130,6 +2130,9 @@ body.modal-open{overflow:hidden}
     const text = o.text || SHARE_TEXT;
     const clipboardText = o.clipboardText || url;
     const copyMsg = o.copyMsg || "테스트 링크를 복사했어요!";
+    /* textOnlyShare: iOS 카카오톡은 text와 url을 함께 넘기면 text를 버리고 url만 공유하므로,
+       결과 문구처럼 본문이 중요한 공유는 text 하나(본문+링크)만 넘긴다. */
+    const textOnlyShare = !!o.textOnlyShare;
     function fallbackCopy(){
       copyShareText(clipboardText).then(function(ok){
         if(ok){
@@ -2141,7 +2144,8 @@ body.modal-open{overflow:hidden}
     }
     if(typeof navigator.share === "function"){
       try{
-        const p = navigator.share({ title: title, text: text, url: url });
+        const shareData = textOnlyShare ? { title: title, text: text } : { title: title, text: text, url: url };
+        const p = navigator.share(shareData);
         if(p && typeof p.then === "function"){
           p.catch(function(err){
             if(err && err.name === "AbortError") return;
@@ -3118,7 +3122,8 @@ body.modal-open{overflow:hidden}
         vpTrack("veripair_result_share");
         shareUrlOrCopy({
           title: SHARE_TITLE + " — " + r.type.name,
-          text: reportShareLine,
+          text: reportShareLine + "\n" + SHARE_URL,
+          textOnlyShare: true,
           clipboardText: reportShareLine + "\n" + SHARE_URL,
           copyMsg: "링크가 복사됐어요! 친구한테 보내 보세요"
         });
