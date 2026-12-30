@@ -2332,11 +2332,10 @@ body.modal-open{overflow:hidden}
     add(ENTRY.asset, store.get(K.asset));
     add(ENTRY.housing, store.get(K.housing));
     add(ENTRY.marital, store.get(K.marital));
-    /* 희망 상대 키는 새 ENTRY 없이 기존 '희망 상대 조건'(partnerCondition → CRM preferredMarital) 문항에 [희망 키: 175+] 형태로 덧붙여 전송 */
+    /* '희망 상대 조건'은 폼의 드롭다운 허용값('초혼만' / '무관')만 보낸다.
+       다른 문구가 섞이면 구글 폼이 400으로 조용히 버리므로, 희망 상대 키는 아래 매니저 메모(관심 표시 프로필)로 보낸다. */
     const condText = String(store.get(K.partnerCondition) || "").trim();
-    const partnerHeight = String(store.get(K.partnerHeight) || "").trim();
-    const heightTag = partnerHeight ? ("[희망 키: " + partnerHeight + "]") : "";
-    add(ENTRY.partnerCondition, (condText + (heightTag ? (condText ? " " : "") + heightTag : "")).trim());
+    if(PARTNER_CONDITION_OPTIONS.indexOf(condText) !== -1) add(ENTRY.partnerCondition, condText);
     add(ENTRY.body, store.get(K.body));
     add(ENTRY.region, store.get(K.region));
     add(ENTRY.mobility, store.get(K.mobility));
@@ -2345,6 +2344,8 @@ body.modal-open{overflow:hidden}
     // 매니저만 확인하는 선택 항목(직장·학교 이름 · 외모 자가평가 · 소개 카드 공개 범위)은
     // 기본값 뒤에 덧붙여 전송한다. (기본 상태에서는 값이 그대로 유지된다)
     const managerBits = [];
+    const partnerHeight = String(store.get(K.partnerHeight) || "").trim();
+    if(partnerHeight) managerBits.push("[희망 키: " + partnerHeight + "]");
     const company = String(store.get(K.company) || "").trim();
     if(company) managerBits.push("직장·학교: " + company);
     const looks = String(store.get(K.looks) || "").trim();
