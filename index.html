@@ -8,6 +8,18 @@
 <meta name="description" content="베리페어(VeriPair) — 검증된 직장인 소개팅·소셜 매칭. 서울·경기 창립 1기 모집 중. 1분 선호도 테스트로 내 이상형 타입을 확인하고, 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다. 이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료(노쇼 방지 보증금 2만 원 · 실제 만남 출석 확인 후 환급). 창립 1기 베이직 1회 79,000원 / 클래식 1회 159,000원 / 블랙 1회 350,000원~ (부가세 포함, 2회차부터). 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다.">
 <meta property="og:title" content="베리페어 (VeriPair) — 1분 선호도 테스트 · 서울·경기 창립 1기 모집">
 <meta property="og:description" content="서울·경기 창립 1기 모집 중. 1분 선호도 테스트로 내 이상형 타입을 확인하고, 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다. 이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료(보증금 2만 원 · 출석 시 환급).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="베리페어 (VeriPair)">
+<meta property="og:url" content="https://grimgr94.github.io/veripair/">
+<meta property="og:image" content="https://grimgr94.github.io/veripair/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="베리페어 VeriPair — 신분·혼인·직장 서류 검증 1:1 매칭 · 양쪽 동의 후에만 사진 공개 · 창립 1기 파일럿">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="베리페어 (VeriPair) — 1분 선호도 테스트 · 서울·경기 창립 1기 모집">
+<meta name="twitter:description" content="서울·경기 창립 1기 모집 중. 1분 선호도 테스트로 내 이상형 타입을 확인하고, 서류·사진 인증을 마친 직장인 중에서 매니저가 직접 골라 소개합니다. 이름·전화번호 없이 테스트 시작 · 인증 완료 시 첫 매칭 무료(보증금 2만 원 · 출석 시 환급).">
+<meta name="twitter:image" content="https://grimgr94.github.io/veripair/og-image.png">
+<meta name="twitter:image:alt" content="베리페어 VeriPair — 신분·혼인·직장 서류 검증 1:1 매칭 · 양쪽 동의 후에만 사진 공개 · 창립 1기 파일럿">
 <meta name="theme-color" content="#1B2332">
 <!-- 웹폰트 (display=swap · 로드 실패 시 기존 시스템 폰트 스택으로 자연 fallback) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -700,6 +712,9 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
 .verify-note{margin:0;font-size:11.5px;line-height:1.5;color:var(--ink-2);text-align:center;word-break:keep-all}
 .verify-legal{margin:2px 0 0;font-size:11px;line-height:1.5;color:var(--ink-2);text-align:center;word-break:keep-all;opacity:.9}
 .verify-legal.verify-service-notice{margin-bottom:2px;font-weight:700;color:var(--ink);opacity:.98}
+/* 신청 버튼 바로 위 신뢰 한 줄 */
+.verify-trust-line{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--gold);background:var(--opt-bg);font-size:13.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:var(--heading-accent);text-align:center;word-break:keep-all}
+.verify-trust-line svg{flex:none;width:16px;height:16px;color:var(--gold-ink)}
 /* ── 공지 · 서류 · 동의 블록 ─────────────── */
 .notice-box{
   display:flex;flex-direction:column;gap:4px;margin-bottom:14px;padding:13px 15px;border-radius:14px;
@@ -855,6 +870,9 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
 .consent b{display:block;font-size:13px;margin-bottom:2px;line-height:1.4}
 .consent-sum{display:block;font-size:12px;line-height:1.5;color:var(--ink-2)}
 .consent-item.is-on{border-color:var(--primary);background:var(--primary-soft)}
+/* [선택] 홍보·안내 메시지 수신 동의 — 필수 4종과 분리된 별도 체크박스 */
+.consent-item.is-optional{border-style:dashed;border-color:var(--line-strong)}
+.consent-item.is-optional.is-on{border-style:solid;border-color:var(--primary);background:var(--primary-soft)}
 .consent-more{margin:0 12px 10px 42px;border-top:1px dashed var(--line-strong)}
 .consent-more summary{display:flex;align-items:center;min-height:44px;font-size:12px;font-weight:700;color:var(--heading-accent);cursor:pointer;list-style:none;word-break:keep-all}
 .consent-more summary::-webkit-details-marker{display:none}
@@ -1662,6 +1680,7 @@ body.modal-open{overflow:hidden}
       pr: store.get(K.pr) || "",
       looks: store.get(K.looks) || "",
       disclosure: store.get(K.disclosure) || "",
+      marketing: marketingConsented() ? "동의" : "미동의",
       mbti: mbtiDisplay(),
       job: store.get(K.job) || "",
       report: r ? { type: r.type.name, keywords: r.type.keywords.slice(0, 3), tags: r.tags.slice(0, 6) } : null,
@@ -1731,6 +1750,9 @@ body.modal-open{overflow:hidden}
                 '<p class="revisit-local-note" style="margin-top:4px">' + esc(plan.per || "부가세 포함") + ' · 실제 결제는 매니저 안내 후 진행돼요.</p>')
           : '<p class="revisit-plan">-</p>') +
       '</div>' +
+      (rec.marketing
+        ? '<div class="revisit-sec"><h3>홍보·안내 메시지 수신 동의 (선택)</h3><p class="revisit-plan" style="font-size:13px">' + esc(rec.marketing) + '</p><p class="revisit-local-note" style="margin-top:4px">새 모집·이벤트·안내 메시지 수신 여부예요. 언제든 철회할 수 있어요.</p></div>'
+        : '') +
       (rows.length
         ? '<div class="revisit-sec"><h3>내 기본 조건</h3><dl class="revisit-kv">' +
           rows.map(function(r){ return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join("") +
@@ -2546,6 +2568,9 @@ body.modal-open{overflow:hidden}
     const disc = store.get(K.disclosure) || "";
     if(disc === "hide") managerBits.push("소개 카드 연봉·자산: 표시 안 함");
     else if(disc === "show") managerBits.push("소개 카드 연봉·자산: 포함");
+    /* [선택] 홍보·안내 메시지 수신 동의는 구글 폼 스키마를 건드리지 않고 자유 텍스트(관심 표시 프로필)에 함께 담는다.
+       필수 동의 4종(ENTRY.consents)에는 기존 문구 4개만 전송한다. */
+    managerBits.push("[홍보수신: " + (marketingConsented() ? "동의" : "미동의") + "]");
     add(ENTRY.liked, "매니저 맞춤 추천 신청 (예시 선택 없음)" + (managerBits.length ? " · " + managerBits.join(" · ") : ""));
     const plan = findPlan(store.get(K.plan));
     if(plan) add(ENTRY.plan, plan.form);
@@ -2591,6 +2616,9 @@ body.modal-open{overflow:hidden}
   function photoProofChecked(){ return store.get(K.proof(PHOTO_DOC.key)) === "1"; }
   function allRequiredChecks(){ return allRequiredProofs() && photoProofChecked(); }
   function consentChecked(key){ return store.get(K.consent(key)) === "1"; }
+  /* [선택] 홍보·안내 메시지 수신 동의 — 필수 4종(CONSENTS)과 분리. 체크하지 않아도 제출 정상 통과. */
+  const MARKETING_CONSENT_KEY = "marketing";
+  function marketingConsented(){ return consentChecked(MARKETING_CONSENT_KEY); }
   function allConsents(){ return CONSENTS.every(function(c){ return consentChecked(c.key); }); }
   function canSubmit(){ return allRequiredChecks() && allConsents() && !!findPlan(store.get(K.plan)); }
 
@@ -2652,6 +2680,16 @@ body.modal-open{overflow:hidden}
         '<details class="consent-more"><summary>상세 내용 보기</summary><p>' + consentText(c) + '</p></details>' +
       '</div>';
     }).join("") + '</div><p class="fine">동의를 거부할 권리가 있으며, 필수 동의를 거부하면 소개·매칭 신청을 진행할 수 없어요.</p>';
+  }
+  /* ── [선택] 홍보·안내 메시지 수신 동의 (필수 동의 4종과 완전히 분리) ── */
+  function marketingConsentHTML(){
+    const on = marketingConsented();
+    return '<div class="consent-list"><div class="consent-item is-optional' + (on ? " is-on" : "") + '">' +
+      '<label class="consent">' +
+        '<input type="checkbox" data-consent="' + MARKETING_CONSENT_KEY + '"' + (on ? " checked" : "") + '>' +
+        '<span class="consent-body"><b>[선택] 새 모집·이벤트·안내 메시지 수신 동의</b><span class="consent-sum">(목적: 신규 기수·매칭 혜택 안내 / 항목: 오픈채팅 닉네임·연락처 / 보유: 철회 또는 파일럿 종료 시 파기 / 거부해도 신청 가능)</span></span>' +
+      '</label>' +
+    '</div></div><p class="fine">체크하지 않아도 매칭 신청은 그대로 접수돼요. 동의는 언제든 철회할 수 있어요.</p>';
   }
   function verifyNoteText(){
     if(!allRequiredProofs()){
@@ -2845,7 +2883,7 @@ body.modal-open{overflow:hidden}
             '<p class="appcode-guide">오픈카톡 첫 메시지로 이 신청 코드를 보내 주세요</p>' +
             '<button type="button" class="btn btn-share appcode-copy" data-copy-code="' + esc(appCode) + '">코드 복사</button>' +
           '</div>' +
-          '<p>매니저 맞춤 추천 신청 (예시 선택 없음) · 최종 인증 기준 <b>' + reqN + '종</b> · 선택 플랜 <b>' + planSummary(plan) + '</b> · 필수 동의 4종 확인. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 소개·매칭, 공식 서류 제출은 카카오톡 1:1 오픈채팅으로 이어서 안내해요. 지금은 1차로 최근 얼굴 사진 1장과 신분증(주민번호 뒷자리 가림)만 1:1 카톡으로 보내면 되고, 최종 수락 후 2차로 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서를 확인하며, 2차 서류가 끝나면 만남 확정 직전(확정 전)에 보증금 20,000원(출석 시 전액 환급)을 입금해요.</p>' +
+          '<p>매니저 맞춤 추천 신청 (예시 선택 없음) · 최종 인증 기준 <b>' + reqN + '종</b> · 선택 플랜 <b>' + planSummary(plan) + '</b> · 필수 동의 4종 확인 · 홍보·안내 메시지 수신 <b>' + (marketingConsented() ? '동의' : '미동의') + '</b>. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 소개·매칭, 공식 서류 제출은 카카오톡 1:1 오픈채팅으로 이어서 안내해요. 지금은 1차로 최근 얼굴 사진 1장과 신분증(주민번호 뒷자리 가림)만 1:1 카톡으로 보내면 되고, 최종 수락 후 2차로 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서를 확인하며, 2차 서류가 끝나면 만남 확정 직전(확정 전)에 보증금 20,000원(출석 시 전액 환급)을 입금해요.</p>' +
           '<p class="fine fine-left">이미 접수된 신청이라 이 탭에서는 다시 전송되지 않아요. 다음에 이 링크를 다시 열면 <b>내 신청 확인</b> 화면에서 접수 내역을 볼 수 있어요.</p>' +
           '<a class="btn btn-primary done-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 증빙·상담 이어가기 →</a>' +
           '<p class="fine fine-left">지금은 최근 얼굴 사진 1장과 신분증(주민등록번호 뒷자리를 가린 <b>마스킹 사본</b>)만 보내 주세요. 2차 서류와 보증금 20,000원(출석 시 전액 환급)은 최종 수락 후 만남 확정 직전에 차례로 안내해요. 이 웹페이지에는 증빙 파일을 업로드하지 않아요.</p>' +
@@ -2917,7 +2955,12 @@ body.modal-open{overflow:hidden}
           '<h3>신청 전 동의 (필수)</h3>' +
           consentListHTML() +
         '</div>' +
+        '<div class="info-block" id="marketingConsentBlock">' +
+          '<h3>홍보·안내 메시지 수신 동의 (선택)</h3>' +
+          marketingConsentHTML() +
+        '</div>' +
         '<div class="verify-submit">' +
+          '<p class="verify-trust-line" id="verifyTrustLine">' + ICON.checkCircle + '인증 완료자만 매칭 풀에 들어갑니다.</p>' +
           '<button type="button" class="btn btn-primary' + (canSubmit() && !locked ? " is-ready" : "") + (locked ? " is-locked" : "") + '" id="verifyCta" data-act="verify-submit" aria-disabled="' + (locked ? "true" : "false") + '"' + (submitState === "sending" ? " disabled" : "") + '>' + (submitState === "sending" ? "접수 중…" : (submitState === "fail" ? "다시 보내기" : "매칭 신청 접수하기")) + ' ' + ICON.arrow + '</button>' +
           '<p class="verify-note" id="verifyNote">' + (submitState === "fail" ? "전송에 실패했어요. 잠시 후 다시 눌러 주세요." : (locked ? prereqNoteText() : verifyNoteText())) + '</p>' +
           '<p class="verify-legal verify-service-notice" id="verifyServiceNotice">베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다.</p>' +
