@@ -1045,6 +1045,8 @@ body.modal-open{overflow:hidden}
 .hero-hook{margin-top:12px;font-family:var(--serif);font-size:clamp(26px, 7.2vw, 32px);font-weight:700;line-height:1.32;letter-spacing:-.02em;word-break:keep-all}
 .hero-hook span{display:inline-block;white-space:nowrap;color:var(--velvet-gold)}
 .hero-sub{margin-top:10px;font-size:14px;font-weight:500;line-height:1.62;letter-spacing:0;color:var(--velvet-sub)}
+.hero-nobill{display:inline-flex;align-items:center;justify-content:center;margin:12px 0 0;padding:8px 18px;min-height:36px;border-radius:99px;border:1px solid rgba(200,169,106,.82);background:linear-gradient(180deg, rgba(200,169,106,.24) 0%, rgba(200,169,106,.08) 100%);box-shadow:0 10px 22px -16px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,248,236,.12);font-size:15px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--velvet-gold);white-space:nowrap;word-break:keep-all}
+@media (max-width:359px){.hero-nobill{font-size:13.5px;padding:7px 13px;min-height:34px}}
 .hero-trust{list-style:none;margin:14px 0 0;padding:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .trust-chip{display:flex;align-items:center;gap:6px;min-width:0;min-height:40px;padding:8px 10px;border-radius:12px;border:1px solid rgba(200,169,106,.45);background:rgba(12,18,28,.42);font-size:12.5px;font-weight:700;color:var(--velvet-ink);line-height:1.35;text-align:left;word-break:keep-all}
 .trust-chip svg{width:15px;height:15px;flex:none;color:var(--velvet-gold)}
@@ -1082,6 +1084,7 @@ body.modal-open{overflow:hidden}
 .cond-th{font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-.01em;color:var(--velvet-ink);white-space:nowrap}
 .cond-td{min-width:0;text-align:right;font-size:13px;font-weight:500;line-height:1.55;color:var(--velvet-sub);word-break:keep-all}
 .cond-td b{color:var(--velvet-ink);font-weight:700}
+.cond-td .cond-zero{color:var(--velvet-gold);font-weight:800}
 .cond-td .cond-num{font-family:var(--num);font-variant-numeric:tabular-nums;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--velvet-gold);white-space:nowrap}
 .cond-td .cond-plan{white-space:nowrap}
 .cond-td .cond-note{display:block;margin-top:3px;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--velvet-gold);opacity:.86;word-break:keep-all}
@@ -1285,6 +1288,7 @@ body.modal-open{overflow:hidden}
           <span class="hero-badge">서울·경기 창립 1기 모집 중</span>
           <h1 class="hero-hook">어떤 사람이랑<br><span>진짜 잘 맞을까?</span></h1>
           <p class="hero-sub">1분 선호도 테스트로 내 이상형 타입을 확인하세요. 서류·사진 인증을 마친 분들 중에서 매니저가 직접 골라 소개합니다.</p>
+          <p class="hero-nobill">정기결제 X · 매칭 성사 전 0원</p>
           <ul class="hero-trust" aria-label="베리페어 신뢰 기준">
             <li class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.6-7 9.5-4.1-1.9-7-5.1-7-9.5V6l7-3z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.7"/></svg>직장·학력 서류 인증</li>
             <li class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.2"/></svg>실물 사진 인증</li>
@@ -1310,6 +1314,10 @@ body.modal-open{overflow:hidden}
         <section class="land-sec" aria-labelledby="landCondTitle">
           <h2 class="land-title" id="landCondTitle">조건 한눈에 보기</h2>
           <div class="cond-table" role="table" aria-label="신청 전 확인 조건">
+            <div class="cond-tr" role="row">
+              <span class="cond-th" role="rowheader">결제</span>
+              <span class="cond-td" role="cell"><b class="cond-zero">정기결제 X · 매칭 성사 전 0원</b></span>
+            </div>
             <div class="cond-tr" role="row">
               <span class="cond-th" role="rowheader">첫 매칭</span>
               <span class="cond-td" role="cell">공식 서류 + 실물 사진 <b>인증 완료 시 1회 무료</b> <small class="cond-note">소개 카드 최대 3명 제안 · 모두 패스 시 무료 혜택 종료 (추가 제안은 유료 전환)<br>소개 카드 전달 후 24시간 내 수락·패스 회신</small></span>
