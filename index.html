@@ -715,6 +715,36 @@ textarea.text-input{display:block;min-height:96px;line-height:1.55;resize:vertic
 /* 신청 버튼 바로 위 신뢰 한 줄 */
 .verify-trust-line{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--gold);background:var(--opt-bg);font-size:13.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:var(--heading-accent);text-align:center;word-break:keep-all}
 .verify-trust-line svg{flex:none;width:16px;height:16px;color:var(--gold-ink)}
+/* ── STEP 3 심플 개편 (단일 행동 + 자세히 보기) ── */
+.verify-keylines{list-style:none;margin:0 0 2px;padding:0;display:grid;gap:3px;text-align:center}
+.verify-keylines li{font-size:13.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;color:var(--heading-accent);word-break:keep-all}
+.verify-keylines li + li{font-size:12.5px;font-weight:700;color:var(--ink)}
+.verify-submit .verify-cta{width:100%;min-height:54px;font-size:16.5px}
+.verify-service-line{margin:2px 0 0;font-size:11px;line-height:1.5;color:var(--ink-2);text-align:center;word-break:keep-all;opacity:.92}
+.apply-lead{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--ink-2);text-align:left;word-break:keep-all}
+.apply-lead b{color:var(--ink);font-weight:700}
+.marketing-sep{margin-top:14px}
+.consent-all .consent b{font-size:13.5px}
+.consent-all-more{margin:0 12px 10px 42px;border-top:1px dashed var(--line-strong)}
+.consent-all-text{padding:0 0 8px}
+.consent-all-text .consent-doc{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.consent-all-text .consent-doc b{display:block;font-size:12px;font-weight:700;color:var(--heading-accent);margin-bottom:2px}
+.vp-more{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.vp-more > summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;list-style:none;word-break:keep-all}
+.vp-more > summary::-webkit-details-marker{display:none}
+.vp-more-arrow{font-size:11px;color:var(--ink-2);transition:transform .16s}
+.vp-more[open] > summary .vp-more-arrow{transform:rotate(180deg)}
+.vp-more-body{padding-top:2px}
+.vp-more-h3{font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin:14px 0 8px}
+.vp-more .curation-example{margin-top:14px}
+.vp-pricing .pilot-offer{margin-top:12px}
+.vp-pricing .pricing-basis{margin-top:8px}
+.vp-pricing .price-list{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:0}
+.vp-pricing .price-list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line-strong)}
+.vp-pricing .price-list span{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.vp-pricing .price-list b{font-size:14px;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
+.done-lead{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.6;color:var(--ink);word-break:keep-all}
+.verify-web-guide{margin:0 0 2px;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--ink-2);text-align:center;word-break:keep-all}
 /* ── 공지 · 서류 · 동의 블록 ─────────────── */
 .notice-box{
   display:flex;flex-direction:column;gap:4px;margin-bottom:14px;padding:13px 15px;border-radius:14px;
@@ -1666,7 +1696,7 @@ body.modal-open{overflow:hidden}
   }
   function buildLastSubmission(){
     const r = allAnswered() ? computeReport() : null;
-    const plan = findPlan(store.get(K.plan));
+    const plan = effectivePlan();
     const docs = reqItems().map(function(it){
       const d = DOCS.filter(function(x){ return x.key === it.key; })[0];
       return { key: it.key, name: d ? d.name : PHOTO_DOC.name, short: it.short };
@@ -1903,7 +1933,7 @@ body.modal-open{overflow:hidden}
         '<h3>1. 수집하는 항목</h3>' +
         '<ul>' +
           '<li><b>신청 항목</b>: 성별 · 연령대 · 키 구간 · 체형/몸무게 구간 · MBTI · 직군 · 학력 · 연봉 구간 · 자산 구간 · 주거 · 거주 지역 · 이동 가능 범위 · 혼인 상태 · 선호도 테스트 결과 · 희망 상대 조건(희망 키 포함) · 선택한 플랜 · 동의 여부</li>' +
-          '<li><b>선택 항목</b>: 한 줄 자기 PR, 외모 자가평가, 직장·학교명, 소개 카드 연봉·자산 표시 여부</li>' +
+          '<li><b>선택 항목</b>: 한 줄 자기 PR, 외모 자가평가, 직장명, 소개 카드 연봉·자산 표시 여부</li>' +
           '<li><b>인증 자료</b>(카카오톡 1:1 제출): 얼굴 사진 · 전신 사진(선택), 신분증(주민번호 뒷자리 가림), 혼인관계증명서, 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원)</li>' +
           '<li>이름 · 전화번호 · 주민등록번호는 이 페이지에서 받지 않습니다.</li>' +
         '</ul>' +
@@ -1919,7 +1949,7 @@ body.modal-open{overflow:hidden}
         '<h3>4. 제3자 제공 · 처리위탁</h3>' +
         '<p>법령에 근거한 경우를 제외하고 제3자에게 제공하지 않습니다. 신청 내용은 Google Forms/Sheets(Google LLC, 미국)로 전송 · 보관됩니다. 소개 카드는 양쪽 동의 후 매니저가 1:1로 전달하고, 사진은 공개 프로필에 올리지 않으며 양쪽 모두 관심이 있을 때만 서로에게 워터마크를 넣어 1:1로 공개합니다.</p>' +
         '<h3>5. 공개 범위</h3>' +
-        '<p>상대에게 보이는 항목 · 매니저만 보는 항목 · 인증에만 쓰는 항목은 페이지의 공개 범위 표와 같습니다. 정확한 회사명 · 학교명 · 연락처 · 원본 서류는 상대에게 보이지 않습니다.</p>' +
+        '<p>상대에게 보이는 항목 · 매니저만 보는 항목 · 인증에만 쓰는 항목은 페이지의 공개 범위 표와 같습니다. 정확한 직장명(회사명) · 연락처 · 원본 서류는 상대에게 보이지 않습니다.</p>' +
         '<h3>6. 이용자의 권리</h3>' +
         '<p>언제든지 1:1 오픈채팅으로 본인 정보의 열람 · 정정 · 삭제를 요청할 수 있으며, 요청 시 지체 없이 처리합니다.</p>' +
         '<h3>7. 문의</h3>' +
@@ -2105,7 +2135,7 @@ body.modal-open{overflow:hidden}
   const GENDER_OPTIONS = ["여성", "남성"];
   const AGE_OPTIONS = ["20대", "30대 초반", "30대 후반", "40대 초반", "40대 후반", "50대 이상"];
   const JOB_OPTIONS = ["대기업", "공기업·공무원", "전문직", "IT·개발", "금융", "외국계", "교직", "의료·약사", "사업·자영업", "기타"];
-  const EDU_OPTIONS = ["4년제 대졸", "SKY·의치한약", "석·박사", "해외 명문대", "전문대 졸업"];
+  const EDU_OPTIONS = ["고졸", "전문대 졸업", "4년제 대졸", "석사", "박사"];
   const INCOME_OPTIONS = ["3천 이하", "3~4천", "4~5천", "5~6천", "6~8천", "8천~1억", "1억 이상"];
   const ASSET_OPTIONS = ["5천 이하", "5천~1억", "1~3억", "3~5억", "5~10억", "10억 이상"];
   const HOUSING_OPTIONS = ["자가(아파트)", "자가(주택·빌라)", "전세", "월세", "가족과 거주"];
@@ -2310,7 +2340,7 @@ body.modal-open{overflow:hidden}
   }
   function eduMissing(){ return !String(store.get(K.edu) || "").trim(); }
   function blockEduRequired(){
-    toast("학력 구간을 선택해 주세요.", 2200);
+    toast("최종 학력을 선택해 주세요.", 2200);
     if(state.step !== 2) showStep(2, { noScroll: true });
     if(state.step === 2 && state.p2Card !== 2){
       const dir = 2 > state.p2Card ? "forward" : "back";
@@ -2350,7 +2380,7 @@ body.modal-open{overflow:hidden}
       });
     }
     if(eduMissing()){
-      miss.push({ key: "edu", label: "학력 구간 선택 (2단계 필수)", detail: "2단계 ‘하는 일’ 카드에서 학력을 골라야 신청할 수 있어요", action: "학력 선택하러 가기 →", goto: 2, eduJump: true });
+      miss.push({ key: "edu", label: "최종 학력 선택 (2단계 필수)", detail: "2단계 ‘하는 일’ 카드에서 최종 학력을 골라야 신청할 수 있어요", action: "학력 선택하러 가기 →", goto: 2, eduJump: true });
     }
     return miss;
   }
@@ -2407,7 +2437,7 @@ body.modal-open{overflow:hidden}
     { num: "①", title: "1차 · 1:1 카톡 사진·신분증 전달 (신청 직후)", desc: "카카오톡 1:1 오픈채팅으로 최근 얼굴 사진 1장과 신분증(주민번호 뒷자리 가림)만 편하게 보내면 돼요. 전신 사진 1장은 선택이에요." },
     { num: "②", title: "2차 · 사진 확인 후 최종 수락 → 서류 확인", desc: "사진은 공개 프로필에 올리지 않습니다. 매니저가 먼저 취향과 조건을 보고 제안하고, 양쪽 모두 관심이 있을 때만 서로에게 사진을 공개합니다. 사진 확인 후 최종 수락한 경우에만 일정과 보증금 안내가 진행되고, 최종 수락 후 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원) 마스킹 사본을 확인해요. 사진 확인 단계에서 거절해도 보증금 등 불이익은 없습니다(보증금 입금·만남 확정 전)." },
     { num: "③", title: "확정 전 · 노쇼 방지 보증금 20,000원 입금", desc: "2차 서류 확인이 끝나고 만남이 확정되기 직전에 보증금 20,000원을 입금해요. 실제 만남 출석 확인 후 100% 환급되며, 만남 확정·보증금 입금 후 본인 취소·무단 노쇼 시에는 환급되지 않아요." },
-    { num: "④", title: "휴대폰 본인인증 · 개별 약관 동의 · 전자계약 서명(모두싸인 등, 유료 착수 전)", desc: "결제 전 본인 명의 휴대폰으로 인증하고, 아래 개별 동의 4항목을 모두 체크한 뒤 전자계약에 서명해요." },
+    { num: "④", title: "휴대폰 본인인증 · 약관 동의 · 전자계약 서명(모두싸인 등, 유료 착수 전)", desc: "결제 전 본인 명의 휴대폰으로 인증하고, 아래 약관 동의를 확인한 뒤 전자계약에 서명해요." },
     { num: "⑤", title: "1:1 소개·매칭", desc: "창립 1기 첫 매칭 1회는 보증금 20,000원(실제 만남 출석 확인 시 100% 환급)으로 무료 진행되고, 2회차부터 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 선택 등급 요금제 1회가 차감돼요." }
   ];
   const CONSENTS = [
@@ -2416,7 +2446,7 @@ body.modal-open{overflow:hidden}
       text: "베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다. 선호도 테스트와 프로필 세팅 후 공식 서류 확인·전자계약을 거쳐 1:1 소개·매칭을 진행합니다. 서비스 범위는 무료 선호도 테스트(독립 10문항 · 3지선다), 프로필 세팅, 공식 발급 서류 확인·인증 배지, 1:1 소개·매칭 제안, 양쪽 동의 시 연락처 교환입니다. 제출 서류는 남녀·등급 공통 최종 인증 기준을 따릅니다. {TIER_DOCS} 1차 확인(신청·오픈채팅 시)은 최근 얼굴 사진 1장과 신분증 사본(주민번호 뒷자리 가림), 최종 수락 후 2차 확인은 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원), 2차 서류가 끝난 뒤 만남 확정 직전(확정 전)에는 노쇼 방지 보증금 20,000원(출석 시 전액 환급) 입금으로 진행합니다. 사진은 공개 프로필에 올리지 않습니다. 매니저가 먼저 취향과 조건을 보고 제안하고, 양쪽 모두 관심이 있을 때만 서로에게 사진을 공개합니다. 사진 확인 후 최종 수락한 경우에만 일정과 보증금 안내가 진행됩니다. 사진 확인 단계에서 거절해도 보증금 등 불이익은 없습니다(보증금 입금·만남 확정 전). 현재는 파일럿 1기로 운영하며, 창립 1기 혜택으로 공식 서류와 실물 사진 인증을 모두 완료한 회원에게 첫 매칭 1회를 무료(노쇼 방지 보증금 20,000원 · 실제 만남 출석 확인 시 100% 환급)로 제공하고, 첫 만남 이후 2회차부터 등급 요금제가 적용됩니다. 정식 유료 전환을 예정하고 있고, 회사는 연애·만남의 성사나 결과를 보장하지 않습니다. 정식 유료 매칭 전 이용약관과 전자계약서는 변호사 검토를 거쳐 확정됩니다." },
     { key: "privacy", title: "[필수] 개인정보·마스킹 증빙 보관·파기 동의",
       summary: "마스킹 증빙 사본은 탈퇴 시 또는 최대 1년까지 암호화 보관 후 즉시 파기해요.",
-      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·체형/몸무게 구간·MBTI·직군·학력·연봉·자산 구간·주거·거주 지역·만남 이동 가능 범위, 선택 입력한 혼인 상태·희망 상대 조건·희망 상대 키·직장·학교 이름·외모 자가평가·소개 카드 공개 범위)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. {DOC_RULE} 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. {TIER_DOCS} 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 최근 얼굴 사진 1장과 신분증 사본(주민번호 뒷자리 가림), 전신 사진 1장(선택)은 카카오톡 1:1 오픈채팅으로만 제출합니다. 사진은 공개 프로필에 올리지 않습니다. 매니저가 먼저 취향과 조건을 보고 제안하고, 양쪽 모두 관심이 있을 때만 서로에게 사진을 공개합니다. 사진 확인 후 최종 수락한 경우에만 일정과 보증금 안내가 진행됩니다. 사진 확인 단계에서 거절해도 보증금 등 불이익은 없습니다(보증금 입금·만남 확정 전). 원본은 서로에게만 카톡 1:1로 전달합니다(캡처 방지 워터마크 권장)." },
+      text: "선호도 테스트 응답과 프로필 정보(성별·연령대·키 구간·체형/몸무게 구간·MBTI·직군·학력·연봉·자산 구간·주거·거주 지역·만남 이동 가능 범위, 선택 입력한 혼인 상태·희망 상대 조건·희망 상대 키·직장명·외모 자가평가·소개 카드 공개 범위)는 매칭 제안과 서비스 운영에 사용됩니다. 신청 시 입력·선택한 항목은 비공개 접수처인 Google Forms/Sheets(Google LLC, 미국)로 전송되어 처리위탁·국외 이전되며, 담당자만 열람하는 비공개 시트에 보관됩니다. 이름·전화번호·주민등록번호·증빙 서류는 이 웹페이지와 접수 폼으로 받지 않습니다. {DOC_RULE} 주민등록번호 뒷자리를 가린 마스킹 사본만 카카오톡 1:1 오픈채팅으로 제출합니다. {TIER_DOCS} 제출한 사본은 검증·재매칭·분쟁 방지 목적으로 회원 탈퇴 시(또는 최대 1년)까지 암호화 보관 후 즉시 파기되고, 탈퇴·삭제 요청 시 즉시 파기됩니다. 이 웹페이지에는 증빙 파일을 업로드하지 않습니다. 최근 얼굴 사진 1장과 신분증 사본(주민번호 뒷자리 가림), 전신 사진 1장(선택)은 카카오톡 1:1 오픈채팅으로만 제출합니다. 사진은 공개 프로필에 올리지 않습니다. 매니저가 먼저 취향과 조건을 보고 제안하고, 양쪽 모두 관심이 있을 때만 서로에게 사진을 공개합니다. 사진 확인 후 최종 수락한 경우에만 일정과 보증금 안내가 진행됩니다. 사진 확인 단계에서 거절해도 보증금 등 불이익은 없습니다(보증금 입금·만남 확정 전). 원본은 서로에게만 카톡 1:1로 전달합니다(캡처 방지 워터마크 권장)." },
     { key: "fee", title: "[필수] 횟수 차감·이월·단계별 취소·환불 기준 동의",
       summary: "만남 1회 = 양쪽 수락 및 실제 약속 확정 시 1회 차감 · 상대 거절은 미차감 · 착수 전 7일 이내 100% 환불.",
       text: "테스트·1차 제안은 무료입니다. 이용 요금(부가세 포함, 3단계 횟수제): 베이직 1회 79,000원 / 3회권 210,000원(회당 70,000원) · 클래식 1회 159,000원 / 3회권 420,000원(회당 140,000원) · 블랙·노블레스 1회 350,000원~ / 3회권 950,000원~(회당 약 316,000원~ · 비공개 1:1 상담). 창립 1기 혜택: 파일럿 1기(창립 1기)는 공식 서류와 실물 사진 인증을 모두 완료한 회원에 한해 첫 만남 1회가 무료이며, 노쇼 방지 보증금 20,000원이 발생합니다(만남 확정 시점에만 입금 · 실제 만남 출석 확인 시 100% 환급 · 만남 확정·보증금 입금 후 본인 취소·무단 노쇼 시 환급 제외). 첫 만남 이후 2회차부터는 선택하신 등급 요금제(베이직/클래식/블랙)가 적용됩니다. {TIER_DOCS} 차감: 만남 1회 = 양쪽 수락 및 실제 약속 확정 기준으로 1회 차감 · 프로필 단순 제안·열람, 상대 거절, 서류 불일치는 차감 없음 · 창립 1기 첫 매칭 1회는 무료로 차감 없음. 환불: ① 매칭 착수 전(상대방 프로필 소개 전) 7일 이내 취소 요청 시, ② 상대방 거절 또는 상대방 서류 불일치·미제출로 매칭이 무산된 경우 100% 환불됩니다(확인일 기준 3영업일 이내 처리). 상대방 프로필 소개·연락처 교환 등 매칭 용역 개시 후 본인 변심은 환불되지 않으며, 만남 확정·보증금 입금 후 본인 취소·무단 노쇼 시 보증금은 환급되지 않습니다. 상대 취소·노쇼 시에는 본인 보증금 100% 환급과 우선 재매칭을 안내합니다." },
@@ -2461,6 +2491,8 @@ body.modal-open{overflow:hidden}
   function findPlan(key){
     return PLANS.filter(function(p){ return p.key === key; })[0] || null;
   }
+  const DEFAULT_PLAN_KEY = "pilot_free";
+  function effectivePlan(){ return findPlan(store.get(K.plan)) || findPlan(DEFAULT_PLAN_KEY); }
   function planSummary(plan){
     if(!plan) return "-";
     if(plan.key === "pilot_free") return plan.name;
@@ -2564,7 +2596,7 @@ body.modal-open{overflow:hidden}
     add(ENTRY.mobility, store.get(K.mobility));
     add(ENTRY.pr, store.get(K.pr));
     // 가상 후보 선택이 없어진 흐름: 폼의 '관심 표시 프로필' 문항이 빈 값으로 남지 않도록 안전한 기본값을 보낸다.
-    // 매니저만 확인하는 선택 항목(직장·학교 이름 · 외모 자가평가 · 소개 카드 공개 범위)은
+    // 매니저만 확인하는 선택 항목(직장명 · 외모 자가평가 · 소개 카드 공개 범위)은
     // 기본값 뒤에 덧붙여 전송한다. (기본 상태에서는 값이 그대로 유지된다)
     const managerBits = [];
     const appCode = loadAppCode() || ensureAppCode();
@@ -2572,7 +2604,7 @@ body.modal-open{overflow:hidden}
     const partnerHeight = String(store.get(K.partnerHeight) || "").trim();
     if(partnerHeight) managerBits.push("[희망 키: " + partnerHeight + "]");
     const company = String(store.get(K.company) || "").trim();
-    if(company) managerBits.push("직장·학교: " + company);
+    if(company) managerBits.push("직장명: " + company);
     const looks = String(store.get(K.looks) || "").trim();
     if(looks) managerBits.push("외모 자가평가: " + looks);
     const disc = store.get(K.disclosure) || "";
@@ -2582,7 +2614,7 @@ body.modal-open{overflow:hidden}
        필수 동의 4종(ENTRY.consents)에는 기존 문구 4개만 전송한다. */
     managerBits.push("[홍보수신: " + (marketingConsented() ? "동의" : "미동의") + "]");
     add(ENTRY.liked, "매니저 맞춤 추천 신청 (예시 선택 없음)" + (managerBits.length ? " · " + managerBits.join(" · ") : ""));
-    const plan = findPlan(store.get(K.plan));
+    const plan = effectivePlan();
     if(plan) add(ENTRY.plan, plan.form);
     // 개별 동의 4항목을 모두 체크해야 전송되며, 접수 폼의 체크박스 문항(개별 동의 4종과 같은 4개 옵션)에 같은 문구 4개를 보낸다.
     CONSENT_FORM_TEXT.forEach(function(t){ p.append("entry." + ENTRY.consents, t); });
@@ -2630,7 +2662,7 @@ body.modal-open{overflow:hidden}
   const MARKETING_CONSENT_KEY = "marketing";
   function marketingConsented(){ return consentChecked(MARKETING_CONSENT_KEY); }
   function allConsents(){ return CONSENTS.every(function(c){ return consentChecked(c.key); }); }
-  function canSubmit(){ return allRequiredChecks() && allConsents() && !!findPlan(store.get(K.plan)); }
+  function canSubmit(){ return allConsents(); }
 
   function docListHTML(){
     return '<div class="doc-list">' + DOCS.map(function(d){
@@ -2675,21 +2707,31 @@ body.modal-open{overflow:hidden}
             '<span class="flow-txt"><b>' + s.title + '</b><span>' + s.desc + '</span></span></li>';
         }).join("") +
       '</ol>' +
-      '<p class="flow-note">테스트·프로필 세팅은 인증 없이 가볍게 이용하고, 휴대폰 본인인증·개별 약관 동의·전자계약 서명은 유료 매칭 착수 전에 진행해요.</p>' +
+      '<p class="flow-note">테스트·프로필 세팅은 인증 없이 가볍게 이용하고, 휴대폰 본인인증·약관 동의·전자계약 서명은 유료 매칭 착수 전에 진행해요.</p>' +
       '<p class="flow-note"><b>주민번호 뒷자리·주소·가족 이름은 모두 가려서 보내셔도 돼요.</b> 신분증은 1차에, 혼인관계증명서와 재직/건보 서류는 사진 확인 후 최종 수락한 뒤 2차에 확인하고, 보증금 20,000원은 2차 서류가 끝난 뒤 만남 확정 직전(확정 전)에 입금해요.</p>' +
     '</div>';
   }
   function consentListHTML(){
-    return '<div class="consent-list">' + CONSENTS.map(function(c){
-      const on = consentChecked(c.key);
-      return '<div class="consent-item' + (on ? " is-on" : "") + '">' +
+    const on = allConsents();
+    return '<div class="consent-list">' +
+      '<div class="consent-item consent-all' + (on ? " is-on" : "") + '">' +
         '<label class="consent">' +
-          '<input type="checkbox" data-consent="' + c.key + '"' + (on ? " checked" : "") + '>' +
-          '<span class="consent-body"><b>' + c.title + '</b><span class="consent-sum">' + c.summary + '</span></span>' +
+          '<input type="checkbox" id="consentAll" data-consent-all="1"' + (on ? " checked" : "") + '>' +
+          '<span class="consent-body"><b>[필수] 이용약관 · 개인정보 처리 · 취소·환불 · 안전 고지에 모두 동의합니다</b>' +
+            '<span class="consent-sum">개인정보·민감/인증서류의 수집·이용·보관·파기 동의를 포함해 필수 동의 4종을 한 번에 확인해요.</span>' +
+          '</span>' +
         '</label>' +
-        '<details class="consent-more"><summary>상세 내용 보기</summary><p>' + consentText(c) + '</p></details>' +
-      '</div>';
-    }).join("") + '</div><p class="fine">동의를 거부할 권리가 있으며, 필수 동의를 거부하면 소개·매칭 신청을 진행할 수 없어요.</p>';
+        '<details class="consent-more consent-all-more">' +
+          '<summary>전문 보기</summary>' +
+          '<div class="consent-all-text">' +
+            CONSENTS.map(function(c){
+              return '<p class="consent-doc"><b>' + c.title + '</b>' + consentText(c) + '</p>';
+            }).join("") +
+          '</div>' +
+        '</details>' +
+      '</div>' +
+    '</div>' +
+    '<p class="fine">동의를 거부할 수 있으며, 필수 동의를 거부하면 신청할 수 없어요.</p>';
   }
   /* ── [선택] 홍보·안내 메시지 수신 동의 (필수 동의 4종과 완전히 분리) ── */
   function marketingConsentHTML(){
@@ -2697,19 +2739,13 @@ body.modal-open{overflow:hidden}
     return '<div class="consent-list"><div class="consent-item is-optional' + (on ? " is-on" : "") + '">' +
       '<label class="consent">' +
         '<input type="checkbox" data-consent="' + MARKETING_CONSENT_KEY + '"' + (on ? " checked" : "") + '>' +
-        '<span class="consent-body"><b>[선택] 새 모집·이벤트·안내 메시지 수신 동의</b><span class="consent-sum">(목적: 신규 기수·매칭 혜택 안내 / 항목: 오픈채팅 닉네임·연락처 / 보유: 철회 또는 파일럿 종료 시 파기 / 거부해도 신청 가능)</span></span>' +
+        '<span class="consent-body"><b>[선택] 새 모집·이벤트·안내 메시지 수신 동의</b><span class="consent-sum">(신규 기수·매칭 혜택 안내 / 철회 또는 파일럿 종료 시 파기 / 거부해도 신청 가능)</span></span>' +
       '</label>' +
     '</div></div><p class="fine">체크하지 않아도 매칭 신청은 그대로 접수돼요. 동의는 언제든 철회할 수 있어요.</p>';
   }
   function verifyNoteText(){
-    if(!allRequiredProofs()){
-      const left = requiredTotal() - requiredProofCount();
-      return "인증 서류 필수 " + requiredTotal() + "종 중 " + requiredProofCount() + "종을 체크해 주세요. (" + docBasisText() + " · " + left + "종 남음)";
-    }
-    if(!photoProofChecked()) return "최근 얼굴 사진 1장(1차 필수) 준비도 체크해 주세요.";
-    if(!findPlan(store.get(K.plan))) return "이용할 플랜을 하나 골라 주세요.";
-    if(!allConsents()) return "아래 필수 동의 4가지를 모두 체크해 주세요.";
-    return "준비 완료! 아래 매칭 신청 버튼을 누르면 비공개 접수처로 전송돼요.";
+    if(!allConsents()) return "아래 필수 동의를 체크해 주세요.";
+    return "무료 매칭 신청 버튼을 누르면 접수돼요.";
   }
 
   function pilotOfferHTML(){
@@ -2777,7 +2813,7 @@ body.modal-open{overflow:hidden}
         '<h4>매니저만<br>보는 것</h4>' +
         '<ul>' +
           '<li>이름 · 연락처</li>' +
-          '<li>정확한 회사명 · 학교명</li>' +
+          '<li>정확한 직장명(회사명)</li>' +
           '<li>외모 자가평가</li>' +
           '<li>여성 연봉 · 자산</li>' +
         '</ul>' +
@@ -2823,7 +2859,7 @@ body.modal-open{overflow:hidden}
       ["인증 서류는 어디에 제출하나요?",
        "서류는 이 웹페이지에 올리지 않아요. <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">1:1 오픈채팅</a>으로만 제출해요. 신청 직후 1차로 <b>최근 얼굴 사진 1장 + 신분증(주민번호 뒷자리 가림)</b>, 전신 사진 1장은 선택이에요. 최종 수락 후 2차로 <b>혼인관계증명서 + 재직증명서 또는 건강보험 자격득실확인서</b>(사업자·프리랜서는 사업자등록증 또는 소득금액증명원)를 마스킹 사본으로 확인해요."],
       ["상대에게 내 직장명과 연봉이 보이나요?",
-       "정확한 회사명·학교명·이름·연락처는 <b>매니저만 확인</b>하고 상대에게는 보이지 않아요. 양쪽 동의 후 1:1 소개 카드에는 출생연도·학력 구간·키·체형·MBTI·거주·이동 범위·직업군·한 줄 PR만 담겨요. 연봉·자산은 <b>남성 카드는 구간으로 포함되고 여성 카드에는 제외</b>되며, 신청 단계에서 소개 카드에서 빼거나 포함하도록 고를 수 있어요. 사진은 공개 프로필에 올리지 않습니다. 매니저가 먼저 취향과 조건을 보고 제안하고, 양쪽 모두 관심이 있을 때만 서로에게 사진을 공개합니다. 사진 확인 후 최종 수락한 경우에만 일정과 보증금 안내가 진행됩니다. 사진 확인 단계에서 거절해도 보증금 등 불이익은 없습니다(보증금 입금·만남 확정 전)."],
+       "정확한 직장명(회사명)·이름·연락처는 <b>매니저만 확인</b>하고 상대에게는 보이지 않아요. 양쪽 동의 후 1:1 소개 카드에는 출생연도·학력 구간·키·체형·MBTI·거주·이동 범위·직업군·한 줄 PR만 담겨요. 연봉·자산은 <b>남성 카드는 구간으로 포함되고 여성 카드에는 제외</b>되며, 신청 단계에서 소개 카드에서 빼거나 포함하도록 고를 수 있어요. 사진은 공개 프로필에 올리지 않습니다. 매니저가 먼저 취향과 조건을 보고 제안하고, 양쪽 모두 관심이 있을 때만 서로에게 사진을 공개합니다. 사진 확인 후 최종 수락한 경우에만 일정과 보증금 안내가 진행됩니다. 사진 확인 단계에서 거절해도 보증금 등 불이익은 없습니다(보증금 입금·만남 확정 전)."],
       ["매칭 제안이 오지 않으면 어떻게 되나요?",
        "매칭 미제안·상대 취소 시 <b>보증금 100% 환급 및 우선 재매칭을 안내</b>해요. 상대방 거절·서류 불일치는 <b>차감 없음</b>이에요."],
       ["상대가 취소하거나 노쇼하면 보증금은 어떻게 되나요?",
@@ -2843,92 +2879,63 @@ body.modal-open{overflow:hidden}
   }
 
   function pricingSectionHTML(){
-    return '<div class="verify-wrap pricing-wrap" id="pricingSec">' +
-      '<section class="paper verify-card pricing-card" aria-labelledby="pricingTitle">' +
-        '<div class="verify-head">' +
-          '<h2 class="verify-title" id="pricingTitle">이용 요금 · 3단계 횟수제 (부가세 포함)</h2>' +
-        '</div>' +
-        pilotOfferHTML() +
-        '<p class="pricing-basis">아래 정식 요금표는 <b>2회차 이후 또는 일반 가입 기준 정가</b>예요.</p>' +
-        photoPreOpenHTML() +
-        '<ul class="price-list">' +
-          '<li><span>테스트 · 1차 제안</span><b>무료</b></li>' +
+    return '<div class="vp-pricing" id="pricingSec">' +
+      '<h3 class="vp-more-h3" id="pricingTitle">이용 요금 · 3단계 횟수제 (부가세 포함)</h3>' +
+      pilotOfferHTML() +
+      '<p class="pricing-basis">첫 신청은 <b>창립 1기 첫 매칭 1회 무료</b>로 접수돼요. 아래 정식 요금표는 <b>2회차 이후 또는 일반 가입 기준 정가</b>예요.</p>' +
+      photoPreOpenHTML() +
+      '<ul class="price-list">' +
+        '<li><span>테스트 · 1차 제안</span><b>무료</b></li>' +
+      '</ul>' +
+      planTiersHTML() +
+      '<p class="fine fine-left">인증 기준: 남녀·등급 공통 — 1차 최근 얼굴 사진 1장 · 신분증(뒷자리 가림) / 선택 전신 사진 1장 / 2차 혼인관계증명서 · 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서: 사업자등록증 또는 소득금액증명원) / 확정 전 노쇼 방지 보증금 20,000원(출석 시 전액 환급)</p>' +
+      '<p class="fine fine-left">정식 유료 매칭 전에는 실제 결제가 이뤄지지 않아요. 플랜(1회 / 3회권)은 매칭 제안에 동의한 뒤 확정해요.</p>' +
+      '<div class="info-block">' +
+        '<h3>차감 규칙</h3>' +
+        '<ul class="rule-list">' +
+          '<li><b>창립 1기 첫 매칭 1회</b>는 무료로 진행되어 등급 요금제 횟수가 <b>차감되지 않음</b> · 2회차부터 선택 등급 요금제 차감</li>' +
+          '<li><b>무료 매칭 조건</b> — 소개 카드 최대 3명 제안 · 모두 패스 시 무료 혜택 종료 (추가 제안은 유료 전환) · 소개 카드 전달 후 24시간 내 수락·패스 회신</li>' +
+          '<li><b>만남 1회 = 양쪽 수락 및 실제 약속 확정 기준</b>으로 <b>1회 차감</b></li>' +
+          '<li>프로필 단순 제안·열람, <b>상대방 거절</b>, <b>서류 불일치</b>는 <b>차감 없음</b></li>' +
         '</ul>' +
-        '<p class="pricing-nobill" role="note">자동으로 결제되지 않습니다 · 매칭 제안에 동의한 뒤 결제합니다</p>' +
-        planTiersHTML() +
-        '<p class="fine fine-left">인증 기준: 남녀·등급 공통 — 1차 최근 얼굴 사진 1장 · 신분증(뒷자리 가림) / 선택 전신 사진 1장 / 2차 혼인관계증명서 · 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서: 사업자등록증 또는 소득금액증명원) / 확정 전 노쇼 방지 보증금 20,000원(출석 시 전액 환급)</p>' +
-        '<p class="fine fine-left">플랜(1회 / 3회권)은 접수 후 매니저 안내 단계에서 확정하며, 실제 결제는 아직 이뤄지지 않아요.</p>' +
-        '<div class="info-block">' +
-          '<h3>차감 규칙</h3>' +
-          '<ul class="rule-list">' +
-            '<li><b>창립 1기 첫 매칭 1회</b>는 무료로 진행되어 등급 요금제 횟수가 <b>차감되지 않음</b> · 2회차부터 선택 등급 요금제 차감</li>' +
-            '<li><b>무료 매칭 조건</b> — 소개 카드 최대 3명 제안 · 모두 패스 시 무료 혜택 종료 (추가 제안은 유료 전환) · 소개 카드 전달 후 24시간 내 수락·패스 회신</li>' +
-            '<li><b>만남 1회 = 양쪽 수락 및 실제 약속 확정 기준</b>으로 <b>1회 차감</b></li>' +
-            '<li>프로필 단순 제안·열람, <b>상대방 거절</b>, <b>서류 불일치</b>는 <b>차감 없음</b></li>' +
-          '</ul>' +
-        '</div>' +
-      '</section>' +
+      '</div>' +
     '</div>';
   }
 
-  function verifySectionHTML(){
-    const reqN = requiredTotal();
-    const optN = optDocs().length;
-    const gotN = requiredProofCount();
-    const pct = Math.round(gotN / reqN * 100);
-    const done = appliedDone();
-    const locked = step3PrereqMissing();
-    const head =
-      '<div class="verify-head">' +
-        '<h2 class="verify-title" id="verifyTitle">매칭 신청 · 신뢰 인증 준비</h2>' +
+  /* ── 인증 서류 안내 (자세히 보기 안 · 정적 목록) ── */
+  function docsInfoHTML(){
+    const row = function(name, badge, tag, desc, opt){
+      return '<div class="doc doc-fixed" role="note">' +
+        '<span class="doc-txt">' +
+          '<span class="doc-name">' + name + ' <em>' + badge + '</em> <span class="' + (opt ? "doc-opt" : "doc-req") + '">' + tag + '</span></span>' +
+          '<span class="doc-desc">' + desc + '</span>' +
+        '</span>' +
       '</div>';
-    let body;
-    if(done){
-      const plan = findPlan(store.get(K.plan));
-      const appCode = loadAppCode() || ensureAppCode();
-      body =
-        '<div class="prototype-done" role="status">' +
-          '<h3>매칭 신청 접수 완료</h3>' +
-          '<div class="appcode-box" role="note" aria-label="내 신청 코드">' +
-            '<p class="appcode-kicker">내 신청 코드</p>' +
-            '<p class="appcode-value">' + esc(appCode) + '</p>' +
-            '<p class="appcode-guide">오픈카톡 첫 메시지로 이 신청 코드를 보내 주세요</p>' +
-            '<button type="button" class="btn btn-share appcode-copy" data-copy-code="' + esc(appCode) + '">코드 복사</button>' +
-          '</div>' +
-          '<p>매니저 맞춤 추천 신청 (예시 선택 없음) · 최종 인증 기준 <b>' + reqN + '종</b> · 선택 플랜 <b>' + planSummary(plan) + '</b> · 필수 동의 4종 확인 · 홍보·안내 메시지 수신 <b>' + (marketingConsented() ? '동의' : '미동의') + '</b>. 신청 내용(선호도 테스트 결과·프로필 구간·선택 플랜·동의 여부)이 비공개 접수처로 전송됐어요. 결제와 실제 소개·매칭, 공식 서류 제출은 카카오톡 1:1 오픈채팅으로 이어서 안내해요. 지금은 1차로 최근 얼굴 사진 1장과 신분증(주민번호 뒷자리 가림)만 1:1 카톡으로 보내면 되고, 최종 수락 후 2차로 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서를 확인하며, 2차 서류가 끝나면 만남 확정 직전(확정 전)에 보증금 20,000원(출석 시 전액 환급)을 입금해요.</p>' +
-          '<p class="fine fine-left">이미 접수된 신청이라 이 탭에서는 다시 전송되지 않아요. 다음에 이 링크를 다시 열면 <b>내 신청 확인</b> 화면에서 접수 내역을 볼 수 있어요.</p>' +
-          '<a class="btn btn-primary done-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 증빙·상담 이어가기 →</a>' +
-          '<p class="fine fine-left">지금은 최근 얼굴 사진 1장과 신분증(주민등록번호 뒷자리를 가린 <b>마스킹 사본</b>)만 보내 주세요. 2차 서류와 보증금 20,000원(출석 시 전액 환급)은 최종 수락 후 만남 확정 직전에 차례로 안내해요. 이 웹페이지에는 증빙 파일을 업로드하지 않아요.</p>' +
-          '<div class="pilot-notice" role="note" aria-label="운영 주체 및 개인정보 안내">' + pilotNoticeInnerHTML() + '</div>' +
-        '</div>';
-    } else {
-      const lead = "매니저 맞춤 매칭을 신청하시려면 아래 최종 인증 기준을 확인해 주세요. <b>서류는 이 웹페이지에 올리지 않고</b>, <a class=\"kv-link\" href=\"" + KAKAO_CHAT + "\" target=\"_blank\" rel=\"noopener noreferrer\">카카오톡 1:1 오픈채팅</a>으로 보내요. 신청 직후 1차로는 최근 얼굴 사진 1장과 신분증(주민등록번호 뒷자리 가림)만, 최종 수락 후 2차로는 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원)를 주민등록번호 뒷자리를 가린 마스킹 사본으로 보내면 돼요. 2차 서류가 끝나면 만남 확정 직전(확정 전)에 보증금 20,000원(출석 시 전액 환급)을 입금해요.";
-      body =
-        applySummaryHTML() +
-        '<p class="verify-lead">' + lead + '</p>' +
+    };
+    return '<div class="doc-list">' +
+      row(PHOTO_DOC.name, PHOTO_DOC.badge, "1차 필수", PHOTO_DOC.desc, false) +
+      DOCS.map(function(d){ return row(d.name, d.badge, d.stage || (docRequired(d) ? "필수" : "선택"), d.desc, !docRequired(d)); }).join("") +
+      '<div class="doc doc-fixed" role="note">' +
+        '<span class="doc-txt">' +
+          '<span class="doc-name">노쇼 방지 보증금 20,000원 입금</span>' +
+          '<span class="doc-desc">2차 서류 확인이 끝나고 만남 확정 직전에 입금 · 실제 만남 출석 확인 시 100% 환급</span>' +
+        '</span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ── 자세히 보기 (인증 서류 · 요금표 · FAQ · 약관 안내 접힘 영역) ── */
+  function moreDetailsHTML(){
+    return '<details class="vp-more" id="vpMore">' +
+      '<summary>자세히 보기 <span class="vp-more-arrow" aria-hidden="true">▾</span></summary>' +
+      '<div class="vp-more-body">' +
         flowBoxHTML() +
         '<div class="info-block">' +
-          '<h3>최종 인증 기준 <span class="doc-easy-badge">1차 2종 · 2차 2종 · 선택 1종</span></h3>' +
-          '<p class="doc-easy-note"><b>1차 필수</b> 최근 얼굴 사진 1장 · 신분증(주민번호 뒷자리 가림) / <b>선택</b> 전신 사진 1장 / <b>2차 필수</b> 혼인관계증명서 · 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서: 사업자등록증 또는 소득금액증명원) / <b>확정 전</b> 노쇼 방지 보증금 20,000원 입금(출석 시 전액 환급). 남녀·등급 모두 같은 기준이에요.</p>' +
-          '<p class="doc-easy-note doc-photo-flow"><b>사진 공개</b> 사진은 공개 프로필에 올리지 않습니다. 매니저가 먼저 취향과 조건을 보고 제안하고, 양쪽 모두 관심이 있을 때만 서로에게 사진을 공개합니다. 사진 확인 후 최종 수락한 경우에만 일정과 보증금 안내가 진행됩니다. 사진 확인 단계에서 거절해도 보증금 등 불이익은 없습니다(보증금 입금·만남 확정 전).</p>' +
-          '<p class="doc-easy-note doc-timing"><b>1차 · 지금(신청 직후)</b> 최근 얼굴 사진 1장 + 신분증(주민번호 뒷자리 가림)만 1:1 카톡으로 편하게 보내면 돼요. 전신 사진 1장은 선택이에요.<br><b>2차 · 최종 수락 후 만남 확정 직전</b> 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원) 마스킹 사본을 확인해요.<br><b>확정 전 · 2차 서류 완료 후</b> 노쇼 방지 보증금 20,000원을 입금해요(실제 만남 출석 확인 시 전액 환급).<br><b>주민번호 뒷자리·주소·가족 이름은 모두 가려서 보내셔도 돼요.</b> 동의하신 대로 탈퇴 시(최대 1년)까지 안전하게 보관하고 탈퇴·삭제 요청 시 즉시 파기해요.</p>' +
-          '<div class="vp-head"><span>서류 준비 체크<small>' + docBasisText() + ' · 필수 ' + reqN + '종 · 선택 ' + optN + '종</small></span><b id="proofCount">' + gotN + ' / ' + reqN + '</b></div>' +
-          '<div class="vp-bar"><i id="proofBarFill" style="width:' + pct + '%"></i></div>' +
-          docListHTML() +
-          depositNoteHTML() +
-          '<p class="fine">주민등록번호 뒷자리를 가린 마스킹 사본으로 준비해 주세요. 이 체크는 준비 여부만 확인하는 것이며, 파일은 어디에도 전송되지 않아요. 제출은 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅 →</a>에서 해요.</p>' +
+          '<h3>인증 서류 안내 <span class="doc-easy-badge">1차 2종 · 2차 2종 · 선택 1종</span></h3>' +
+          '<p class="doc-easy-note"><b>서류는 이 웹페이지에 올리지 않고</b> 카카오톡 1:1 오픈채팅으로만 보내요. 1차는 최근 얼굴 사진 1장 + 신분증(주민번호 뒷자리 가림), 2차는 혼인관계증명서 + 재직증명서 또는 건강보험 자격득실확인서(사업자·프리랜서는 사업자등록증 또는 소득금액증명원)이고 전신 사진 1장은 선택이에요. 사진은 공개 프로필에 올리지 않고 양쪽 모두 관심이 있을 때만 서로에게 공개해요.</p>' +
+          docsInfoHTML() +
         '</div>' +
-        '<div class="info-block">' +
-          '<h3>실물·본인 사진 인증</h3>' +
-          '<p>본인 확인을 위해 최근 얼굴 사진 1장과 신분증(주민번호 뒷자리 가림)을 신청 직후 1차로 1:1 카톡에서 확인하고, 전신 사진 1장은 선택이에요(보내 주시면 매칭 정확도가 더 올라가요). 사진은 공개 프로필에 올리지 않습니다. 매니저가 먼저 취향과 조건을 보고 제안하고, 양쪽 모두 관심이 있을 때만 서로에게 사진을 공개합니다. 사진 확인 후 최종 수락한 경우에만 일정과 보증금 안내가 진행됩니다. 사진 확인 후 최종 수락하면 2차로 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서를 확인하고, 2차 서류가 끝나면 만남 확정 직전(확정 전)에 보증금 20,000원(출석 시 전액 환급)을 입금해요. 사진 확인 단계에서 거절해도 보증금 등 불이익은 없습니다(보증금 입금·만남 확정 전). 원본은 서로에게만 카톡 1:1로 전달돼요.</p>' +
-          photoPreOpenHTML() +
-          photoProofHTML() +
-        '</div>' +
-        '<div class="info-block">' +
-          '<h3>인증 배지 안내</h3>' +
-          '<p>원본 서류나 정확한 소득·자산 금액은 상대에게 보여 주지 않아요. 매니저가 공식 서류를 확인한 뒤 프로필에 아래 배지만 붙여요. 사진은 공개 프로필에 올리지 않습니다. 매니저가 먼저 취향과 조건을 보고 제안하고, 양쪽 모두 관심이 있을 때만 서로에게 사진을 공개합니다. 사진 확인 후 최종 수락한 경우에만 일정과 보증금 안내가 진행됩니다. 실물 사진 인증 배지는 서류·사진 인증을 마쳤다는 표시예요. 원본 사진은 서로에게만 1:1로 전달돼요(캡처 방지 워터마크 권장).</p>' +
-          '<div class="badge-row">' + badgeGuideList().map(function(b){ return '<span class="badge">' + ICON.check + b + '</span>'; }).join("") + '</div>' +
-        '</div>' +
+        pricingSectionHTML() +
         '<div class="info-block">' +
           '<h3>환불 · 취소 기준</h3>' +
           '<ul>' +
@@ -2937,7 +2944,8 @@ body.modal-open{overflow:hidden}
             '<li><b>보증금 100% 환급</b> — 창립 1기 첫 매칭 보증금 20,000원은 실제 만남 출석 확인 시 100% 환급</li>' +
             '<li>환불 처리는 확인일 기준 <b>3영업일 이내</b></li>' +
             '<li><b>환불 불가</b> — 상대방 프로필 소개 · 연락처 교환 등 매칭 용역 개시 후 본인 변심</li>' +
-            '<li><b>보증금 100% 환급</b> — 상대 취소·노쇼로 만남이 무산된 경우 (우선 재매칭 안내)</li>' + '<li><b>보증금 환급 제외</b> — 만남 확정·보증금 입금 후 본인 취소·무단 노쇼</li>' +
+            '<li><b>보증금 100% 환급</b> — 상대 취소·노쇼로 만남이 무산된 경우 (우선 재매칭 안내)</li>' +
+            '<li><b>보증금 환급 제외</b> — 만남 확정·보증금 입금 후 본인 취소·무단 노쇼</li>' +
           '</ul>' +
         '</div>' +
         '<div class="info-block">' +
@@ -2945,7 +2953,7 @@ body.modal-open{overflow:hidden}
           '<ul>' +
             '<li>매칭 프로필: 회원 유지 기간(<b>탈퇴 시까지</b>) 보관, 매니저가 직접 매칭에 활용</li>' +
             '<li>마스킹된 증빙 서류 사본: 검증·재매칭·분쟁 방지 목적으로 <b>회원 탈퇴 시(또는 최대 1년)</b>까지 암호화 보관 후 즉시 파기</li>' +
-            '<li>실물·본인 사진 인증: 사진은 공개 프로필에 올리지 않고, 양쪽 모두 관심이 있을 때만 서로에게 공개 · 사진 확인 후 최종 수락한 경우에만 일정·보증금 안내 · 원본은 서로에게만 카톡 1:1로 전달(캡처 방지 워터마크 권장) · 검증 완료 후 <b>회원 탈퇴 시(또는 최대 1년)</b>까지 암호화 보관 후 즉시 파기</li>' +
+            '<li>실물·본인 사진 인증: 사진은 공개 프로필에 올리지 않고, 양쪽 모두 관심이 있을 때만 서로에게 공개 · 검증 완료 후 <b>회원 탈퇴 시(또는 최대 1년)</b>까지 암호화 보관 후 즉시 파기</li>' +
             '<li>탈퇴·삭제 요청 시 즉시 파기</li>' +
             '<li>이 웹페이지에서는 증빙 파일 업로드를 받지 않아요 — <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅으로 제출하기 →</a></li>' +
           '</ul>' +
@@ -2963,42 +2971,73 @@ body.modal-open{overflow:hidden}
           '<h3>자주 묻는 질문 (FAQ)</h3>' +
           faqHTML() +
         '</div>' +
-        '<div class="info-block">' +
-          '<h3>신청 전 동의 (필수)</h3>' +
+        curationExampleHTML() +
+        '<p class="verify-legal">정식 유료 매칭 전 전자계약서와 약관은 변호사 검토를 거쳐 확정됩니다.</p>' +
+      '</div>' +
+    '</details>';
+  }
+
+  /* ── 접수 완료 화면 (접수 완료 + VP 코드 복사 + 1:1 카톡 바로 가기) ── */
+  function doneBlockHTML(){
+    const appCode = loadAppCode() || ensureAppCode();
+    return '<div class="prototype-done" role="status">' +
+      '<h3>접수 완료!</h3>' +
+      '<p class="done-lead">이제 <a class="kv-link" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">1:1 카카오톡 오픈채팅</a>으로 <b>사진·신분증만</b> 보내 주세요.</p>' +
+      '<div class="appcode-box" role="note" aria-label="내 신청 코드">' +
+        '<p class="appcode-kicker">내 신청 코드</p>' +
+        '<p class="appcode-value">' + esc(appCode) + '</p>' +
+        '<p class="appcode-guide">오픈카톡 첫 메시지에 이 코드를 함께 보내 주세요</p>' +
+        '<button type="button" class="btn btn-share appcode-copy" data-copy-code="' + esc(appCode) + '">코드 복사</button>' +
+      '</div>' +
+      '<a class="btn btn-gold done-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener noreferrer">1:1 카카오톡 오픈채팅 바로 가기 →</a>' +
+    '</div>';
+  }
+
+  function focusFirstUncheckedConsent(){
+    const first = viewMember ? viewMember.querySelector(".consent-item input[type=checkbox]:not(:checked)") : null;
+    if(!first) return;
+    const item = first.closest ? first.closest(".consent-item") : null;
+    try{ (item || first).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }catch(e){}
+    setTimeout(function(){ try{ first.focus({ preventScroll: true }); }catch(e){} }, 60);
+  }
+
+  function verifySectionHTML(){
+    const done = appliedDone();
+    const locked = step3PrereqMissing();
+    const head =
+      '<div class="verify-head">' +
+        '<h2 class="verify-title" id="verifyTitle">무료 매칭 신청</h2>' +
+      '</div>';
+    let body;
+    if(done){
+      body = doneBlockHTML();
+    } else {
+      const ctaLabel = submitState === "sending" ? "접수 중…" : (submitState === "fail" ? "다시 보내기" : "무료 매칭 신청하기");
+      body =
+        '<div class="verify-submit">' +
+          '<ul class="verify-keylines" aria-label="핵심 안내">' +
+            '<li>정기결제 X · 첫 매칭 무료 (인증 완료 후)</li>' +
+            '<li>보증금 20,000원 · 실제 만남 출석 확인 후 100% 환급 (본인 취소·무단 노쇼 제외)</li>' +
+          '</ul>' +
           consentListHTML() +
+          '<button type="button" class="btn btn-gold verify-cta' + (locked ? " is-locked" : "") + '" id="verifyCta" data-act="verify-submit" aria-disabled="' + (locked ? "true" : "false") + '"' + (submitState === "sending" ? " disabled" : "") + '>' + ctaLabel + ' ' + ICON.arrow + '</button>' +
+          '<p class="verify-service-line" id="verifyServiceNotice">결혼을 전제로 한 국내결혼중개업이 아닌, 직장인 소개팅·소셜 매칭 서비스입니다.</p>' +
+          (submitState === "fail" ? '<p class="verify-note" id="verifyNote">전송에 실패했어요. 잠시 후 다시 눌러 주세요.</p>' : '') +
         '</div>' +
-        '<div class="info-block" id="marketingConsentBlock">' +
-          '<h3>홍보·안내 메시지 수신 동의 (선택)</h3>' +
+        '<div class="marketing-sep">' +
           marketingConsentHTML() +
         '</div>' +
-        '<div class="verify-submit">' +
-          '<p class="verify-trust-line" id="verifyTrustLine">' + ICON.checkCircle + '인증 완료자만 매칭 풀에 들어갑니다.</p>' +
-          '<button type="button" class="btn btn-primary' + (canSubmit() && !locked ? " is-ready" : "") + (locked ? " is-locked" : "") + '" id="verifyCta" data-act="verify-submit" aria-disabled="' + (locked ? "true" : "false") + '"' + (submitState === "sending" ? " disabled" : "") + '>' + (submitState === "sending" ? "접수 중…" : (submitState === "fail" ? "다시 보내기" : "매칭 신청 접수하기")) + ' ' + ICON.arrow + '</button>' +
-          '<p class="verify-note" id="verifyNote">' + (submitState === "fail" ? "전송에 실패했어요. 잠시 후 다시 눌러 주세요." : (locked ? prereqNoteText() : verifyNoteText())) + '</p>' +
-          '<p class="verify-legal verify-service-notice" id="verifyServiceNotice">베리페어는 결혼을 전제로 한 국내결혼중개업이 아닌, 검증된 직장인 간 연애·만남을 돕는 소개팅·소셜 매칭 서비스입니다.</p>' +
-          '<p class="verify-nobill" role="note">자동으로 결제되지 않습니다 · 매칭 제안에 동의한 뒤 결제합니다</p>' +
-          '<p class="verify-legal">정식 유료 매칭 전 전자계약서와 약관은 변호사 검토를 거쳐 확정됩니다.</p>' +
-        '</div>';
+        moreDetailsHTML();
     }
     return '<div class="verify-wrap" id="verifySec"><section class="paper verify-card" aria-labelledby="verifyTitle">' + head + body + '</section></div>';
   }
   function refreshVerifyState(){
-    const gotN = requiredProofCount();
-    const reqN = requiredTotal();
-    const pct = Math.round(gotN / reqN * 100);
-    const cnt = $("#proofCount");
-    if(cnt) cnt.textContent = gotN + " / " + reqN;
-    const fill = $("#proofBarFill");
-    if(fill) fill.style.width = pct + "%";
     const locked = step3PrereqMissing();
     const cta = $("#verifyCta");
     if(cta){
-      cta.classList.toggle("is-ready", canSubmit() && !locked);
       cta.classList.toggle("is-locked", locked);
       cta.setAttribute("aria-disabled", locked ? "true" : "false");
     }
-    const note = $("#verifyNote");
-    if(note && submitState !== "fail") note.textContent = locked ? prereqNoteText() : verifyNoteText();
   }
   function onVerifySubmit(){
     /* GA4: 최종 매칭 신청 버튼 클릭 (검증 통과 여부와 무관하게 클릭 시점 기록) */
@@ -3015,21 +3054,9 @@ body.modal-open{overflow:hidden}
       if(guard){ try{ guard.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }catch(e){} }
       return;
     }
-    if(!allRequiredProofs()){
-      const miss = reqItems().filter(function(i){ return !i.checked; });
-      toast("인증 서류 준비를 체크해 주세요: " + miss.map(function(i){ return i.short; }).join(" · ") + " (" + requiredProofCount() + " / " + requiredTotal() + ")", 2300);
-      return;
-    }
-    if(!photoProofChecked()){
-      toast("최근 얼굴 사진 1장(1차 필수) 준비를 체크해 주세요.", 2200);
-      return;
-    }
-    if(!findPlan(store.get(K.plan))){
-      toast("이용할 플랜을 하나 골라 주세요.", 2100);
-      return;
-    }
     if(!allConsents()){
-      toast("아래 필수 동의 4가지를 모두 체크해 주세요.", 1900);
+      toast("아래 필수 동의를 체크해 주세요.", 2000);
+      focusFirstUncheckedConsent();
       return;
     }
     submitState = "sending";
@@ -3043,7 +3070,7 @@ body.modal-open{overflow:hidden}
           syncRevisitBanner();
           submitState = "idle";
           renderMember();
-          toast("매칭 신청이 접수됐어요. 매니저가 확인 후 안내드려요.", 2400);
+          toast("매칭 신청이 접수됐어요. 이제 카카오톡으로 사진·신분증만 보내 주세요.", 2400);
           setTimeout(function(){
             const el = document.getElementById("verifySec");
             if(el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
@@ -3574,15 +3601,14 @@ body.modal-open{overflow:hidden}
       const company = store.get(K.company) || "";
       return '<section class="paper form-card' + anim + '" aria-label="2장 하는 일">' +
         '<h2 class="sec-title">하는 일</h2>' +
-        '<p class="sec-sub">직업군과 학력을 골라 주세요. 학력만 필수이고, 직장·학교 이름은 선택이에요.</p>' +
+        '<p class="sec-sub">직업군과 학력을 골라 주세요. 학력만 필수이고, 직장명은 선택이에요.</p>' +
         chipGroup("직업군", K.job, JOB_OPTIONS, "", false) +
         '<div class="field">' +
-          '<div class="f-label"><span>직장·학교 이름 <span class="f-opt">선택</span></span></div>' +
-          '<p class="f-assure f-assure-block">선택 입력 · 매니저만 확인해요.</p>' +
-          '<input class="text-input" id="companyInput" type="text" maxlength="30" placeholder="예: 삼성전자 (학교명은 받지 않아요)" autocomplete="off" value="' + esc(company) + '">' +
-          '<p class="f-assure">소개 카드에는 절대 공개되지 않아요.</p>' +
+          '<div class="f-label"><span>직장명 <span class="f-opt">선택</span></span></div>' +
+          '<p class="f-assure f-assure-block">선택 입력 · 매니저만 확인하며 소개 카드에 비공개</p>' +
+          '<input class="text-input" id="companyInput" type="text" maxlength="30" placeholder="예: OO기업" autocomplete="off" value="' + esc(company) + '">' +
         '</div>' +
-        chipGroup("학력", K.edu, EDU_OPTIONS, "구간을 골라 주세요", true) +
+        chipGroup("학력", K.edu, EDU_OPTIONS, "최종 학력을 골라 주세요", true) +
       '</section>';
     }
     return '<section class="paper form-card' + anim + '" aria-label="3장 생활 기반">' +
@@ -3822,30 +3848,18 @@ body.modal-open{overflow:hidden}
       ? condChips.map(function(t){ return '<span class="curation-chip">' + esc(t) + '</span>'; }).join("")
       : '<span class="curation-who-empty">프로필을 세팅하면 조건이 함께 반영돼요</span>';
 
-    let html =
+    const html =
       prereqGuardHTML() +
-      trustSummaryHTML() +
       '<article class="paper curation-card" id="curationCard" aria-labelledby="curationTitle">' +
-        '<span class="curation-kicker">매니저 맞춤 매칭 안내</span>' +
+        '<span class="curation-kicker">매니저 맞춤 매칭</span>' +
         '<h1 class="curation-title" id="curationTitle">내 취향 맞춤 매칭을 준비할게요</h1>' +
         '<div class="curation-who">' +
           '<div class="curation-who-row"><span class="curation-who-label">10문항 취향 타입</span>' + typeRow + '</div>' +
           '<div class="curation-who-row"><span class="curation-who-label">프로필 조건</span>' + condRow + '</div>' +
         '</div>' +
-        '<p class="curation-desc">' + (rep ? '<b>' + esc(typeName) + '</b> 취향과 프로필 조건을 바탕으로, ' : '') + '실제 서류·사진 인증이 끝난 회원 중 어울리는 분을 매니저가 직접 선별해 1:1 카톡으로 제안해 드립니다. 사진은 공개 프로필에 올리지 않습니다. 매니저가 먼저 취향과 조건을 보고 제안하고, 양쪽 모두 관심이 있을 때만 서로에게 사진을 공개합니다. 사진 확인 후 최종 수락한 경우에만 일정과 보증금 안내가 진행됩니다. 신청 직후 1차로는 최근 얼굴 사진 1장과 신분증(주민번호 뒷자리 가림)만 가볍게 보내고, 사진 확인 후 최종 수락하면 2차로 혼인관계증명서와 재직증명서 또는 건강보험 자격득실확인서를 확인하며, 2차 서류가 끝나면 만남 확정 직전(확정 전)에 보증금 20,000원(출석 시 전액 환급)을 입금해요.</p>' +
-        '<ol class="curation-steps" aria-label="매칭 진행 안내">' +
-          '<li><span class="curation-num" aria-hidden="true">①</span><span>무료 신청 · 1:1 카톡 1차 확인 (최근 얼굴 사진 1장 + 신분증)</span></li>' +
-          '<li><span class="curation-num" aria-hidden="true">②</span><span>매니저 제안 → 양쪽 모두 관심이 있을 때만 서로에게 사진 공개 (공개 프로필에는 사진을 올리지 않아요)</span></li>' +
-          '<li><span class="curation-num" aria-hidden="true">③</span><span>사진 확인 후 최종 수락 → 2차 서류 확인 (혼인관계증명서 · 재직증명서 또는 건보 자격득실확인서)</span></li>' +
-          '<li><span class="curation-num" aria-hidden="true">④</span><span>확정 전 · 보증금 2만 원 입금 (만남 출석 확인 시 전액 환급)</span></li>' +
-          '<li><span class="curation-num" aria-hidden="true">⑤</span><span>1:1 만남</span></li>' +
-        '</ol>' +
-        '<p class="curation-note">파일럿 1기는 가상 후보 선택 없이 신청만으로 바로 매니저 큐레이션에 접수됩니다.</p>' +
-        curationExampleHTML() +
+        '<p class="curation-desc">' + (rep ? '<b>' + esc(typeName) + '</b> 취향과 프로필 조건을 바탕으로, ' : '') + '서류·사진 인증을 마친 회원 중 어울리는 분을 매니저가 직접 골라 1:1 카톡으로 제안해 드려요.</p>' +
       '</article>' +
-      pricingSectionHTML() +
-      verifySectionHTML() +
-      '<p class="velvet-fine">실제 서류·사진 인증을 마친 회원만 소개하며, 사진은 공개 프로필에 올리지 않고 양쪽 모두 관심이 있을 때만 서로에게 공개돼요.</p>';
+      verifySectionHTML();
 
     viewMember.innerHTML = html;
   }
@@ -4185,7 +4199,17 @@ body.modal-open{overflow:hidden}
     // STEP 3
     viewMember.addEventListener("change", function(e){
       const cb = e.target;
-      if(!cb || !cb.dataset || !cb.dataset.consent) return;
+      if(!cb || !cb.dataset) return;
+      if(cb.dataset.consentAll){
+        CONSENTS.forEach(function(c){
+          if(cb.checked) store.set(K.consent(c.key), "1"); else store.del(K.consent(c.key));
+        });
+        const item = cb.closest ? cb.closest(".consent-item") : null;
+        if(item) item.classList.toggle("is-on", cb.checked);
+        refreshVerifyState();
+        return;
+      }
+      if(!cb.dataset.consent) return;
       const key = cb.dataset.consent;
       if(cb.checked) store.set(K.consent(key), "1"); else store.del(K.consent(key));
       const item = cb.closest ? cb.closest(".consent-item") : null;
@@ -4218,9 +4242,14 @@ body.modal-open{overflow:hidden}
         const key = plBtn.dataset.plan;
         store.set(K.plan, key);
         vpTrack("veripair_plan_select");
-        const sy = window.scrollY;
-        renderMember();
-        if(window.scrollY !== sy) window.scrollTo(0, sy);
+        $$(".plan[data-plan]", viewMember).forEach(function(b){
+          const on = (b.dataset.plan === key);
+          b.classList.toggle("is-sel", on);
+          b.setAttribute("aria-checked", String(on));
+        });
+        $$(".plan-tier", viewMember).forEach(function(t){
+          t.classList.toggle("has-sel", !!t.querySelector(".plan.is-sel"));
+        });
         return;
       }
       const pf = e.target.closest ? e.target.closest(".doc[data-proof]") : null;
